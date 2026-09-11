@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, cite the Exo2World release used in your experiment
+  and the upstream GenieDrive and Wan2.2-Fun projects.
+title: Exo2World
+type: software
+version: 0.1.0
+date-released: 2026-08-08
+authors:
+  - name: Exo2World Contributors
+abstract: >-
+  Occupancy- and box-conditioned multi-view driving video generation built on
+  Wan2.2-Fun-5B-Control.
+keywords:
+  - video generation
+  - occupancy
+  - autonomous driving
+  - multi-view
+license: MIT

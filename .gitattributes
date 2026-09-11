@@ -1,0 +1,27 @@
+* text=auto eol=lf
+
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.mp4 binary
+*.npz binary
+*.npy binary
+*.safetensors binary
+
+/.agents export-ignore
+/.codex export-ignore
+/plan export-ignore
+/skills export-ignore
+/temp export-ignore
+/output export-ignore
+/scripts/slurm export-ignore
+/occ_render/job_scripts export-ignore

@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exo2world-occ-render"
+version = "0.1.0"
+description = "Occupancy- and box-conditioned multi-view video generation on Wan2.2-Fun-Control."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Exo2World Contributors" }]
+dependencies = [
+  "Pillow",
+  "accelerate>=0.25.0",
+  "albumentations",
+  "beautifulsoup4",
+  "datasets",
+  "decord",
+  "diffusers>=0.30.1",
+  "einops",
+  "ftfy",
+  "func_timeout",
+  "imageio[ffmpeg]",
+  "imageio[pyav]",
+  "numpy",
+  "nuscenes-devkit>=1.1.11",
+  "omegaconf",
+  "onnxruntime",
+  "opencv-python",
+  "pyquaternion",
+  "safetensors",
+  "scikit-image",
+  "SentencePiece",
+  "tensorboard",
+  "timm",
+  "tomesd",
+  "torch>=2.1.2",
+  "torchdiffeq",
+  "torchsde",
+  "transformers>=4.46.2",
+]
+
+[project.optional-dependencies]
+distributed = ["deepspeed"]
+dev = ["pytest>=8.0,<9", "ruff>=0.9,<1"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["videox_fun*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

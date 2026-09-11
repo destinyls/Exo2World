@@ -1,0 +1,78 @@
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+build/
+dist/
+
+# Local agent state and private research notes
+.agents/
+.codex/
+plan/
+docs/superpowers/
+skills/
+skills-lock.json
+scripts/codex_hook_emulation.py
+scripts/project_kb.py
+
+# Legacy local-only GenieDrive/Wan2.1 reproduction helpers
+scripts/check_outputs.py
+scripts/check_reproduction_env.py
+scripts/convert_occupancy_source.py
+scripts/download_open_assets.py
+scripts/run_metrics.py
+scripts/run_occupancy_to_video.py
+scripts/run_quick_demo.py
+
+# Local cluster launchers and one-off experiment scripts
+scripts/slurm/
+occ_render/job_scripts/
+occ_render/temp_*/
+occ_render/temp_*.sh
+occ_render/stage1_audit_videos.py
+
+# Models, datasets, checkpoints, logs, and generated media
+occ_render/data/
+occ_render/models/
+occ_render/ckpts/*
+!occ_render/ckpts/config.json
+occ_rasterizer/data/
+occ_render/occ_rasterizer
+occ_render/wan2.2_fun/
+occ_render/model_training*/
+occ_render/samples/
+occ_render/run_logs/
+occ_render/logs/
+occ_render/wandb/
+occ_render/tensorboard/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# Repository-local outputs
+temp/
+output/
+outputs/
+
+# Independent packages are maintained in their own repositories
+MultiViewVideoRefiner/

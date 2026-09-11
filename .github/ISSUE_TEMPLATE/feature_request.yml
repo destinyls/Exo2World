@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a focused improvement to Exo2World.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What research or engineering problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Include data, model, checkpoint, and evaluation implications.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation plan
+      description: How will the change be tested on held-out data?
+    validations:
+      required: true
