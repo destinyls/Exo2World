@@ -1,0 +1,18 @@
+# Torch/torchvision are supplied by the pinned HCU image, never replaced by pip.
+# MMCV 2.0.1 and spconv-das are separately compiled against that Torch/HIP ABI.
+mmengine==0.10.7
+mmdet==3.0.0
+mmsegmentation==1.0.0
+mmdet3d==1.1.1
+addict==2.4.0
+yapf==0.40.1
+timm==0.9.12
+prettytable==3.10.2
+ftfy==6.2.3
+terminaltables==3.1.10
+einops==0.8.1
+jaxtyping==0.2.36
+typeguard==2.13.3
+huggingface-hub==0.26.5
+safetensors==0.4.5
+tensorboard==2.18.0

@@ -1,0 +1,3 @@
+# Data/metric layer only. Install Torch and the model-specific MMLab stack separately.
+numpy>=1.23,<2
+opencv-python-headless>=4.8,<4.12

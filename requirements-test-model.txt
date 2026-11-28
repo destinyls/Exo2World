@@ -1,0 +1,9 @@
+# CPU model-side tests, Python 3.10-3.12. Not a training environment lockfile.
+-r requirements-dev.txt
+torch==2.4.1
+diffusers==0.31.0
+huggingface-hub>=0.23.2,<1
+nuscenes-devkit==1.2.0
+# nuScenes-devkit and this PyTorch test baseline use NumPy 1.x.
+numpy>=1.26,<2
+opencv-python-headless>=4.9,<4.12

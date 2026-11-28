@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "jobs": [
+    {
+      "id": "momad-fourcam-qualification",
+      "model": "momad",
+      "entry": "qualify_fourcam",
+      "protocol": "gt_virtual_fourcam",
+      "python": "/absolute/momad-env/bin/python",
+      "devices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": [
+        "--runtime", "/absolute/new-momad-runtime",
+        "--root", "/absolute/new-momad-qualification",
+        "--infos", "/absolute/frozen-infos",
+        "--datasets", "/absolute/datasets",
+        "--backbone", "/absolute/resnet50-19c8e357.pth",
+        "--priors", "/absolute/train-only-priors",
+        "--attempt", "first"
+      ]
+    }
+  ]
+}

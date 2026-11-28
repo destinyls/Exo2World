@@ -1,0 +1,7 @@
+# Extra dependency for the real four-camera OCC target reader only.
+# Not a complete GaussianAD model environment or a CUDA/HCU lockfile.
+pyquaternion==0.9.9
+easydict==1.13
+torchmetrics==0.11.4
+numba==0.60.0
+llvmlite==0.43.0

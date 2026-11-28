@@ -1,8 +1,8 @@
 # Exo2World
 
-[![CI](https://github.com/Huster-YZY/GenieDrive/actions/workflows/ci.yml/badge.svg)](https://github.com/Huster-YZY/GenieDrive/actions/workflows/ci.yml)
+[![CI](https://github.com/destinyls/Exo2World/actions/workflows/ci.yml/badge.svg)](https://github.com/destinyls/Exo2World/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Component licenses](https://img.shields.io/badge/licenses-component--specific-yellow.svg)](THIRD_PARTY_NOTICES.md)
 
 **Occupancy- and box-conditioned multi-view driving video generation on
 Wan2.2-Fun-5B-Control.**
@@ -12,7 +12,7 @@ It generates synchronized surround-view videos from RGB context, Semantic OCC,
 Box Gaussian, and scene-text conditions. The default recipe learns short-range
 geometry control at 37 frames, then adapts the model to 81-frame sequences.
 
-[Overview](#overview) | [Installation](#installation) | [Data](#prepare-the-data) |
+[Modules](#autonomous-driving-tasks) | [Overview](#overview) | [Installation](#installation) | [Data](#prepare-the-data) |
 [Training](#training) | [Inference](#inference) |
 [Reproducibility](#reproducibility-and-validation) | [Citation](#citation)
 
@@ -21,6 +21,38 @@ geometry control at 37 frames, then adapts the model to 81-frame sequences.
 > trained Exo2World checkpoints. Passing CPU-only CI proves the public code
 > contract and lightweight tests; it does not prove paper-level reproduction,
 > visual quality, or closed-loop driving performance.
+
+## Autonomous Driving Tasks
+
+The repository connects video synthesis to planning, detection and occupancy prediction. The modules
+have separate environments and entrypoints; they are not a single Python package.
+
+| Task | Implementation and source | Task guide |
+| --- | --- | --- |
+| Video generation | [VideoGeneration / Occ2Video](tasks/video_generation/occ_render/README.md) | [video_generation/](tasks/video_generation/README.md) |
+| E2E driving | DiffusionDrive, SparseDrive-S, MomAD, SSR, LAW, BEV-Planner, GenAD map-free, GaussianAD map-free | [e2e/](tasks/e2e/README.md) |
+| 3D object detection | BEVDepth, BEVFormer, BEVFormer v2, PolarFormer, SparseBEV, StreamPETR, BEVDet4D, BEVHeight, BEVHeight++ | [detection_3d/](tasks/detection_3d/README.md) |
+| Occupancy prediction | SurroundOcc, TPVFormer, STCOcc, FB-OCC, GaussianFormer, SparseOcc, OccFormer, PanoOcc, COTR, OPUS | [occupancy_prediction/](tasks/occupancy_prediction/README.md) |
+
+Start with the [multi-task release guide](docs/multitask-release.md) for source
+availability, isolated dependencies, dataset/weight acquisition and CPU tests.
+BEV-Planner/GaussianAD upstream sources and all Occupancy upstream repositories
+are acquired separately at pinned revisions; local adapters are included here.
+
+The data flow is `GT/Virtual OCC -> conditions -> generated RGB dataset ->
+planning/detection/occupancy prediction`. VideoGeneration also uses real GT RGB as the training target.
+See [module boundaries and release preparation](docs/model-modules.md) for source
+provenance, environment isolation, camera conventions, and external assets.
+
+Source lives once under `tasks/<task>/<implementation>/`; see the
+[task index](tasks/README.md). Existing `occ_render`, `occ_rasterizer`, `models/*`
+and downstream `reproductions/*` command paths remain relative compatibility
+symlinks, so the commands below continue to work. Shared benchmark
+utilities remain in `scripts/`; cluster launchers are historical operational
+tools, not portable installation commands. Do not execute them on an unfamiliar
+server or use them to recreate an existing experiment directory.
+See [workspace layout](docs/workspace-layout.md) for source, local artifacts,
+compatibility paths and the publication boundary.
 
 ## Overview
 
@@ -37,7 +69,7 @@ The public pipeline currently supports:
 
 - four synchronized cameras in the fixed order
   `CAM_FRONT,CAM_RIGHT,CAM_BACK,CAM_LEFT`;
-- 1280 x 704 RGB, Semantic OCC, and Box Gaussian conditions;
+- native 1920 x 1080 RGB, Semantic OCC, and Box Gaussian videos; model input uses an aspect-preserving 1280 x 720 resize followed by an 8-pixel top/bottom center crop to 1280 x 704;
 - independent OCC and Box side adapters (`width=640`, `blocks=8` by default);
 - learnable `full_ref` register tokens without a real reference image;
 - register cross-view attention every two DiT blocks;
@@ -66,26 +98,56 @@ held-out comparison.
 
 ```text
 .
-├── occ_rasterizer/              # Gaussian occupancy rasterizer
-├── occ_render/
-│   ├── config/                  # Wan2.1/Wan2.2 model configuration
-│   ├── data_processing/         # Dataset and condition preparation
-│   ├── examples/wan2.2_fun/     # Inference entrypoints
-│   ├── scripts/wan2.2_fun/      # Training entrypoints
-│   ├── tests/                   # Model-side unit tests
-│   └── videox_fun/              # VAE, Transformer, pipeline, and data code
-├── scripts/                     # Public repository checks
+├── tasks/
+│   ├── video_generation/
+│   │   ├── occ_render/          # VideoGeneration: Wan training/inference and preparation
+│   │   └── occ_rasterizer/      # Gaussian occupancy renderer and extension
+│   ├── e2e/
+│   │   ├── diffusiondrive/      # Four-camera diffusion planner
+│   │   ├── sparsedrive/         # Map-free two-stage planner
+│   │   ├── momad/               # Adapted four-camera map-free planner
+│   │   ├── ssr/ law/ bev_planner/ genad/ gaussianad/
+│   │   ├── registry.json        # Model and protocol index
+│   │   └── batch.py             # Explicit sequential batch planning/execution
+│   ├── planning -> e2e          # Legacy path compatibility
+│   ├── occupancy_prediction/    # Shared GT/Virtual voxel contract and ten adapters
+│   └── detection_3d/
+│       ├── common/              # Five-phase infos, adapters and paired runner
+│       ├── bevdepth/            # Depth-supervised baseline
+│       ├── bevformer/           # V1 baseline and shared V2 upstream source
+│       ├── polarformer/
+│       ├── sparsebev/
+│       ├── streampetr/
+│       ├── bevdet4d/
+│       ├── bevformer_v2/
+│       └── bevheight/ bevheight_plus/
+├── scripts/                     # Dataset tools, benchmark utilities, repository checks
 ├── tests/                       # Lightweight repository-contract tests
-└── docs/                        # Architecture, data, and reproduction docs
+├── docs/                        # Architecture, data, and reproduction docs
+├── outputs/                     # Local results, previews and release candidates (ignored)
+├── temp/                        # Local configs, staging and verification logs (ignored)
+├── local/                       # Archived launchers and source snapshots (ignored)
+├── models/                      # Compatibility aliases, not duplicate source
+├── occ_render -> tasks/video_generation/occ_render
+├── occ_rasterizer -> tasks/video_generation/occ_rasterizer
+└── reproductions/               # Legacy aliases and private historical deployment records
 ```
 
 Local datasets, weights, checkpoints, logs, Slurm jobs, experiment plans, and
 developer memory are intentionally excluded from the public source tree.
+The older `output/` directory remains local-only. Existing result paths and
+model environments are not relocated. Source exports include the reviewed task
+modules and relative execution aliases, not local archives. MomAD's sanitized
+adapted open-loop source and MIT license are included; historical deployment
+snapshots and closed-loop assets are not.
 
 ## Requirements
 
+The requirements below apply to VideoGeneration. Use the module-specific guides
+for E2E and detection models; do not combine their stacks in one environment.
+
 - Linux
-- Python 3.10 or newer
+- Python 3.10 for the pinned reproduction recipes
 - CUDA-compatible PyTorch for training and GPU inference
 - FFmpeg
 - NVIDIA GPU memory appropriate for the chosen resolution and frame count
@@ -98,28 +160,30 @@ throughput depend on the PyTorch/CUDA stack, attention kernels, and GPU model.
 
 ## Installation
 
-Clone the repository and create an isolated environment:
+Follow the [three-task reproduction quickstart](docs/reproduction-quickstart.md)
+for separate environments, public weight downloads, licensed-data requirements
+and real accelerator smokes. CUDA and HCU results must be reported separately.
+The original broad requirements files are not complete environment lockfiles.
+
+Clone the repository, then create a **new** environment for each task you need:
 
 ```bash
-git clone https://github.com/Huster-YZY/GenieDrive.git
-cd GenieDrive
-conda create -n exo2world python=3.10 -y
-conda activate exo2world
+git clone --branch codex/e2e-detection-occupancy-20261128 https://github.com/destinyls/Exo2World.git
+cd Exo2World
+export PYTHON=python3.10
+export ENVS="$HOME/venvs/geniedrive"
+bash scripts/reproduction/setup_env.sh video "$ENVS/video" cuda
+# Optional downstream tasks, each in a separate environment:
+bash scripts/reproduction/setup_env.sh planning "$ENVS/planning" cuda
+bash scripts/reproduction/setup_env.sh detection "$ENVS/detection" cuda
 ```
 
-Install the PyTorch build recommended for the target CUDA driver first. Then
-install the research dependencies and the editable package:
+Activate only the required environment. Build the Gaussian renderer when
+preparing conditions from raw OCC:
 
 ```bash
-python -m pip install --upgrade pip
-pip install -r occ_render/requirements.txt
-pip install -e occ_render
-```
-
-Build the CUDA Gaussian rasterizer:
-
-```bash
-pip install ./occ_rasterizer/diff-gaussian-rasterization
+source "$ENVS/video/bin/activate"
+python -m pip install --no-build-isolation --no-deps ./occ_rasterizer/diff-gaussian-rasterization
 ```
 
 Place the separately obtained Wan2.2-Fun-5B-Control files under a local path,
@@ -131,13 +195,25 @@ occ_render/models/Diffusion_Transformer/Wan2.2-Fun-5B-Control/
 
 Model and dataset licenses are independent of this repository. They are not
 redistributed here; see [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+Our four-camera GT/Virtual datasets and trained OCC/Box adapter weights are not
+publicly downloadable from this source release. Public base weights alone do
+not reproduce our reported results; the quickstart states each asset's access
+boundary and the artifacts that a minimal verification must produce.
 
 ## Prepare the Data
 
+For the five GT/Virtual dataset versions, portable archives, and private-only
+ModelScope upload preparation, see [Dataset Release Guide](docs/modelscope-datasets.md).
+This preparation does not make the datasets publicly available.
+
 The production preprocessing route is direct single-frame rendering. It reads
 calibration, ego pose, sample ordering, and 3D boxes through the official
-nuScenes-compatible API, then writes model-resolution RGB, Semantic OCC, Box
-Gaussian, and metadata into one directory.
+nuScenes-compatible API, then writes RGB, Semantic OCC, Box Gaussian, and
+metadata into one directory. The default `native` profile retains 1920 x 1080;
+the inference loader resizes those inputs to 1280 x 720 and center-crops to
+1280 x 704. Historical checkpoint reproduction instead uses the explicit
+`training_1280` profile described below; these two render paths are not
+pixel-equivalent and must not be silently interchanged.
 
 Expected source layout:
 
@@ -157,11 +233,11 @@ python data_processing/prepare_condition_dataset.py \
   --mode single_frame \
   --dataset_path /path/to/Exo2World-Dataset \
   --eval_mode train \
-  --final_output_name videos_train_single_frame_occ_box_1280x704 \
+  --final_output_name videos_train_single_frame_occ_box_1920x1080 \
   --prompt_mode semantic \
   --camera_names CAM_FRONT,CAM_RIGHT,CAM_BACK,CAM_LEFT \
-  --width 1280 \
-  --height 704 \
+  --width 1920 \
+  --height 1080 \
   --coarse_origin -64 -64 -6 \
   --coarse_res 0.1 0.1 0.1 \
   --gaussian_scale 0.08 \
@@ -173,8 +249,8 @@ Audit every generated split before training:
 
 ```bash
 python data_processing/audit_condition_dataset.py \
-  --root /path/to/Exo2World-Dataset/videos_train_single_frame_occ_box_1280x704 \
-  --meta /path/to/Exo2World-Dataset/videos_train_single_frame_occ_box_1280x704/meta_single_frame_occ_box_prompt.json \
+  --root /path/to/Exo2World-Dataset/videos_train_single_frame_occ_box_1920x1080 \
+  --meta /path/to/Exo2World-Dataset/videos_train_single_frame_occ_box_1920x1080/meta_single_frame_occ_box_prompt.json \
   --min-frames 37 \
   --split-file /path/to/Exo2World-Dataset/v1.0-trainval/split.json \
   --allowed-splits train,val \
@@ -185,8 +261,161 @@ The audit automatically checks file existence, decoding, frame counts, camera
 order, resolution agreement, split-definition disjointness, and metadata scene
 membership. It also saves a first-frame RGB/OCC/Box grid; a human must inspect
 that grid before accepting geometric alignment. The legacy `refine_occ005`
-accumulation route remains an experimental preprocessing path; its assumptions
-are documented in [Data Contract](docs/data-contract.md).
+accumulation package is retained with its own launcher, outside the default
+four-camera entrypoint; its assumptions are documented in [Data Contract](docs/data-contract.md).
+
+### Virtual OCC to Conditions
+
+The persistent entrypoint is
+[`scripts/prepare_virtual_conditions.py`](scripts/prepare_virtual_conditions.py).
+It reuses the same production OCC and Box renderers, not the temporary
+experiment launchers. Run from the repository root in the accelerator environment
+with the Gaussian rasterizer installed. No training or inference job is launched
+by this preparation command.
+
+The supported Virtual export contains `gts/` or `gts.zip`, `samples/`, and
+`v1.0-trainval/` or `v1.0-trainval.zip`. Each selected scene must have 81
+synchronized frames at 10 Hz and four cameras calibrated at 1920 x 1080. The
+OCC contract is the existing 0.1 m ego-frame dataset, not `gts_0.2.zip`.
+Pre-generated `*_infos_*.pkl` files are not used.
+
+To exclude all pose-variation candidates from a frozen strict audit and publish
+an independent nuScenes dataset, use:
+
+```bash
+python scripts/filter_virtual_dataset.py \
+  --dataset-path /path/to/virtual_vehicle_nuscenes_full \
+  --audit-report /path/to/strict_inventory/report.json \
+  --expected-excluded 168 \
+  --output-dir /path/to/virtual_vehicle_nuscenes_clean
+```
+
+This keeps exact-constant and outside-bounds motion sequences, filters the API,
+auxiliary annotations and PKL splits, and copies only retained sample/OCC assets
+(both original resolutions when present). Original poses, calibration, labels
+and the source dataset stay unchanged. Packaged `samples/LIDAR_TOP.zip` and
+training indexes keyed by `sample_token` are supported. The output has no source symlinks or
+hardlinks; a `.partial` directory becomes final only after validation. Camera
+compatibility blanks remain blanks. The manifest records exclusion lists,
+nuScenes SDK checks and file SHA256 readback; filtering alone does not establish
+static-background or generation quality.
+
+```bash
+python scripts/prepare_virtual_conditions.py \
+  --dataset-path /path/to/virtual_vehicle_nuscenes_full \
+  --output-dir /path/to/new-virtual-condition-run \
+  --eval-mode train \
+  --scene-names scene-name-a scene-name-b \
+  --condition-profile training_1280 \
+  --rasterizer-path /path/to/occ_rasterizer \
+  --dry-run
+```
+
+Remove `--dry-run` to render. Alternatively, replace `--scene-names ...` with
+`--scene-start 0 --num-scenes 3` to select a sorted API range. As in the existing
+API index, `train`/`trainval` include train and val, never test; use `--eval-mode
+test` explicitly for test scenes. Without a selection, only one scene is
+prepared. Custom `--prompt` must be non-empty; the default is the Prompt-On
+text used in the verified Virtual samples.
+
+For the historical Stage 2 checkpoint-12000, `training_1280` preserves original
+poses and calibration, applies the 2/3 intrinsic scaling and 8-pixel vertical
+crop, and rasterizes OCC and Box **directly at 1280 x 704**. It does not render
+1920 x 1080 conditions and resize the resulting videos. `--condition-profile
+native` instead preserves native-resolution conditions for the native inference
+route. Both profiles keep the frozen full-point Gaussian settings; neither uses
+point thinning, pose smoothing, static fusion, or an approximate renderer.
+
+The new output directory contains:
+
+```text
+condition_manifest.json       # Selection, source/code hashes, command, geometry, status
+source_subset/                # Unchanged API tables, selected OCC and camera files
+scene000/
+  render.log
+  condition_receipt.json      # Full decode, dimensions, frame counts, fps and SHA256
+  conditions/
+    meta_single_frame_occ_box_prompt.json
+    SEMANTIC_000000_CAM_FRONT.mp4
+    BOX_GAUSSIAN_NUSC_FRONTNESS_000000_CAM_FRONT.mp4
+    RGB_000000_CAM_FRONT.mp4
+    ...                      # Same three streams for all four cameras
+```
+
+Only selected OCC volumes are extracted, not the entire `gts.zip`. Original
+API tables are retained so sorted scene indices remain valid. Existing run
+directories are never overwritten. Failures retain logs and a `failed` manifest;
+use a new output directory for another attempt. `complete` requires all 12
+videos per scene to decode fully with exactly 81 frames at the selected size
+and 10 fps, and scene/camera/token metadata to match the source selection.
+
+Read-only verification and an OCC/Box overlay for a `training_1280` scene:
+
+```bash
+python scripts/prepare_virtual_conditions.py \
+  --output-dir /path/to/new-virtual-condition-run --validate-only
+python scripts/visualize_occ_box_conditions.py \
+  --input-dir /path/to/new-virtual-condition-run/scene000/conditions \
+  --metadata /path/to/new-virtual-condition-run/scene000/conditions/meta_single_frame_occ_box_prompt.json \
+  --output /path/to/new-local-condition-viewer
+```
+
+The overlay is for alignment inspection only: OCC and Box remain separate model
+inputs. Virtual `RGB_*` files are API-compatibility images, **not GT or RGB
+reference inputs**. Inference must use `--skip_gt_compare` and
+`--require_non_empty_prompt`; the historical `training_1280` route also requires
+the explicit `--allow_non_native_condition_input` flag to avoid a second
+resize/crop. See the complete command in the
+[Virtual condition guide](docs/virtual-conditions.md). Shape/hash checks establish
+engineering correctness, not photorealism or geometric alignment by themselves.
+
+### Real GT RGB at 1280 x 704
+
+`scripts/export_gt_rgb_dataset.py` creates an independent real-GT dataset using
+the same 1920x1080 -> 1280x720 -> center-crop 1280x704 geometry as Virtual RGB.
+It updates camera intrinsics, image metadata and infos mirrors, while preserving
+poses, 3D annotations, 10 Hz timing, LiDAR and both OCC payload resolutions.
+It includes resumable staging, no-overwrite publication and nuScenes-devkit
+validation. The source remains unchanged; model-specific training infos must be
+rebuilt and must not apply the source crop twice. See the
+[GT RGB export guide](docs/gt-rgb-nuscenes.md) for pilot and full export commands.
+
+### DiffusionDrive GT / Virtual Benchmark
+
+The [paired benchmark protocol](docs/diffusiondrive-gt-virtual-benchmark.md)
+defines GT-only versus GT+Virtual training with shared GT validation/test sets,
+recording-level leakage checks, a coherent native-to-model coordinate adapter,
+balanced temporal sampling, and three matched seeds. Its runner preserves
+full-state checkpoints, selects models on validation only, and produces a held-out
+comparison. Execution status and measured results must be checked separately;
+the implementation is not evidence of a performance improvement.
+
+### Virtual RGB Dataset Build
+
+`scripts/build_virtual_rgb_dataset.py` orchestrates read-only 0.1 m OCC/Box
+rendering, checkpoint-12000 Prompt-On inference, native JPG saving before MP4
+compression, and an independent four-camera, 10 Hz nuScenes-style export.
+Camera intrinsics use the historical 1920x1080 -> 1280x720 -> 1280x704 transform
+exactly once; poses, extrinsics and 3D annotations are preserved.
+
+Start with `plan` and `pilot --config /path/to/site.json`. The six-scene pilot
+covers train/val/test, stationary/moving poses and both camera rigs. Its first
+scene runs alone, then remaining scenes use the configured devices. Completed
+stages are checked and reused on restart; `full --accept-pilot` is a separate,
+explicit visual-acceptance gate. No model retraining is performed.
+
+For full eight-device processing, `scripts/run_virtual_rgb_fleet.py` uses a
+global **Condition -> verification -> Video Generation -> export** schedule.
+All 840 scene Conditions must finish before any diffusion worker starts.
+`node --stage all` transitions automatically; `--stage conditions`,
+`seal-conditions` and `--stage generation` allow separate operation. Condition
+and RGB completion counts are reported independently. Failed or incomplete
+Conditions block inference, and verified prior results can be reused from a
+new isolated run without overwriting an active snapshot.
+
+See [the dataset build guide](docs/virtual-rgb-dataset-build.md) for configuration,
+recovery, validation and the full output contract. Generated RGB is not GT RGB;
+this four-camera export is not a drop-in official six-camera nuScenes benchmark.
 
 ## Training
 
@@ -213,8 +442,8 @@ during both stages for the documented Prompt-On recipe.
 ```bash
 STAGE=stage1 \
 MODEL_NAME=/path/to/Wan2.2-Fun-5B-Control \
-DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1280x704 \
-DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1280x704/meta_single_frame_occ_box_prompt.json \
+DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080 \
+DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080/meta_single_frame_occ_box_prompt.json \
 OUTPUT_DIR=/path/to/experiments/exo2world_stage1 \
 MAX_TRAIN_STEPS=8000 \
 CHECKPOINTING_STEPS=500 \
@@ -227,8 +456,8 @@ bash scripts/wan2.2_fun/train_occ_box_two_stage.sh
 ```bash
 STAGE=stage2 \
 MODEL_NAME=/path/to/Wan2.2-Fun-5B-Control \
-DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1280x704 \
-DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1280x704/meta_single_frame_occ_box_prompt.json \
+DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080 \
+DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080/meta_single_frame_occ_box_prompt.json \
 STAGE1_CHECKPOINT_DIR=/path/to/experiments/exo2world_stage1/checkpoint-8000 \
 OUTPUT_DIR=/path/to/experiments/exo2world_stage2 \
 MAX_TRAIN_STEPS=12000 \
@@ -247,8 +476,8 @@ updates across both stages.
 ```bash
 STAGE=both \
 MODEL_NAME=/path/to/Wan2.2-Fun-5B-Control \
-DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1280x704 \
-DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1280x704/meta_single_frame_occ_box_prompt.json \
+DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080 \
+DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080/meta_single_frame_occ_box_prompt.json \
 STAGE1_OUTPUT_DIR=/path/to/experiments/exo2world_stage1 \
 STAGE2_OUTPUT_DIR=/path/to/experiments/exo2world_stage2 \
 STAGE1_MAX_TRAIN_STEPS=8000 \
@@ -269,8 +498,8 @@ Use the same output directory and trainable topology for a full-state resume:
 ```bash
 STAGE=stage2 \
 MODEL_NAME=/path/to/Wan2.2-Fun-5B-Control \
-DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1280x704 \
-DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1280x704/meta_single_frame_occ_box_prompt.json \
+DATASET_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080 \
+DATASET_META_NAME=/path/to/videos_train_single_frame_occ_box_1920x1080/meta_single_frame_occ_box_prompt.json \
 STAGE1_CHECKPOINT_DIR=/path/to/experiments/exo2world_stage1/checkpoint-8000 \
 OUTPUT_DIR=/path/to/experiments/exo2world_stage2 \
 RESUME_FROM_CHECKPOINT=latest \
@@ -312,11 +541,10 @@ python examples/wan2.2_fun/predict_occ_side_adapter.py \
   --base_model_path /path/to/Wan2.2-Fun-5B-Control \
   --transformer_path /path/to/checkpoint-12000/transformer \
   --lora_path /path/to/checkpoint-12000/lora.safetensors \
-  --condition_dir /path/to/videos_test_single_frame_occ_box_1280x704 \
-  --meta_path /path/to/videos_test_single_frame_occ_box_1280x704/meta_single_frame_occ_box_prompt.json \
+  --condition_dir /path/to/videos_test_single_frame_occ_box_1920x1080 \
+  --meta_path /path/to/videos_test_single_frame_occ_box_1920x1080/meta_single_frame_occ_box_prompt.json \
   --condition_prefix SEMANTIC \
   --box_condition_prefix BOX_GAUSSIAN_NUSC_FRONTNESS \
-  --camera_names CAM_FRONT,CAM_RIGHT,CAM_BACK,CAM_LEFT \
   --sample_idx 0 \
   --video_length 81 \
   --height 704 \
@@ -332,6 +560,14 @@ Inspect the generated `debug_inputs.png` before interpreting model quality. It
 must show RGB, Semantic OCC, and Box Gaussian from the same sample and frame.
 For checkpoint comparisons, keep sample IDs, prompt, seed, denoise settings,
 camera order, and output encoding fixed.
+
+For training-free quality search, add
+`--quality_search_plan config/inference_quality_search.json` to
+`predict_occ_side_adapter.py`. The model is loaded once, all raw candidates are
+preserved, and `quality_report.json` records automatic gating and selection.
+Optional `--quality_postprocess_selected` is accepted only when rescoring ranks
+the conservative deflickered output above the raw candidate. See
+[the detailed inference guide](occ_render/README.md#training-free-candidate-search).
 
 ## Reproducibility and Validation
 
@@ -354,18 +590,29 @@ Use explicit evidence labels when reporting results:
 Do not describe static validation or a one-sample smoke as model-quality
 validation.
 
-Run the public checks before opening a pull request:
+All three task entrypoints passed isolated **single-device HCU** checks on
+2026-10-16: real updates, checkpoint restoration and predictions, plus native
+Gaussian-renderer forward/backward. See the [exact tested scope and environment](docs/reproducibility.md#isolated-accelerator-validation-2026-10-16)
+and [commands for a new environment](docs/reproduction-quickstart.md).
+This is not full-size training, NVIDIA CUDA validation, or paper reproduction;
+custom data and final trained weights are still separately authorized assets.
+
+Run the public checks in an isolated test environment before opening a pull request:
 
 ```bash
-make check
-make test-model
-make lint
-make package
+python3 -m venv .venv-release
+.venv-release/bin/python -m pip install -r requirements-dev.txt
+make check PYTHON=.venv-release/bin/python
 git diff --check
 git status --short
 ```
 
 The lightweight repository checks do not require private data or model weights.
+For the full model-side CPU suite, use Python 3.12 and
+`requirements-test-model.txt` in a separate environment, then `make test-model`;
+see [Contributing](CONTRIBUTING.md). Package the three modules with
+`scripts/export_source_release.py` and verify the resulting manifest as described
+in the [release guide](docs/model-modules.md#build-a-source-release).
 `git status --short` must be empty for a tagged release. Training,
 preprocessing smoke tests, and checkpoint inference require the separately
 licensed assets and CUDA environment described above.
@@ -392,7 +639,7 @@ kernels is not guaranteed; record these differences with every result.
 
 Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request. Use the
-[issue tracker](https://github.com/Huster-YZY/GenieDrive/issues) for reproducible
+[issue tracker](https://github.com/destinyls/Exo2World/issues) for reproducible
 bugs and feature proposals.
 
 Report security vulnerabilities according to [SECURITY.md](SECURITY.md), not

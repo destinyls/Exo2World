@@ -6,6 +6,30 @@ training topology, checkpoint compatibility, or visual evaluation.
 
 ## Development Setup
 
+For source checks and CPU tests, use a separate environment. No model weights,
+PyTorch, remote server or accelerator is needed:
+
+```bash
+python3 -m venv .venv-release
+.venv-release/bin/python -m pip install -r requirements-dev.txt
+make check PYTHON=.venv-release/bin/python
+```
+
+Model development uses a separate environment; do not install these testing
+dependencies into a live experiment environment.
+
+To run the full model-side CPU suite (including nuScenes-devkit), use Python
+3.10-3.12 and `requirements-test-model.txt`. Python 3.13 is supported by the
+lightweight suite, not this NumPy 1.x / PyTorch baseline:
+
+```bash
+python3.12 -m venv .venv-release-model
+.venv-release-model/bin/python -m pip install -r requirements-test-model.txt
+make test-model PYTHON=.venv-release-model/bin/python
+```
+
+For actual model development, install the full accelerator environment separately:
+
 ```bash
 conda create -n exo2world-dev python=3.10 -y
 conda activate exo2world-dev

@@ -1,0 +1,32 @@
+{
+  "candidates": [
+    {
+      "name": "baseline_s43_g5p0_shift5_n50",
+      "seed": 43,
+      "guidance_scale": 5.0,
+      "shift": 5.0,
+      "num_inference_steps": 50
+    },
+    {
+      "name": "low_cfg_s43_g4p5_shift5_n50",
+      "seed": 43,
+      "guidance_scale": 4.5,
+      "shift": 5.0,
+      "num_inference_steps": 50
+    },
+    {
+      "name": "high_cfg_s43_g5p5_shift5_n50",
+      "seed": 43,
+      "guidance_scale": 5.5,
+      "shift": 5.0,
+      "num_inference_steps": 50
+    },
+    {
+      "name": "alternate_seed_s44_g5p0_shift5_n50",
+      "seed": 44,
+      "guidance_scale": 5.0,
+      "shift": 5.0,
+      "num_inference_steps": 50
+    }
+  ]
+}

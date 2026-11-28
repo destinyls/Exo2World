@@ -1,0 +1,2 @@
+# Isolate this client from training environments. Preparation/packing use only the stdlib.
+modelscope-hub==0.5.1

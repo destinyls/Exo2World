@@ -1,0 +1,12 @@
+{
+  "surroundocc": {"repository": "https://github.com/weiyithu/SurroundOcc.git", "revision": "419bf5b47ee07ef0610950cce5ba99168c506753", "config": "projects/configs/surroundocc/surroundocc.py"},
+  "tpvformer": {"repository": "https://github.com/wzzheng/TPVFormer.git", "revision": "459bc060901c9c4920f802252f04b290a449e4a1", "config": "config/tpv04_occupancy.py"},
+  "stcocc": {"repository": "https://github.com/lzzzzzm/STCOcc.git", "revision": "23a4a346a30ab1242ef99a54bac14d4c4c67e08c", "config": "config/stcocc/stcocc_r50_704x256_16f_occ3d_36e.py"},
+  "fbocc": {"repository": "https://github.com/NVlabs/FB-BEV.git", "revision": "6e25469256d98e7fcb52cc43efe812dc2fd2b446", "config": "occupancy_configs/fb_occ/fbocc-r50-cbgs_depth_16f_16x4_20e.py"},
+  "gaussianformer": {"repository": "https://github.com/huang-yh/GaussianFormer.git", "revision": "b7e22bfc04cd6360cdee74be5af7fdace102f0a3", "config": "config/nuscenes_gs144000.py", "variant": "GaussianFormer v1, not probabilistic GaussianFormer-2"},
+  "sparseocc": {"repository": "https://github.com/MCG-NJU/SparseOcc.git", "revision": "af4d9df83bfd1b82c2b095fca793ff7ba49d5e9f", "config": "configs/r50_nuimg_704x256_8f.py", "variant": "MCG-NJU ECCV2024 semantic occupancy"},
+  "occformer": {"repository": "https://github.com/zhangyp15/OccFormer.git", "revision": "44aee79434d6aedca0d97fe62965032505f583e7", "config": "projects/configs/occformer_nusc/occformer_nusc_r50_256x704.py"},
+  "panoocc": {"repository": "https://github.com/Robertwyq/PanoOcc.git", "revision": "3d93b119fcced35612af05587b395e8b38d8271f", "config": "projects/configs/PanoOcc/Occupancy/Occ3d-nuScenes/PanoOcc_small.py", "variant": "Occ3D semantic occupancy, not panoptic instance prediction"},
+  "cotr": {"repository": "https://github.com/NotACracker/COTR.git", "revision": "4328e0abcd1360d950bef4d1c8cbe950a01aaced", "config": "configs/cotr/cotr-bevdetocc-r50-4d-stereo-24e.py"},
+  "opus": {"repository": "https://github.com/jbwang1997/OPUS.git", "revision": "fdb17339f40168ea0ceda9615863e3f5d0c3f5ce", "config": "configs/opusv1_nusc-occ3d/opusv1-t_r50_704x256_8f_nusc-occ3d_100e.py", "variant": "OPUS V1 camera-only causal eight-frame; no future frames or LiDAR fusion"}
+}

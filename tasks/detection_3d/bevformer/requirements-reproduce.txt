@@ -1,0 +1,8 @@
+# Keep a separate environment, despite sharing the legacy OpenMMLab baseline.
+-r ../../planning/diffusiondrive/requirements-reproduce.txt
+mmsegmentation==0.30.0
+lyft-dataset-sdk==0.0.8
+trimesh==3.9.29
+plyfile==1.0.3
+networkx==2.8.8
+scikit-image==0.20.0

@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
 CHECK_SCRIPT = REPO_ROOT / "scripts" / "check_open_source_readiness.py"
 SPEC = importlib.util.spec_from_file_location("check_open_source_readiness", CHECK_SCRIPT)
 if SPEC is None or SPEC.loader is None:

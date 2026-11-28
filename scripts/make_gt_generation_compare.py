@@ -12,8 +12,8 @@ import numpy as np
 
 
 CAMERA_LAYOUT = (
-    ("CAM_FRONT_LEFT", "CAM_FRONT", "CAM_FRONT_RIGHT"),
-    ("CAM_BACK_RIGHT", "CAM_BACK", "CAM_BACK_LEFT"),
+    ("CAM_FRONT", "CAM_RIGHT"),
+    ("CAM_BACK", "CAM_LEFT"),
 )
 
 
@@ -28,8 +28,8 @@ class VideoSpec:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Stack GT six-view RGB and generated six-view RGB into one comparison "
-            "video. Inputs can be a prebuilt surround mp4 or six per-camera mp4s."
+            "Stack GT four-view RGB and generated four-view RGB into one comparison "
+            "video. Inputs can be a prebuilt surround mp4 or four per-camera mp4s."
         )
     )
     parser.add_argument("--gt-surround", type=Path, default=None)
@@ -58,7 +58,7 @@ def open_video(path: Path) -> cv2.VideoCapture:
 
 
 def video_spec(cap: cv2.VideoCapture) -> VideoSpec:
-    fps = cap.get(cv2.CAP_PROP_FPS) or 12.0
+    fps = cap.get(cv2.CAP_PROP_FPS) or 10.0
     return VideoSpec(
         width=int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),
         height=int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),
@@ -108,10 +108,10 @@ class SurroundReader:
             return self._surround_spec
 
         frame_count = min(video_spec(cap).frames for cap in self._caps.values())
-        fps = next(iter(self._caps.values())).get(cv2.CAP_PROP_FPS) or 12.0
+        fps = next(iter(self._caps.values())).get(cv2.CAP_PROP_FPS) or 10.0
         return VideoSpec(
-            width=self._camera_width * 3,
-            height=self._camera_height * 2,
+            width=self._camera_width * len(CAMERA_LAYOUT[0]),
+            height=self._camera_height * len(CAMERA_LAYOUT),
             frames=int(frame_count),
             fps=float(fps),
         )
