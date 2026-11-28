@@ -94,11 +94,11 @@ Height and BEVDepth native pooling commands are in their individual READMEs.
 For SurroundOcc, TPVFormer, STCOcc, FB-OCC, SparseOcc, OccFormer, PanoOcc, COTR
 and OPUS, use the pinned upstream source's compatible legacy Torch/MMCV1/MMDet2
 environment. The shared tested HCU stack is Torch2.7.1/HIP6.3, MMCV1.7.2,
-MMDetection2.28.2; see [historical environment records](../../tasks/occupancy_prediction/VALIDATION.md).
+MMDetection2.28.2; see [historical environment records](../../tasks/occupancy/VALIDATION.md).
 For a new CUDA candidate start from the isolated planning base above, then:
 
 ```bash
-python -m pip install -r tasks/occupancy_prediction/requirements-common.txt
+python -m pip install -r tasks/occupancy/requirements-common.txt
 python -m pip install mmsegmentation==0.30.0 einops==0.8.1
 ```
 
@@ -116,7 +116,7 @@ MMLab extensions. The tested HCU family uses Python3.10, vendor Torch2.7.1,
 HIP6.3.25405, MMCV2.0.1, MMEngine0.10.7, MMDetection3.0.0,
 MMSegmentation1.0.0, MMDetection3D1.1.1 and vendor spconv.
 
-- GaussianFormer: follow [HCU setup](../../tasks/occupancy_prediction/gaussianformer/HCU.md),
+- GaussianFormer: follow [HCU setup](../../tasks/occupancy/gaussianformer/HCU.md),
   including pinned MMCV/spconv source, separate venv, build and environment check.
 - GaussianAD: follow [native setup](../../tasks/e2e/gaussianad/README.md#hcu-environment-and-verification),
   install `requirements-modern-extra.txt`, then run its `ops.py --work NEW_DIR`

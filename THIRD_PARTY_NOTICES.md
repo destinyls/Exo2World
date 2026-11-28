@@ -62,7 +62,7 @@ authorization; the Exo2World MIT license does not relicense them. See the
 
 The occupancy-prediction adapters fetch exact upstream revisions separately;
 they do not relicense or vendor those repositories into the public task module.
-See `tasks/occupancy_prediction/sources.json`. Preserve their license files when
+See `tasks/occupancy/sources.json`. Preserve their license files when
 packaging a private qualification. In particular, FB-BEV has NVIDIA research
 license terms, and GaussianFormer's Gaussian aggregation includes separate
 GRAPHDECO non-commercial research/evaluation terms. A working adapter does not
@@ -72,14 +72,14 @@ The additional OccFormer, COTR and OPUS sources retain their upstream
 license files. PanoOcc is GPL-3.0; its separate download/integration must not be
 represented as covered only by this repository's MIT license. The four additional
 adapters' scope and qualification boundaries are documented in
-`tasks/occupancy_prediction/NEW_MODELS.md`.
+`tasks/occupancy/NEW_MODELS.md`.
 
 Archived FlashOcc artifacts retain their upstream license files. FlashOcc is no
 longer a maintained adapter; its removal does not change historical license terms.
 
 GaussianFormer's optional HCU environment builds MMCV and
 [HYGON-AI/spconv-das](https://github.com/HYGON-AI/spconv-das) from the commits in
-`tasks/occupancy_prediction/gaussianformer/hcu-sources.json`. Both dependency
+`tasks/occupancy/gaussianformer/hcu-sources.json`. Both dependency
 repositories carry Apache-2.0 licenses; retain their notices separately from
 GaussianFormer's aggregation license. HCU support does not remove the latter's
 non-commercial restrictions.

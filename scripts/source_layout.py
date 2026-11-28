@@ -14,6 +14,7 @@ LEGACY_PATHS = {
 COMPATIBILITY_PATHS = {
     **LEGACY_PATHS,
     "tasks/planning": "tasks/e2e",
+    "tasks/occupancy_prediction": "tasks/occupancy",
     "models/VideoGeneration": "tasks/video_generation/occ_render",
     "models/DiffusionDrive": "tasks/e2e/diffusiondrive",
     "models/BEVFormer": "tasks/detection_3d/bevformer",

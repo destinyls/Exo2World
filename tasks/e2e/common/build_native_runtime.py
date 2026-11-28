@@ -62,7 +62,7 @@ def build(model, destination, image_protocol=LEGACY):
             path = base / name
             path.write_text(operation(path.read_text()))
     if model == "gaussianad":
-        shutil.copy2(e2e.parent / 'occupancy_prediction/gaussianformer/sparse.py', destination / 'sparse_features.py')
+        shutil.copy2(e2e.parent / 'occupancy/gaussianformer/sparse.py', destination / 'sparse_features.py')
         spec = importlib.util.spec_from_file_location("gaussianad_map_free", e2e / model / "map_free.py")
         patch = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(patch)

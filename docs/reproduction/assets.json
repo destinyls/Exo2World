@@ -272,8 +272,8 @@
     },
     "surroundocc": {
       "name": "SurroundOcc",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/surroundocc/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/surroundocc/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -286,8 +286,8 @@
     },
     "tpvformer": {
       "name": "TPVFormer",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/tpvformer/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/tpvformer/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -300,8 +300,8 @@
     },
     "stcocc": {
       "name": "STCOcc",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/stcocc/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/stcocc/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -314,8 +314,8 @@
     },
     "fbocc": {
       "name": "FB-OCC",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/fbocc/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/fbocc/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -328,8 +328,8 @@
     },
     "gaussianformer": {
       "name": "GaussianFormer v1",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/gaussianformer/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/gaussianformer/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "modern_gaussian",
       "datasets": [
@@ -342,8 +342,8 @@
     },
     "sparseocc": {
       "name": "SparseOcc",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/sparseocc/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/sparseocc/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -356,8 +356,8 @@
     },
     "occformer": {
       "name": "OccFormer",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/occformer/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/occformer/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -370,8 +370,8 @@
     },
     "panoocc": {
       "name": "PanoOcc",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/panoocc/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/panoocc/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -384,8 +384,8 @@
     },
     "cotr": {
       "name": "COTR",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/cotr/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/cotr/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -398,8 +398,8 @@
     },
     "opus": {
       "name": "OPUS V1",
-      "task": "occupancy_prediction",
-      "readme": "tasks/occupancy_prediction/opus/README.md",
+      "task": "occupancy",
+      "readme": "tasks/occupancy/opus/README.md",
       "source": "fetch_pinned_upstream",
       "environment": "occupancy_legacy",
       "datasets": [
@@ -460,28 +460,28 @@
     "fcos3d_r101": {
       "kind": "initialization",
       "access": "upstream_manual",
-      "guide": "tasks/occupancy_prediction/surroundocc/README.md",
+      "guide": "tasks/occupancy/surroundocc/README.md",
       "use": "FCOS3D R101-DCN backbone/FPN; not a complete occupancy model",
       "sha256": null
     },
     "bevdet_stereo_initializer": {
       "kind": "initialization",
       "access": "upstream_manual",
-      "guide": "tasks/occupancy_prediction/cotr/README.md",
+      "guide": "tasks/occupancy/cotr/README.md",
       "use": "Exact BEVDet/BEVStereo initializer required by the model's pinned adapter",
       "sha256": null
     },
     "fbocc_depth_initializer": {
       "kind": "initialization",
       "access": "upstream_manual",
-      "guide": "tasks/occupancy_prediction/fbocc/README.md",
+      "guide": "tasks/occupancy/fbocc/README.md",
       "use": "r50_256x705_depth_pretrain.pth; image and depth initialization",
       "sha256": null
     },
     "nuimages_r50": {
       "kind": "initialization",
       "access": "upstream_manual",
-      "guide": "tasks/occupancy_prediction/sparseocc/README.md",
+      "guide": "tasks/occupancy/sparseocc/README.md",
       "use": "nuImages cascade MaskRCNN R50 image backbone; not ImageNet R50",
       "sha256": null
     },

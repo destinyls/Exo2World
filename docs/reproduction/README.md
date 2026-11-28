@@ -58,16 +58,16 @@ labeling are not supplied by this repository.
 
 | Model | Source acquisition | Initializer key | Trained package access |
 | --- | --- | --- | --- |
-| [SurroundOcc](../../tasks/occupancy_prediction/surroundocc/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
-| [TPVFormer](../../tasks/occupancy_prediction/tpvformer/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
-| [STCOcc](../../tasks/occupancy_prediction/stcocc/README.md) | Separate pinned upstream | `bevdet_stereo_initializer` | Not listed |
-| [FB-OCC](../../tasks/occupancy_prediction/fbocc/README.md) | Separate pinned upstream | `fbocc_depth_initializer` | Not listed |
-| [GaussianFormer v1](../../tasks/occupancy_prediction/gaussianformer/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
-| [SparseOcc](../../tasks/occupancy_prediction/sparseocc/README.md) | Separate pinned upstream | `nuimages_r50` | Not listed |
-| [OccFormer](../../tasks/occupancy_prediction/occformer/README.md) | Separate pinned upstream | `resnet50_v1` | Not listed |
-| [PanoOcc](../../tasks/occupancy_prediction/panoocc/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
-| [COTR](../../tasks/occupancy_prediction/cotr/README.md) | Separate pinned upstream | `bevdet_stereo_initializer` | Not listed |
-| [OPUS V1](../../tasks/occupancy_prediction/opus/README.md) | Separate pinned upstream | `nuimages_r50` | Not listed |
+| [SurroundOcc](../../tasks/occupancy/surroundocc/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
+| [TPVFormer](../../tasks/occupancy/tpvformer/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
+| [STCOcc](../../tasks/occupancy/stcocc/README.md) | Separate pinned upstream | `bevdet_stereo_initializer` | Not listed |
+| [FB-OCC](../../tasks/occupancy/fbocc/README.md) | Separate pinned upstream | `fbocc_depth_initializer` | Not listed |
+| [GaussianFormer v1](../../tasks/occupancy/gaussianformer/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
+| [SparseOcc](../../tasks/occupancy/sparseocc/README.md) | Separate pinned upstream | `nuimages_r50` | Not listed |
+| [OccFormer](../../tasks/occupancy/occformer/README.md) | Separate pinned upstream | `resnet50_v1` | Not listed |
+| [PanoOcc](../../tasks/occupancy/panoocc/README.md) | Separate pinned upstream | `fcos3d_r101` | Not listed |
+| [COTR](../../tasks/occupancy/cotr/README.md) | Separate pinned upstream | `bevdet_stereo_initializer` | Not listed |
+| [OPUS V1](../../tasks/occupancy/opus/README.md) | Separate pinned upstream | `nuimages_r50` | Not listed |
 
 ## VideoGeneration and Protocol Boundaries
 

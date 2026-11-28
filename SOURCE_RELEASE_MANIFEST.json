@@ -68,13 +68,13 @@
     },
     {
       "path": "Makefile",
-      "sha256": "1e29b64cc4e4ff4ea7c93f9fc034a05ad99ee721bdc28419a767e17630c4c82c",
-      "bytes": 3495
+      "sha256": "0a9106efcfb2ce3822ba8faf33e2dbfb10ab0faeb8b1a0dcc4de73fcc885c559",
+      "bytes": 3484
     },
     {
       "path": "README.md",
-      "sha256": "3c81653296ab0bb441947405dab26687abea4db493fa677764cea7767209dac2",
-      "bytes": 32932
+      "sha256": "7d48c4f71ac488c52d35e2c64c0afe9133ce1cf4d803171ef82eb82515e5302a",
+      "bytes": 32899
     },
     {
       "path": "SECURITY.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "943468ed4335d71905419129cf6152020ccb45bef9ebe73a73a5978b6467b8c2",
-      "bytes": 6646
+      "sha256": "eb12aae469bb4552f892ab954357ec19bfa3cb5ed0692e604b441affd20c987a",
+      "bytes": 6613
     },
     {
       "path": "VENDOR_SOURCE_MANIFEST.json",
@@ -233,13 +233,13 @@
     },
     {
       "path": "docs/multitask-release.md",
-      "sha256": "81994ddffb1ac5bf78bdc41b2ba47c5c54e6acee8890db203cc3577cd3552586",
-      "bytes": 5882
+      "sha256": "3bd4c0e326512bbea6b1cd4af182d99c18a25c542eda1f38b3b79c7ad3bd30db",
+      "bytes": 5816
     },
     {
       "path": "docs/occupancy-prediction-benchmark-survey-20261021.md",
-      "sha256": "68d4096dc0a57632b9f7f68a248644385d81b8f9a48e907f159b8b1750df43bf",
-      "bytes": 26971
+      "sha256": "38c088212a783754ee32a5a8904e0354e84cc06e55f6d020417dae25e6136f34",
+      "bytes": 26960
     },
     {
       "path": "docs/reproducibility.md",
@@ -248,13 +248,13 @@
     },
     {
       "path": "docs/reproduction/README.md",
-      "sha256": "f12d6b5de31a83d17302ac52291ae71a8d88e07705d82251f186a14ed2ea7e29",
-      "bytes": 6056
+      "sha256": "822236aae012755c76c23470a20689a77ee861558a580351e6dde56144933f02",
+      "bytes": 5946
     },
     {
       "path": "docs/reproduction/assets.json",
-      "sha256": "255b8b79255b3e70e113f1ac5ce2a50231a40729f6aec0b6aea4c5f5f8c36db9",
-      "bytes": 60059
+      "sha256": "b75e34cb25080fc64dc04f2e673db5b7dcb8ecd38fa9358a83eddb3d4a357bf0",
+      "bytes": 59795
     },
     {
       "path": "docs/reproduction/assets.md",
@@ -278,18 +278,18 @@
     },
     {
       "path": "docs/reproduction/environments.md",
-      "sha256": "b4eaa8b394ca7dfb4db9e2d21c6d24954b270ed1511d26ebd3ebc755365b1da6",
-      "bytes": 6986
+      "sha256": "93dabf2011b7ce06c750c47b59877f4760d9478ab033cd4fa5745fab76721cb6",
+      "bytes": 6953
     },
     {
       "path": "docs/reproduction/occupancy.md",
-      "sha256": "66d98d1e60765e63c2af6491088a36c8f69917371a49092f1b75ee294b12623b",
-      "bytes": 7886
+      "sha256": "79d2b741d1e402c17392d4044046f354829768dd80cb3abb62d103d1c1219615",
+      "bytes": 7787
     },
     {
       "path": "docs/reproduction/validation.md",
-      "sha256": "63ec9306ba9dd677a2f4aedac8290cd7cbf06c0726857346440b7bda6c2fa06a",
-      "bytes": 5754
+      "sha256": "e0c5ff75f348fc2bce3e0857efbc9aa3bab43e279fe4ee82ddbee4a02204fb8d",
+      "bytes": 5743
     },
     {
       "path": "docs/reproduction-quickstart.md",
@@ -313,8 +313,8 @@
     },
     {
       "path": "docs/workspace-layout.md",
-      "sha256": "ef48313d96c91e46400768b5319631e958121eaa568a6c84231886674fd82dbe",
-      "bytes": 4704
+      "sha256": "78109d9791f44e71ed46f048d4c31872e13c89a1d0e9863c0cc329611a5ed54c",
+      "bytes": 4748
     },
     {
       "path": "models/BEVFormer",
@@ -406,8 +406,8 @@
     },
     {
       "path": "scripts/check_open_source_readiness.py",
-      "sha256": "611cf57c4cd3728bdefebe72112f8c776f9cc258ba9732482de7ae9771d68401",
-      "bytes": 14865
+      "sha256": "e7a3de218329b3da5fe380597717f415f006d97d524fd286b5642bd1d9fef37f",
+      "bytes": 14832
     },
     {
       "path": "scripts/compare_virtual_stabilization.py",
@@ -456,8 +456,8 @@
     },
     {
       "path": "scripts/export_source_release.py",
-      "sha256": "f75318052734ca459d0befe6029c330f953b2e24b574f16411b1790ed7222ebf",
-      "bytes": 6074
+      "sha256": "945b0ac22ade9e196b3676bd97fdf2c43779e838e1e2d3544bfcc039faa04041",
+      "bytes": 6063
     },
     {
       "path": "scripts/export_vendor_sources.py",
@@ -661,8 +661,8 @@
     },
     {
       "path": "scripts/source_layout.py",
-      "sha256": "f98c49e45da7c6a98029f5bc233dd2f1d8e58132c642018e1bce3ec945ab07e6",
-      "bytes": 2921
+      "sha256": "467fb4614675fcf8f4d4182b1d82ce3f3dab7755632f1753696c3fa6fb278299",
+      "bytes": 2974
     },
     {
       "path": "scripts/stabilize_virtual_stationary.py",
@@ -716,8 +716,8 @@
     },
     {
       "path": "tasks/README.md",
-      "sha256": "4482cccb1ad9b20a9813fa6bdbba0a097d437447368fea708b839388a4764899",
-      "bytes": 2710
+      "sha256": "4ac3abb977cec40d6dfaabccd54f7b96b4122244c3577c4e5e2fd8b113353d4e",
+      "bytes": 2666
     },
     {
       "path": "tasks/detection_3d/README.md",
@@ -15216,8 +15216,8 @@
     },
     {
       "path": "tasks/e2e/common/build_native_runtime.py",
-      "sha256": "37509fb47feff5db9c01b5e160ec14f29601653f52d1c85e9113f9b18414126f",
-      "bytes": 6167
+      "sha256": "97e47d88f508aa87bf6d33deae5929fa3ecb7896ec3bb3972aa1b66ff56025ec",
+      "bytes": 6156
     },
     {
       "path": "tasks/e2e/common/build_sparse_formal.py",
@@ -20145,694 +20145,698 @@
       "bytes": 10184
     },
     {
-      "path": "tasks/occupancy_prediction/NEW_MODELS.md",
-      "sha256": "779b811d500c9abc267266831f15cc764efb56e82fe7e6bb87a6789734a57340",
-      "bytes": 9157
+      "path": "tasks/occupancy/NEW_MODELS.md",
+      "sha256": "e9b45a39568e242a74f246b2433ffa241ceb36c273cd1e9bdf68fcc90ca2d6ae",
+      "bytes": 9113
     },
     {
-      "path": "tasks/occupancy_prediction/PERFORMANCE.md",
-      "sha256": "e008601cdc23ad8afa7e3dad6fcbe46cf1f88e1b5019fa9b2b452351c0b65a65",
-      "bytes": 35876
+      "path": "tasks/occupancy/PERFORMANCE.md",
+      "sha256": "f93b6564e0169b056208d6491113ea25b5e94c3ae8c1914b9f48b45fb9371a13",
+      "bytes": 35821
     },
     {
-      "path": "tasks/occupancy_prediction/README.md",
-      "sha256": "fabe14d92484307b6be3f8ab5f6ee3cebcb0e9166e17fee6b4ef4c5f7c2f8390",
-      "bytes": 14844
+      "path": "tasks/occupancy/README.md",
+      "sha256": "486367a6fc439c4b7d7ce140120275b10cd8f8c7d7c1f067b86f905e57681666",
+      "bytes": 15167
     },
     {
-      "path": "tasks/occupancy_prediction/TRAINING.md",
+      "path": "tasks/occupancy/TRAINING.md",
       "sha256": "52b098191ea7d6bb28a8e080ca1a83707b7904bd4dc2b6cc12c43b03aa1259c5",
       "bytes": 6142
     },
     {
-      "path": "tasks/occupancy_prediction/VALIDATION.md",
-      "sha256": "70b287edcd677b7889fa03e856f05ed4ff7521141b7f775b74a5ad4272e06ec4",
-      "bytes": 14135
+      "path": "tasks/occupancy/VALIDATION.md",
+      "sha256": "badbf80b503cba87aabca276d83951d0e9c218b26921e2c6caf5045b2e86efae",
+      "bytes": 14124
     },
     {
-      "path": "tasks/occupancy_prediction/__init__.py",
+      "path": "tasks/occupancy/__init__.py",
       "sha256": "bd0beabd11d7d10b37cac06508401c87df899e2e0b2b8ab9b21fd8972a796fd2",
       "bytes": 81
     },
     {
-      "path": "tasks/occupancy_prediction/common/__init__.py",
+      "path": "tasks/occupancy/common/__init__.py",
       "sha256": "ec764fc2eccbec4b59043769f257bec8f0e26c89ad492429be9c5ef22973713f",
       "bytes": 71
     },
     {
-      "path": "tasks/occupancy_prediction/common/backward_probe.py",
+      "path": "tasks/occupancy/common/backward_probe.py",
       "sha256": "a288f068ec6c5b378e8303d143e86ccd80486c9c965370d9941899227cc2b953",
       "bytes": 3981
     },
     {
-      "path": "tasks/occupancy_prediction/common/bevdet_inputs.py",
+      "path": "tasks/occupancy/common/bevdet_inputs.py",
       "sha256": "541d9ce396cf6c1588b085270b20e937584d47f47b03b3fddb6ba55f01565ed8",
       "bytes": 1135
     },
     {
-      "path": "tasks/occupancy_prediction/common/build_ops.py",
+      "path": "tasks/occupancy/common/build_ops.py",
       "sha256": "a3ba77cd898f6f586a758b416f559e333bf3b223ed15371d618ecc92f7a112e9",
       "bytes": 1429
     },
     {
-      "path": "tasks/occupancy_prediction/common/channel_first_segments.py",
+      "path": "tasks/occupancy/common/channel_first_segments.py",
       "sha256": "24c1ca81bd0ddc97433ec338758ab92007740eb1a5c6515eadd62931ce2b1854",
       "bytes": 2196
     },
     {
-      "path": "tasks/occupancy_prediction/common/compat.py",
+      "path": "tasks/occupancy/common/compat.py",
       "sha256": "b93e1d84c9feb13afe967170ba04104bdcca47b07d850e598a66a374a21705f8",
       "bytes": 1313
     },
     {
-      "path": "tasks/occupancy_prediction/common/dataset.py",
+      "path": "tasks/occupancy/common/dataset.py",
       "sha256": "72d12621dfbe18b0b19d5b3f17d298e21d8342b3e30f109273e6f8338d4512c2",
       "bytes": 4969
     },
     {
-      "path": "tasks/occupancy_prediction/common/deterministic_resampling.py",
+      "path": "tasks/occupancy/common/deterministic_resampling.py",
       "sha256": "9833f1bb4ed6fd39199df603a56b6348a34bfc351330fad995652953c6de355c",
       "bytes": 12152
     },
     {
-      "path": "tasks/occupancy_prediction/common/distributed.py",
+      "path": "tasks/occupancy/common/distributed.py",
       "sha256": "b34858c0ec177105b2b7dec7d4f58252568a3173096b654e9ad020859aac99d6",
       "bytes": 1427
     },
     {
-      "path": "tasks/occupancy_prediction/common/formal.py",
+      "path": "tasks/occupancy/common/formal.py",
       "sha256": "aa2913deac4d36a7f7b58eced73e45548bc1f25d19436f787e03a4b086eee154",
       "bytes": 19571
     },
     {
-      "path": "tasks/occupancy_prediction/common/fused_resampling.py",
+      "path": "tasks/occupancy/common/fused_resampling.py",
       "sha256": "dff4dda82e2e6fb46e99687e36d8a19cf2d17a278c7087457d3ee129a210e1ec",
       "bytes": 10750
     },
     {
-      "path": "tasks/occupancy_prediction/common/gradients.py",
+      "path": "tasks/occupancy/common/gradients.py",
       "sha256": "617b4ef548682d02ad88b6c0063be23ca5fe3bbf369902a85b26e631a9a36bb4",
       "bytes": 606
     },
     {
-      "path": "tasks/occupancy_prediction/common/grid.py",
+      "path": "tasks/occupancy/common/grid.py",
       "sha256": "b3c9304118d6cd17131d9206a3e1db263b966d12486d9c4c6dfc1278cd901dfd",
       "bytes": 4591
     },
     {
-      "path": "tasks/occupancy_prediction/common/inputs.py",
+      "path": "tasks/occupancy/common/inputs.py",
       "sha256": "76735a68c3c5a3f6b00a3e9b5a068bb2e93ff5fbaa60d004b8e5b856264e57dd",
       "bytes": 3753
     },
     {
-      "path": "tasks/occupancy_prediction/common/kernel_candidates.py",
+      "path": "tasks/occupancy/common/kernel_candidates.py",
       "sha256": "7e4bed24e69563b2d7094d1486dc86e764dd2de6f505e9e884e871dc6d46d16f",
       "bytes": 1048
     },
     {
-      "path": "tasks/occupancy_prediction/common/kernel_diagnosis.py",
-      "sha256": "dcc7f592b978bb44e78896ad76469c46370b617b208b0970360bed9f57f1ef7c",
-      "bytes": 5853
+      "path": "tasks/occupancy/common/kernel_diagnosis.py",
+      "sha256": "8bcc01f19f5538753c6e7c838c340c916f0aed8b0d117882701bd7db575d556d",
+      "bytes": 5809
     },
     {
-      "path": "tasks/occupancy_prediction/common/matching_diagnosis.py",
+      "path": "tasks/occupancy/common/matching_diagnosis.py",
       "sha256": "f62f0754948f12e29c06e3c20b43e88e7b38bb0e1bcdf38df90301347c2609b9",
       "bytes": 5625
     },
     {
-      "path": "tasks/occupancy_prediction/common/matching_dot.py",
+      "path": "tasks/occupancy/common/matching_dot.py",
       "sha256": "1e2a3e61b9b26c477bee3118211d41b3c7b215b73f4aad5ff617335d0cde59de",
       "bytes": 1426
     },
     {
-      "path": "tasks/occupancy_prediction/common/matching_dot_kernel.py",
+      "path": "tasks/occupancy/common/matching_dot_kernel.py",
       "sha256": "a43f559efd67804ee4fdc797a939215726c0607fd41ff9212a9a712d3460df2d",
       "bytes": 1500
     },
     {
-      "path": "tasks/occupancy_prediction/common/matching_dot_ordered_kernel.py",
+      "path": "tasks/occupancy/common/matching_dot_ordered_kernel.py",
       "sha256": "22311313180c1bc0add356f09545dfc13fa20e2084698f5ab29eea5cfaeb47ff",
       "bytes": 2223
     },
     {
-      "path": "tasks/occupancy_prediction/common/metrics.py",
+      "path": "tasks/occupancy/common/metrics.py",
       "sha256": "35b710000a10e116de9bc0b67e0c8231839bdf731416491bdb5a04c43b26bd7e",
       "bytes": 2915
     },
     {
-      "path": "tasks/occupancy_prediction/common/ordered_attention.py",
+      "path": "tasks/occupancy/common/ordered_attention.py",
       "sha256": "82c59a8cb7e9ae0de0ad727cea2d390d5a9cd85083eb96b3a9cd8a5d43871efb",
       "bytes": 2347
     },
     {
-      "path": "tasks/occupancy_prediction/common/ordered_deform_conv.py",
+      "path": "tasks/occupancy/common/ordered_deform_conv.py",
       "sha256": "0516cba6bd82056f994f90a9bc1256619ac8474a3161d28b6678994ac2d60023",
       "bytes": 2990
     },
     {
-      "path": "tasks/occupancy_prediction/common/pipeline.py",
+      "path": "tasks/occupancy/common/pipeline.py",
       "sha256": "c3694a3db0720fe54309152b717ecd5e20eb361529372ff222bc9cc7a0804de4",
       "bytes": 3573
     },
     {
-      "path": "tasks/occupancy_prediction/common/prepared_inputs.py",
+      "path": "tasks/occupancy/common/prepared_inputs.py",
       "sha256": "5a75c419536a37334abc407030186ba4d04acf8b030c1bd39d18696fb4162832",
       "bytes": 2096
     },
     {
-      "path": "tasks/occupancy_prediction/common/qualification.py",
+      "path": "tasks/occupancy/common/qualification.py",
       "sha256": "8f10d000e4014c8c4a9a10af265bf4e92660dccd0231eba3b22459a8db2133a9",
       "bytes": 4006
     },
     {
-      "path": "tasks/occupancy_prediction/common/replay_comparison.py",
+      "path": "tasks/occupancy/common/replay_comparison.py",
       "sha256": "d2d7d74f12bbef57a8f5e97c3694b5753fb05b9bace52e15575468fd8d452714",
       "bytes": 4494
     },
     {
-      "path": "tasks/occupancy_prediction/common/runtime.py",
-      "sha256": "ca62863bee0df0d99bfcde966fb9b10b0d61e8377ba1f340c6cb13c44a5f893b",
-      "bytes": 3011
+      "path": "tasks/occupancy/common/runtime.py",
+      "sha256": "40c45d0e9934f2ab5a1b998678d43d5f3415556482a6ac9497ca59313f32a2e0",
+      "bytes": 3000
     },
     {
-      "path": "tasks/occupancy_prediction/common/stride_coordinates.py",
+      "path": "tasks/occupancy/common/stride_coordinates.py",
       "sha256": "0837ba308af9debd791a10e3df5a2933f2245e38d87c87baa3a9fe27a6b7931c",
       "bytes": 4494
     },
     {
-      "path": "tasks/occupancy_prediction/common/update_profile.py",
+      "path": "tasks/occupancy/common/update_profile.py",
       "sha256": "d102ce8622bd85b3c04308298cb93762a5cf6e0486b394746ad0838e615422af",
       "bytes": 1903
     },
     {
-      "path": "tasks/occupancy_prediction/cotr/README.md",
-      "sha256": "0dc78a985c358755211ad2407621bfe9d45c77ff37db0565d80c886ae7319178",
-      "bytes": 3452
+      "path": "tasks/occupancy/cotr/README.md",
+      "sha256": "4e4a4a535d80016bf6e1dccc94e1ec774ee67c9e48218235c99cc734a1ce0f13",
+      "bytes": 3441
     },
     {
-      "path": "tasks/occupancy_prediction/cotr/__init__.py",
+      "path": "tasks/occupancy/cotr/__init__.py",
       "sha256": "80597e3fe99e09f19b53feebb7188dc08b08e5f180a34a83a4f77a4104518023",
       "bytes": 57
     },
     {
-      "path": "tasks/occupancy_prediction/cotr/adapter.py",
+      "path": "tasks/occupancy/cotr/adapter.py",
       "sha256": "144c2528cf3816119b02d278af8e169f457da793fcb0f455f27a64e119085872",
       "bytes": 3460
     },
     {
-      "path": "tasks/occupancy_prediction/fbocc/README.md",
-      "sha256": "0c76a8da856490b527c48099be3811cc74a04de208744b1144e752a6e2b19a44",
-      "bytes": 3405
+      "path": "tasks/occupancy/fbocc/README.md",
+      "sha256": "d0dcdb067be506a23b7db82d5be865ea9c1d0f39a9699c9be8bbdb9d90a3c64f",
+      "bytes": 3394
     },
     {
-      "path": "tasks/occupancy_prediction/fbocc/__init__.py",
+      "path": "tasks/occupancy/fbocc/__init__.py",
       "sha256": "d430e57e0a6197f43ec4984e257e3147242cdf9f1be95561f74104b353b84088",
       "bytes": 56
     },
     {
-      "path": "tasks/occupancy_prediction/fbocc/adapter.py",
+      "path": "tasks/occupancy/fbocc/adapter.py",
       "sha256": "5b4bd48d234434844ee1c0cd7535f8b077430325b149e921a4ada07a24734d3f",
       "bytes": 3534
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/HCU.md",
-      "sha256": "911230d47d2a0730e93f1377d11f9a7337fe0549172e58ed97c7b28ab5d3317d",
-      "bytes": 6225
+      "path": "tasks/occupancy/gaussianformer/HCU.md",
+      "sha256": "419b20f3325aa86f3db10ce5c85bbbf7527ca98f935daf7df4a8a94370befa05",
+      "bytes": 6181
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/README.md",
-      "sha256": "2eb92e6e59a961488b42c024ac45b1702e9b4903e91862e3f03ec3b31cbae7a9",
-      "bytes": 3360
+      "path": "tasks/occupancy/gaussianformer/README.md",
+      "sha256": "353f73a88b48c3b22c9b9493cc94e0c2645fd0a9a4796045a99d1b661193d162",
+      "bytes": 3349
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/__init__.py",
+      "path": "tasks/occupancy/gaussianformer/__init__.py",
       "sha256": "c03cf748cf5a191214da49c24812f7a8d928484e6e7173e50630e3c40ff1f0e8",
       "bytes": 88
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/adapter.py",
-      "sha256": "80a0133d5dc9f5d45d77fc8dc5946d22060f72386f862798f4215f03ce988b0c",
-      "bytes": 5105
+      "path": "tasks/occupancy/gaussianformer/adapter.py",
+      "sha256": "f0e51feacc9514aa0a89a2de54c1498814f41afd6202c645043d69e7a87dda09",
+      "bytes": 5094
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/dependencies.py",
+      "path": "tasks/occupancy/gaussianformer/dependencies.py",
       "sha256": "e5165681dd1d34f73dbc440e68d2e82c7d8b5a836e1fba6dda6f8cf6168adbae",
       "bytes": 2248
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/environment.py",
+      "path": "tasks/occupancy/gaussianformer/environment.py",
       "sha256": "2a5d81dc89e1c2d0bfc9675c6f63a3806e302dc9642f51e014370091fcf4b13e",
       "bytes": 1681
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/hcu-sources.json",
+      "path": "tasks/occupancy/gaussianformer/hcu-sources.json",
       "sha256": "fa4c215c5f62baaf181f939b5778e083347d2d21a041f040cdf79ca713ddc05f",
       "bytes": 560
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/ops.py",
-      "sha256": "ce7a20a69ea63444942ae8562bc1a5026fb393d79017691e618d4931fdf22136",
-      "bytes": 4936
+      "path": "tasks/occupancy/gaussianformer/ops.py",
+      "sha256": "ab33eaf37c689d563ea6312d4dfc5c7dce73112b66475f333519e4507e052526",
+      "bytes": 4925
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/probe.py",
+      "path": "tasks/occupancy/gaussianformer/probe.py",
       "sha256": "e103042236a7074add3f3333136c4aef0145b52366972d27eb5c57919ee59c64",
       "bytes": 6315
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/requirements-hcu.txt",
+      "path": "tasks/occupancy/gaussianformer/requirements-hcu.txt",
       "sha256": "3a5ff30eb684fcea19165abbd732ec68f8e76970c9793fd17697e89f0d8d8fe1",
       "bytes": 436
     },
     {
-      "path": "tasks/occupancy_prediction/gaussianformer/sparse.py",
+      "path": "tasks/occupancy/gaussianformer/sparse.py",
       "sha256": "b1c24e98af9810f86ab89319fcde35a1923d19f9850e40149927d30c96811ab4",
       "bytes": 907
     },
     {
-      "path": "tasks/occupancy_prediction/occformer/README.md",
-      "sha256": "13cd37a23e5e629606c057551cc8306ad2c7fcd114a2f137c49bbb6b9de4c611",
-      "bytes": 3447
+      "path": "tasks/occupancy/occformer/README.md",
+      "sha256": "35884e0bb816628e69ed06d4e4e8eba16f70f28f794f88e3062a5be019afd27b",
+      "bytes": 3436
     },
     {
-      "path": "tasks/occupancy_prediction/occformer/__init__.py",
+      "path": "tasks/occupancy/occformer/__init__.py",
       "sha256": "ba387780f042d859444347b5e4269c7af9227e9a5e8305e5c35d723ca63dc24f",
       "bytes": 39
     },
     {
-      "path": "tasks/occupancy_prediction/occformer/adapter.py",
+      "path": "tasks/occupancy/occformer/adapter.py",
       "sha256": "32f65844cd6a39ba5974f9b8c7195af8c467a8a5edaf3439754f777a4ff307e7",
       "bytes": 7298
     },
     {
-      "path": "tasks/occupancy_prediction/opus/README.md",
-      "sha256": "45b92bd0f74a5cc7c8f502020b6af43d4cc1c57504e68bfaf3210099c07c99fe",
-      "bytes": 3419
+      "path": "tasks/occupancy/opus/README.md",
+      "sha256": "e6b21f1e3cc0d5519a1d4e0a4d84f87756cc9f3c99b7ff9963a7cb09834f707e",
+      "bytes": 3408
     },
     {
-      "path": "tasks/occupancy_prediction/opus/__init__.py",
+      "path": "tasks/occupancy/opus/__init__.py",
       "sha256": "f5fcd6b2965cc7d5f92ce5ec6e87267374d091b322aa0d27d9b66e1919870036",
       "bytes": 42
     },
     {
-      "path": "tasks/occupancy_prediction/opus/adapter.py",
+      "path": "tasks/occupancy/opus/adapter.py",
       "sha256": "0082a47dc5d5f1cb8331538929dd1a4bfbb20cdbf355fd8200b59cca3db866eb",
       "bytes": 3210
     },
     {
-      "path": "tasks/occupancy_prediction/panoocc/README.md",
-      "sha256": "af5deb6d534da7db62f07010315ab062e4259048eabb9a0f9b56b8a801b580b8",
-      "bytes": 3450
+      "path": "tasks/occupancy/panoocc/README.md",
+      "sha256": "7d20dc107b13f145bc1381f95110ab647e685c676126fa4aefe9cf7f876710d3",
+      "bytes": 3439
     },
     {
-      "path": "tasks/occupancy_prediction/panoocc/__init__.py",
+      "path": "tasks/occupancy/panoocc/__init__.py",
       "sha256": "420e6e93f19133eac4b154eb633fa44d3858cfe8677f263b2113d098acff81af",
       "bytes": 54
     },
     {
-      "path": "tasks/occupancy_prediction/panoocc/adapter.py",
+      "path": "tasks/occupancy/panoocc/adapter.py",
       "sha256": "f3c112baabf563c39e96c82aba4fee03a0c5e7cc3f756279ece2a9514a4fa5e9",
       "bytes": 4689
     },
     {
-      "path": "tasks/occupancy_prediction/requirements-common.txt",
+      "path": "tasks/occupancy/requirements-common.txt",
       "sha256": "f487f1c2ab9efa2aa8d0bff81e73d9f8be1a167b15dc903f694a5286113b8a1e",
       "bytes": 136
     },
     {
-      "path": "tasks/occupancy_prediction/sources.json",
+      "path": "tasks/occupancy/sources.json",
       "sha256": "3532bd82f4a4641b90d94519348c2049d09d4317ee08e73669274e29dbb43a5a",
       "bytes": 2199
     },
     {
-      "path": "tasks/occupancy_prediction/sparseocc/README.md",
-      "sha256": "f8c483e964da1d7df1244c909978555837ebab99cbcd9db371c035fbbee310e8",
-      "bytes": 3326
+      "path": "tasks/occupancy/sparseocc/README.md",
+      "sha256": "8c67b8a4c37aa94651af8d6b47f083192c8a929c10d5837b758feeccc1a88426",
+      "bytes": 3315
     },
     {
-      "path": "tasks/occupancy_prediction/sparseocc/__init__.py",
+      "path": "tasks/occupancy/sparseocc/__init__.py",
       "sha256": "ac4863554f2454b8fd0b1727cc020d3ff3e8f257cadf1410b706bb5ac159fc5b",
       "bytes": 73
     },
     {
-      "path": "tasks/occupancy_prediction/sparseocc/adapter.py",
+      "path": "tasks/occupancy/sparseocc/adapter.py",
       "sha256": "771e98a3f620cd0267d219c9f08d0afe1493561d000eb5b6f9724bf6a24efe77",
       "bytes": 4570
     },
     {
-      "path": "tasks/occupancy_prediction/stcocc/README.md",
-      "sha256": "e53edd4074c0ac4cb98c14ea3faad1a4b1b7781f82ccc574c0484353a9c246bf",
-      "bytes": 3384
+      "path": "tasks/occupancy/stcocc/README.md",
+      "sha256": "1ec5a9bfc35e3a99f36a2d9a63b2ce03cfa00259e7515d604f1e054e9169d528",
+      "bytes": 3373
     },
     {
-      "path": "tasks/occupancy_prediction/stcocc/__init__.py",
+      "path": "tasks/occupancy/stcocc/__init__.py",
       "sha256": "d966d70b3f5699f89992d8d498d0d97b7101b32a524f2c781c89329dab13dda9",
       "bytes": 67
     },
     {
-      "path": "tasks/occupancy_prediction/stcocc/adapter.py",
+      "path": "tasks/occupancy/stcocc/adapter.py",
       "sha256": "4c575af3d487858e45de458ae47b8940af1c4a2d2f4ba63610de5b5fa595d2f4",
       "bytes": 3826
     },
     {
-      "path": "tasks/occupancy_prediction/surroundocc/README.md",
-      "sha256": "a56dea105f8ec51010347261f4478c044cd85f149f62ed127b2d46dd82e14c0a",
-      "bytes": 3414
+      "path": "tasks/occupancy/surroundocc/README.md",
+      "sha256": "4f5b4fa0a48594db34374a8cec1035380f54dd0ef4f56322678eaf9d98ad9509",
+      "bytes": 3403
     },
     {
-      "path": "tasks/occupancy_prediction/surroundocc/__init__.py",
+      "path": "tasks/occupancy/surroundocc/__init__.py",
       "sha256": "d5c628b82bfc2c29d15665ed6a7b4dddf9596852deccc9a48c1a8f21fed6ebde",
       "bytes": 36
     },
     {
-      "path": "tasks/occupancy_prediction/surroundocc/adapter.py",
+      "path": "tasks/occupancy/surroundocc/adapter.py",
       "sha256": "0c872c3690ca0707e082782027b996536cf986a54012b5b7a96c6bb05205fd18",
       "bytes": 2766
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_backward_probe.py",
-      "sha256": "37d03bdec91bcf1dd41b426a255ba82ba20c6fad9f946f9452c4e39151864fb0",
-      "bytes": 1552
+      "path": "tasks/occupancy/tests/test_backward_probe.py",
+      "sha256": "0a26dd4cfa328072c13939b54ade073ce9c9585f8d006adc95bfe9d9f19e43e8",
+      "bytes": 1541
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_channel_first_segments.py",
-      "sha256": "f4066edcb6c4f3c290cf6ec60232b10bf319045f13291e0a01811fb6adbcd88c",
-      "bytes": 4009
+      "path": "tasks/occupancy/tests/test_channel_first_segments.py",
+      "sha256": "8c6c46ce271e5668ad0410426df94beec48a91e6b92fd8de0d22f22cda3cf7c1",
+      "bytes": 3921
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_class_curves.py",
-      "sha256": "7e4d94540bb1a36bfeb4509539791fedc5b0689dbd6abf1bdce40ad8d640f1d4",
-      "bytes": 4783
+      "path": "tasks/occupancy/tests/test_class_curves.py",
+      "sha256": "721ef38275a68565e771c4a2478f367c7846700b25e9d90d6dade0b522773d92",
+      "bytes": 4761
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_contract.py",
-      "sha256": "f4bb6bc0a380924cd4b5ee313a11517e2e092eee088e1cd5536409742f7a0dd2",
-      "bytes": 1775
+      "path": "tasks/occupancy/tests/test_contract.py",
+      "sha256": "1d9bf54dd5baf434fef2d0e02ef34fbcfee93ddddfb1467a1734f68fd1ea08a5",
+      "bytes": 1753
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_deterministic_resampling.py",
-      "sha256": "aa9bfb84979e2928c7e85740111fb87eb722e5441c804c3692c663eed9f1ed46",
-      "bytes": 4851
+      "path": "tasks/occupancy/tests/test_deterministic_resampling.py",
+      "sha256": "5c9e96034b66b45df1ae3628965fe065c119041dd181875687c15c0c5d6ef29c",
+      "bytes": 4829
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_distributed_qualification.py",
-      "sha256": "34c6a69355f4dcb800e60bab45c0f5bc5c837c4a9d68a86e38532c690524c7a6",
-      "bytes": 3249
+      "path": "tasks/occupancy/tests/test_distributed_qualification.py",
+      "sha256": "5c961b74e3ee9a0f5b0e8abded81939eb0aea4226bb071fffda99d6b619092a9",
+      "bytes": 3227
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_formal.py",
-      "sha256": "01402e8000a6d391196ea7d473ab24c2ca6db622d3af889f1486ee873657039d",
-      "bytes": 20135
+      "path": "tasks/occupancy/tests/test_formal.py",
+      "sha256": "6a15c05a212892686700f67028013f7d86399ee12ab97ed2184445656335f7d5",
+      "bytes": 20069
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_fresh_replay.py",
-      "sha256": "a4964cd4a09111a4e1aa8426472ea745b9cbe62da2444a8ada41b88c11bbfc9b",
-      "bytes": 4000
+      "path": "tasks/occupancy/tests/test_fresh_replay.py",
+      "sha256": "384fd6a7b8dcd20ae025f51f2325fd933269c84cdd462d7a954b9acb287c7b23",
+      "bytes": 3978
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_gaussian_hip.py",
-      "sha256": "3155546440ea8e61890ef289d662b43e9a5e7000ed3fbbaa05c33ca5ea34886d",
-      "bytes": 4881
+      "path": "tasks/occupancy/tests/test_gaussian_hip.py",
+      "sha256": "c8d4d2a921e6a6aafac37c1b30ff6fcd2e55f2ea095af317a5635af9b2049924",
+      "bytes": 4804
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_gradients.py",
-      "sha256": "e47844ba518d7b5e2a4a5e1622783786ffddb811ac439c45a3b3398c21e27722",
-      "bytes": 3024
+      "path": "tasks/occupancy/tests/test_gradients.py",
+      "sha256": "9d9e68d636f37b2c746a36ec8c8e6e2f070e0a03792d8bc5ec3565dba0b6b39b",
+      "bytes": 3013
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_inputs.py",
-      "sha256": "bd3dd84f9cbfa2ef25a53766e36f4d7c4bef4cd99e200e87bb019e7f3ae91fb8",
-      "bytes": 2312
+      "path": "tasks/occupancy/tests/test_inputs.py",
+      "sha256": "19436425545e84f9ccb7e70d2c75fefb5f7da2b48e0c47fdf63a2dbe8660fdc1",
+      "bytes": 2290
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_kernel_diagnosis.py",
-      "sha256": "5169c935d180e92c61132bee794235ed2c97c52268295d8935e0a20979bbc6d1",
-      "bytes": 7829
+      "path": "tasks/occupancy/tests/test_kernel_diagnosis.py",
+      "sha256": "93b05acfef0f8e1cb3697bcd3a28a0970e764e4d767117e00e2a1ffad82f7276",
+      "bytes": 7708
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_kernel_state_comparison.py",
-      "sha256": "3ec6e5b580424106400c5f19eaedb8d714632ee115464245384a4ddad0efc02e",
-      "bytes": 4032
+      "path": "tasks/occupancy/tests/test_kernel_state_comparison.py",
+      "sha256": "a303f1e17929800db1dbb1a7a0410e31c492dcb6db784792f5b5a9e9ec71f1f3",
+      "bytes": 4010
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_matching_capture_analysis.py",
-      "sha256": "5b7a89d6cbc6b620fe6d3a361c81915b4851472b3c31acc56cc6bbd8be8ea0a6",
-      "bytes": 607
+      "path": "tasks/occupancy/tests/test_matching_capture_analysis.py",
+      "sha256": "b326e2bec59ed0fc0e71c0214aae672fba38cb2ce0bb30283f993b189e4b3bfc",
+      "bytes": 596
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_matching_diagnosis.py",
-      "sha256": "6047e1d7d93fe82bf46cebb7519c6b6233d666b13fdd004d9230af7985c1b7af",
-      "bytes": 3218
+      "path": "tasks/occupancy/tests/test_matching_diagnosis.py",
+      "sha256": "b5ebc04206c1c1359310aeed475906bf070fbcdf12174b7d3d0b5f24ded17435",
+      "bytes": 3207
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_matching_dot.py",
-      "sha256": "44a7b3ed311f2cbaece71e506d423234ba4711a5b304810a34ec6389d69b88b6",
-      "bytes": 1253
+      "path": "tasks/occupancy/tests/test_matching_dot.py",
+      "sha256": "59fe2133191e8eb203524e98f6da0f88a046b7b2cfcd116fb249df2cea8b23c1",
+      "bytes": 1242
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_matching_ordered.py",
-      "sha256": "d174c5afd26c56bb1d901129ddb98a2d46b71fc611227717c377e86fcc43d62a",
-      "bytes": 1037
+      "path": "tasks/occupancy/tests/test_matching_ordered.py",
+      "sha256": "bdbf0e574d111456884f9a28bba2c48003fd27746b4d94f1f1a6733a7c6db19a",
+      "bytes": 1026
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_new_adapters.py",
-      "sha256": "a51b8e7601e1df027ef1c24efee472bbdced4fe563c399c66d76c35084e92e1d",
-      "bytes": 8381
+      "path": "tasks/occupancy/tests/test_new_adapters.py",
+      "sha256": "3ff15d9fd71a30870eafd36ce8b96bd0e066186e7febdfe785c943a6e548cdbc",
+      "bytes": 8271
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_ordered_attention.py",
-      "sha256": "d833245e9029d6c9f3e7a18f236057121898a37374aa0feb8b430d4dd4fa15c7",
-      "bytes": 2174
+      "path": "tasks/occupancy/tests/test_ordered_attention.py",
+      "sha256": "e5153aba6e40ea2e181caee6ac915a9bf8d5e5852eb482a848c4914924dbd882",
+      "bytes": 2152
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_ordered_deform_conv.py",
-      "sha256": "213bb0e814b49bb5f68d599ce35f215a316c92273a4eb8779870792c2b7af26e",
-      "bytes": 2654
+      "path": "tasks/occupancy/tests/test_ordered_deform_conv.py",
+      "sha256": "e679f1cc03cc411fe86cdf22aaaebd52d40ad75e4e78037387b53a32fbca28a7",
+      "bytes": 2632
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_performance_summary.py",
-      "sha256": "d0941e3d338f2a09e0d6c6cc62820b0165fd29af75592db785f3742b1d6592af",
-      "bytes": 3980
+      "path": "tasks/occupancy/tests/test_performance_summary.py",
+      "sha256": "45e704929850b204bf8ca1d9b5eca4cb41b551f277907ec8e368c701c3f22904",
+      "bytes": 3969
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_pipeline.py",
-      "sha256": "5d3e23f267ce54ab567c12bca9d3c737d6dffbea0755dfe8382e4a3697cee215",
-      "bytes": 4937
+      "path": "tasks/occupancy/tests/test_pipeline.py",
+      "sha256": "74007cdfe05eb1ace3fcd21a42e416a2531f3b1a2e2dd496d8338820431c330b",
+      "bytes": 4904
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_prepared_inputs.py",
-      "sha256": "eba3a9f62510262ef04d349a2d476f91e5ac2504d421895bcf339d0f0a4af038",
-      "bytes": 2674
+      "path": "tasks/occupancy/tests/test_prepared_inputs.py",
+      "sha256": "20669de64f160fadc99d6e2352e7d898db595b983eecc57903707d759d77f491",
+      "bytes": 2641
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_replay_diagnosis.py",
-      "sha256": "1bfafc0ff6a763a51d0c536590d5aad384f70107c99a3881008ee3b4f7ef7e62",
-      "bytes": 1893
+      "path": "tasks/occupancy/tests/test_replay_diagnosis.py",
+      "sha256": "913513f6c4bf6d63116c0d8941243b172d429e356dfb9b2ef8087a921cc27aa3",
+      "bytes": 1882
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_retired_models.py",
-      "sha256": "74efc345e140cce3f595c200c724c1da4565c0258a8a05239fb4397ade1453c3",
-      "bytes": 2537
+      "path": "tasks/occupancy/tests/test_retired_models.py",
+      "sha256": "f5accaaae9a08db38c76f0d5403902426f8db4bd88a50e4200fd9e37b02ac499",
+      "bytes": 2471
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_sparse_sampling.py",
-      "sha256": "67369e01f93ad4ddf3aa35d42876e41fcc7363193df32334b8cec18b99a719c4",
-      "bytes": 2510
+      "path": "tasks/occupancy/tests/test_sparse_sampling.py",
+      "sha256": "e5f778ad4464924a62a97653b5bb636287ff52f5b87d923645e60f7f1cae1600",
+      "bytes": 2499
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_stc_projection.py",
-      "sha256": "9edc81769599a44a7d64a82c03f1cadf30b0846c2f35b57e37f5fb2e4cc06bf3",
-      "bytes": 2826
+      "path": "tasks/occupancy/tests/test_stc_projection.py",
+      "sha256": "118b4158a1d2ebc4c661516c5595bede4100fcc6ccdf162eb3c7c4f3eab55f60",
+      "bytes": 2804
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_update_check_summary.py",
-      "sha256": "36a1b636cc896a1bab0826d315cacc214b7295bdc2dfb2163d4a912b679f1470",
-      "bytes": 2514
+      "path": "tasks/occupancy/tests/test_update_check_summary.py",
+      "sha256": "f4bbd801cc22e29bbb8bebfe82b62a599a39f638644a59ed631fd367e5ebcd29",
+      "bytes": 2503
     },
     {
-      "path": "tasks/occupancy_prediction/tests/test_update_profile.py",
-      "sha256": "575c2c98ac715df0d367b4c13abb3677c61126e07d0ff88c30abdcc0b7a3cb87",
-      "bytes": 1764
+      "path": "tasks/occupancy/tests/test_update_profile.py",
+      "sha256": "7a4c8547bd9954daa72ab5c4350368b4782da4a380f421f390736952b947a39b",
+      "bytes": 1753
     },
     {
-      "path": "tasks/occupancy_prediction/tools/__init__.py",
+      "path": "tasks/occupancy/tools/__init__.py",
       "sha256": "f4b4c835964c30d9d4de195b629b09d7fa7805e966270e64e8ec8427380b1c12",
       "bytes": 78
     },
     {
-      "path": "tasks/occupancy_prediction/tools/analyze_class_curves.py",
-      "sha256": "19421364676c762d21b7d9b3835e0c728f5d75002b0366bf738dc70f2838a1c1",
-      "bytes": 12810
+      "path": "tasks/occupancy/tools/analyze_class_curves.py",
+      "sha256": "08274287c4c4842454a45e698bfa0de83c04d715e7a7d853070235f0a462259d",
+      "bytes": 12799
     },
     {
-      "path": "tasks/occupancy_prediction/tools/analyze_matching_capture.py",
+      "path": "tasks/occupancy/tools/analyze_matching_capture.py",
       "sha256": "868efeb9b107bf3e75ecced0ed903e2b0e7e7f0bc2f116867e2970dde2a58788",
       "bytes": 2514
     },
     {
-      "path": "tasks/occupancy_prediction/tools/benchmark_attention_segments.py",
-      "sha256": "a8fb09f0f2a3cdfa0df66df7f3201e7b2c1760cf04d675479ca0a57b4c1d6064",
-      "bytes": 4449
+      "path": "tasks/occupancy/tools/benchmark_attention_segments.py",
+      "sha256": "7ca4efe67e699319e965e5ac655011884e05477ff98bcb71730e65948e24c929",
+      "bytes": 4416
     },
     {
-      "path": "tasks/occupancy_prediction/tools/benchmark_channel_first_segments.py",
-      "sha256": "9d29ccab7bc6d611c3ce5a87a7822ce47952277757f88f2b2e802ea285cdabeb",
-      "bytes": 3801
+      "path": "tasks/occupancy/tools/benchmark_channel_first_segments.py",
+      "sha256": "4d93d2a386087c7b062c38f443243400e914a7f25fbb6059c994397414f5736b",
+      "bytes": 3768
     },
     {
-      "path": "tasks/occupancy_prediction/tools/benchmark_coordinate_tree.py",
-      "sha256": "8c3e7c808f3193ed671c03d8ff8a1d38d2a1d61acf88d8b81ad319fe36fcaa03",
-      "bytes": 3638
+      "path": "tasks/occupancy/tools/benchmark_coordinate_tree.py",
+      "sha256": "b01a17360fddb0eae603a797484520ded759b31a752f0f4b7b50c86cff9b6609",
+      "bytes": 3605
     },
     {
-      "path": "tasks/occupancy_prediction/tools/benchmark_matching_dot.py",
-      "sha256": "c87426ac5ba5cb311856029725e659b426b6697e7ac36fa43365d9548c17b7dd",
-      "bytes": 3206
+      "path": "tasks/occupancy/tools/benchmark_matching_dot.py",
+      "sha256": "c13e85098fde32026069ad9580a138183478214b2828dff33a8581d82b2e120a",
+      "bytes": 3195
     },
     {
-      "path": "tasks/occupancy_prediction/tools/benchmark_matching_ordered.py",
-      "sha256": "b9540f06078da3c2affe7a08d2f41b26688042a9692ee6308cda57e89db11c86",
-      "bytes": 2549
+      "path": "tasks/occupancy/tools/benchmark_matching_ordered.py",
+      "sha256": "deac78c270926aa3626c6a88e4b2c9dd8b2c5c219724e12cef08df4eabb319cd",
+      "bytes": 2527
     },
     {
-      "path": "tasks/occupancy_prediction/tools/benchmark_pipeline.py",
-      "sha256": "aa319a2bf8fd3a30973f9b64e9db5eb7df54481d991ff401c1ffaaee59b996bf",
-      "bytes": 26298
+      "path": "tasks/occupancy/tools/benchmark_pipeline.py",
+      "sha256": "a95dcd5d959a1162f2ebce1acb3babd4223d619d743a3014994006475fba2b0c",
+      "bytes": 26133
     },
     {
-      "path": "tasks/occupancy_prediction/tools/benchmark_suite.py",
-      "sha256": "dbc0a9e214bd9e7de31c13d6cf468a61d59452e5fc18a5419c765d6a9b2e7b31",
-      "bytes": 9400
+      "path": "tasks/occupancy/tools/benchmark_suite.py",
+      "sha256": "8c2c539d7501aa839294b9773c2b921fd0b3b50fe20a7dba81dbdb67c35fb6dd",
+      "bytes": 9378
     },
     {
-      "path": "tasks/occupancy_prediction/tools/compare_kernel_states.py",
-      "sha256": "5c64acf6a5f8191aba34cd1dd5bdc88ad71ed6816b4c09fdc68541d833bd5108",
-      "bytes": 6444
+      "path": "tasks/occupancy/tools/compare_kernel_states.py",
+      "sha256": "7f5f3d50349299730764317dadc13bec472cfb12f21b713e68fea36d3514f880",
+      "bytes": 6411
     },
     {
-      "path": "tasks/occupancy_prediction/tools/deploy.py",
+      "path": "tasks/occupancy/tools/deploy.py",
       "sha256": "7703a02ea01bd7b1158e2bc447843c28f2fc1e07cd445926b9992b88b0a8417a",
       "bytes": 3386
     },
     {
-      "path": "tasks/occupancy_prediction/tools/diagnose_prepared_replay.py",
-      "sha256": "5032800579f92bb1db0e54b87dbce3cb401450941dcf9a73166b5df811a44506",
-      "bytes": 18107
+      "path": "tasks/occupancy/tools/diagnose_prepared_replay.py",
+      "sha256": "96b39628ed2ce7fbfbb9800b881ead8333c46a0a7841fb07cf5ffd31648200e8",
+      "bytes": 17964
     },
     {
-      "path": "tasks/occupancy_prediction/tools/fetch_sources.py",
+      "path": "tasks/occupancy/tools/fetch_sources.py",
       "sha256": "595374ad2bff081ed6b755deb8b10780c8f7b7bffce7cde863623c9ddc63f468",
       "bytes": 1669
     },
     {
-      "path": "tasks/occupancy_prediction/tools/gaussian_ops.py",
-      "sha256": "5c12cf2e26a7ec05128f3fa1a2fb068c4d3a7ac659f494694d43b2e73030855b",
-      "bytes": 1224
+      "path": "tasks/occupancy/tools/gaussian_ops.py",
+      "sha256": "5df63a78cbbf08318e0a80640b62f47344abf262f6115d1b959b39ff80395e4f",
+      "bytes": 1202
     },
     {
-      "path": "tasks/occupancy_prediction/tools/gaussian_runtime.sh",
+      "path": "tasks/occupancy/tools/gaussian_runtime.sh",
       "sha256": "0e989842f07afb8f66e0d68932ed4a392c7c3a442052c2774453036d4d62434a",
       "bytes": 734
     },
     {
-      "path": "tasks/occupancy_prediction/tools/gaussian_setup_hcu.sh",
-      "sha256": "29c6461738888e2072bad65770a5bc2500dda8560a231c950e071742cdc6b9f1",
-      "bytes": 1511
+      "path": "tasks/occupancy/tools/gaussian_setup_hcu.sh",
+      "sha256": "7269386fc9d30f78cd0231ca0eea772af126c4eb779c4911ba07f0b3f5b30f04",
+      "bytes": 1489
     },
     {
-      "path": "tasks/occupancy_prediction/tools/package.py",
-      "sha256": "4dc2f7ad15f71357ed6d4836b744a1904f7c9080b2ebab60bd93c9a767285b82",
-      "bytes": 3123
+      "path": "tasks/occupancy/tools/package.py",
+      "sha256": "53624e15a7e5b14f88bf1af38c59e0973ed1e4cc8ce1e83a2177c1dba6148aa1",
+      "bytes": 3112
     },
     {
-      "path": "tasks/occupancy_prediction/tools/prepare_legacy_env.py",
+      "path": "tasks/occupancy/tools/prepare_legacy_env.py",
       "sha256": "583837e278917816f2139febf4568930652c96469847b489783080f6ed1ccf65",
       "bytes": 1827
     },
     {
-      "path": "tasks/occupancy_prediction/tools/probe.py",
-      "sha256": "f55f6b8bed258875588cf88157470214e2a5a337c4e9bd56025f27e2a9a77be4",
-      "bytes": 2043
+      "path": "tasks/occupancy/tools/probe.py",
+      "sha256": "0af72ff07dfb254c9feb88877123390f247f871b07b2a0958f8e891ceaea65e5",
+      "bytes": 2032
     },
     {
-      "path": "tasks/occupancy_prediction/tools/qualify.py",
-      "sha256": "f7ecea8e3efa9a3848c38699c56915c462899b381aafa23a7c83543c39744fae",
-      "bytes": 6029
+      "path": "tasks/occupancy/tools/qualify.py",
+      "sha256": "4a4d9256c7a0b3fa184a58cac39b913fcf2dae4c5d2b71eeb591a81fe8b6b5bf",
+      "bytes": 5985
     },
     {
-      "path": "tasks/occupancy_prediction/tools/qualify_distributed.py",
-      "sha256": "5d7419540332d4bfad108a62918506d21ab437a3657dd0b3fa8b13c4114510e6",
-      "bytes": 12641
+      "path": "tasks/occupancy/tools/qualify_distributed.py",
+      "sha256": "c6a373cae533de52e366d94ce67427d7e2c2fc1c67cdfe615dc2a380cd4ddae6",
+      "bytes": 12553
     },
     {
-      "path": "tasks/occupancy_prediction/tools/qualify_suite.py",
-      "sha256": "8ab8ea5ebcca7f244b46888544b763459e0c7b73e723ca477710d3435a99adcc",
-      "bytes": 4139
+      "path": "tasks/occupancy/tools/qualify_suite.py",
+      "sha256": "9dd6e5fd4887714c8d2de6efe63a2977f8ca0da49b7c1a1075c15b5adf78c600",
+      "bytes": 4128
     },
     {
-      "path": "tasks/occupancy_prediction/tools/resume_campaign.py",
-      "sha256": "9f76768ef5f3c00c49c9fdc20d4f3c0a04cbd9a63521af4d37121f4107a0a85f",
-      "bytes": 4642
+      "path": "tasks/occupancy/tools/resume_campaign.py",
+      "sha256": "12b0631625420e3c83b5db52f7f9dfe9ddf6f04e5847d926832c31e7c31e6bdb",
+      "bytes": 4587
     },
     {
-      "path": "tasks/occupancy_prediction/tools/runtime.sh",
+      "path": "tasks/occupancy/tools/runtime.sh",
       "sha256": "9fb32a4a93ee0f9bbb760d4dcf49f6aa72c8e8ef20b96afbfbe185e593fc8d8e",
       "bytes": 756
     },
     {
-      "path": "tasks/occupancy_prediction/tools/summarize_performance.py",
+      "path": "tasks/occupancy/tools/summarize_performance.py",
       "sha256": "54a2908fb798a5e8315dc61b4fcb8637cea2b6b1b871416b3f1e868559479340",
       "bytes": 7588
     },
     {
-      "path": "tasks/occupancy_prediction/tools/summarize_update_checks.py",
+      "path": "tasks/occupancy/tools/summarize_update_checks.py",
       "sha256": "6a6edecb29215487bcdb6af551a6fa7fa812c40e4b09bb826bb7a1b4522aa4d5",
       "bytes": 5358
     },
     {
-      "path": "tasks/occupancy_prediction/tools/train.py",
-      "sha256": "c9e2e6e4f1f1647abcd7fe8ebc94a571365b50fd6f5deebfbef0ec0e803743f8",
-      "bytes": 21738
+      "path": "tasks/occupancy/tools/train.py",
+      "sha256": "80532652afec1d978d6f3021b40782377b5950b6879706baa8a74cbd22a19631",
+      "bytes": 21639
     },
     {
-      "path": "tasks/occupancy_prediction/tools/train_campaign.py",
-      "sha256": "23b167474225c13191226c5a75f80c07f25dd2032218d3362c056ed7b9f1c4b5",
-      "bytes": 8481
+      "path": "tasks/occupancy/tools/train_campaign.py",
+      "sha256": "990540fdda13e823db4cb50c6b4a7fc0f84fa475f7c263fe06970942fa252aeb",
+      "bytes": 8448
     },
     {
-      "path": "tasks/occupancy_prediction/tools/verify_attention.py",
-      "sha256": "57ca15132955246f71b123fe2f8b339b70b61eda12df898a40381583a884d007",
-      "bytes": 2011
+      "path": "tasks/occupancy/tools/verify_attention.py",
+      "sha256": "9d0b3d02438f7f0b0924592b48e7f82236751e95c6ea8ea189e89b4124c99b74",
+      "bytes": 1989
     },
     {
-      "path": "tasks/occupancy_prediction/tools/verify_deform_conv.py",
-      "sha256": "21614ea2b913f496fbff6449c2031c6578369396dbc31e31ca5534ad2224b58e",
-      "bytes": 2050
+      "path": "tasks/occupancy/tools/verify_deform_conv.py",
+      "sha256": "8fc50dd7c224f4d92d4cdcd3765306f1f1f455c04f6adb5c787296e19686113f",
+      "bytes": 2028
     },
     {
-      "path": "tasks/occupancy_prediction/tools/verify_resampling.py",
-      "sha256": "d23610d4cf34556f791c04b914b0b7719e8b062248b451df806ad7845568a478",
-      "bytes": 4859
+      "path": "tasks/occupancy/tools/verify_resampling.py",
+      "sha256": "3e8bb5bdf38b36e0938fb93cc4a6c85687427653c94af5d0b8ec296d1b713d3d",
+      "bytes": 4837
     },
     {
-      "path": "tasks/occupancy_prediction/tpvformer/README.md",
-      "sha256": "01c9ac7f8a237e1844884b65abf68d69c278bb20a95fc22b513839ba7ecedf06",
-      "bytes": 3354
+      "path": "tasks/occupancy/tpvformer/README.md",
+      "sha256": "8c244c08d4448c632b8802a9a67f93af61d1100401d7867dce31bff232c935dc",
+      "bytes": 3343
     },
     {
-      "path": "tasks/occupancy_prediction/tpvformer/TRAINING.md",
+      "path": "tasks/occupancy/tpvformer/TRAINING.md",
       "sha256": "99b5908108b241c6d19dcf1f3dde2022b32534d50a776b8cc2bce55f854b3662",
       "bytes": 5348
     },
     {
-      "path": "tasks/occupancy_prediction/tpvformer/__init__.py",
+      "path": "tasks/occupancy/tpvformer/__init__.py",
       "sha256": "efe019753cd5cc1090f7b35aa1a20a50124df3e3c98dff759d2aa85088dbf50d",
       "bytes": 61
     },
     {
-      "path": "tasks/occupancy_prediction/tpvformer/adapter.py",
+      "path": "tasks/occupancy/tpvformer/adapter.py",
       "sha256": "2bee30103c3ae61f643544f91184dba470268ba8c5ce725024e6f6fa65f0ee7e",
       "bytes": 1548
+    },
+    {
+      "path": "tasks/occupancy_prediction",
+      "symlink": "occupancy"
     },
     {
       "path": "tasks/planning",
@@ -25284,8 +25288,8 @@
     },
     {
       "path": "tests/test_e2e_native.py",
-      "sha256": "5e00ee0f7f20340ef8d6fc4b3b63e19acf0448477c5b54b64d1c5be5ae4706a7",
-      "bytes": 15193
+      "sha256": "34c6c1b5ad634c6afc29f02c059898c33e640a2beed7d3604cae705ee5d2bbaa",
+      "bytes": 15182
     },
     {
       "path": "tests/test_e2e_ordered_conv_sparse.py",
@@ -25379,8 +25383,8 @@
     },
     {
       "path": "tests/test_multitask_publication.py",
-      "sha256": "b87b3e6ddc37d7d8fc28511ad3a99e8467dd0d2f8699f31560eefb915720eaf6",
-      "bytes": 2235
+      "sha256": "c1c00d7b8a0ac40e5b09b2dbac447e711926cf7e3474d0c8e24bea9b19dfb8c1",
+      "bytes": 2213
     },
     {
       "path": "tests/test_occ2video_standalone.py",
@@ -25404,8 +25408,8 @@
     },
     {
       "path": "tests/test_reproduction_assets.py",
-      "sha256": "315ce88e1abbd207c58738a948d1c2c76c350635f25adddf3ce55f2bbe34b6cd",
-      "bytes": 5768
+      "sha256": "a11044aa7b610f2fba70f230218cc7808f8a159f8078b8104203925367542cea",
+      "bytes": 5746
     },
     {
       "path": "tests/test_reproduction_entrypoints.py",
@@ -25434,8 +25438,8 @@
     },
     {
       "path": "tests/test_source_layout.py",
-      "sha256": "8f4b6f56bb510e2891d9640887b2f9f66ec841179829cee8d8d25b477fbf63a7",
-      "bytes": 7017
+      "sha256": "1dcfc0bebc916f29919ca027174ed85cd647115b63d579339634e507cca19a6e",
+      "bytes": 8185
     },
     {
       "path": "tests/test_source_release.py",

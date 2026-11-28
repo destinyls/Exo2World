@@ -13,11 +13,11 @@ the selected [independent environment](environments.md). Define `MODEL`, `WORK`,
 ## Source and Installation
 
 Upstream code is **not vendored** for these ten models. Download only the chosen
-model, pinned to [sources.json](../../tasks/occupancy_prediction/sources.json),
+model, pinned to [sources.json](../../tasks/occupancy/sources.json),
 and comply with that upstream's license and initializer terms:
 
 ```bash
-python -m tasks.occupancy_prediction.tools.fetch_sources \
+python -m tasks.occupancy.tools.fetch_sources \
   --output "$WORK/occ-upstream" --models "$MODEL"
 ```
 
@@ -57,7 +57,7 @@ Run a real single-device update/evaluation check on one reserved device:
 
 ```bash
 export OCC_NATIVE_WORKDIR="$WORK/occ-native-$MODEL"
-python -m tasks.occupancy_prediction.tools.qualify --model "$MODEL" \
+python -m tasks.occupancy.tools.qualify --model "$MODEL" \
   --upstream "$WORK/occ-upstream" --infos "$TEMPORAL_INFOS" \
   --output "$WORK/occ-single-$MODEL"
 ```
@@ -67,11 +67,11 @@ accuracy**. For eight reserved devices, independently start and restore:
 
 ```bash
 python -m torch.distributed.run --standalone --nproc_per_node=8 \
-  -m tasks.occupancy_prediction.tools.qualify_distributed --model "$MODEL" \
+  -m tasks.occupancy.tools.qualify_distributed --model "$MODEL" \
   --upstream "$WORK/occ-upstream" --infos "$TEMPORAL_INFOS" \
   --output "$WORK/occ-eight-$MODEL" --phase train
 python -m torch.distributed.run --standalone --nproc_per_node=8 \
-  -m tasks.occupancy_prediction.tools.qualify_distributed --model "$MODEL" \
+  -m tasks.occupancy.tools.qualify_distributed --model "$MODEL" \
   --upstream "$WORK/occ-upstream" --infos "$TEMPORAL_INFOS" \
   --output "$WORK/occ-eight-$MODEL" --phase resume
 ```
@@ -90,7 +90,7 @@ Package the pinned source and adapter, then extract **your locally created
 archive** into a new code directory. Do not modify it once workers start:
 
 ```bash
-python -m tasks.occupancy_prediction.tools.package --upstream "$WORK/occ-upstream" \
+python -m tasks.occupancy.tools.package --upstream "$WORK/occ-upstream" \
   --models "$MODEL" --output "$WORK/occ-$MODEL.tar.gz"
 mkdir "$WORK/occ-code-$MODEL"
 tar -xzf "$WORK/occ-$MODEL.tar.gz" -C "$WORK/occ-code-$MODEL"
@@ -107,7 +107,7 @@ fields and constraints are checked by `common.formal.validate_config`.
 python - "$CAMPAIGN" "$TEMPORAL_INFOS" "$OCC_CODE_ROOT" "$BACKBONE" <<'PY'
 import json, sys
 from pathlib import Path
-from tasks.occupancy_prediction.common.formal import file_sha256, validate_config
+from tasks.occupancy.common.formal import file_sha256, validate_config
 root, infos, code, weights = map(Path, sys.argv[1:])
 for arm in ('gt_only', 'gt_virtual'):
     output = root / arm
@@ -128,7 +128,7 @@ eight-device node, using the same shared package/configuration:
 
 ```bash
 cd "$OCC_CODE_ROOT"
-python -m tasks.occupancy_prediction.tools.train_campaign \
+python -m tasks.occupancy.tools.train_campaign \
   --config "$CAMPAIGN/gt_only/config.json" \
   --runtime-python "$WORK/envs/$MODEL/bin/python"
 # Other node: identical command with gt_virtual/config.json.
@@ -154,5 +154,5 @@ native 0.1 m labels. Keep native frame coordinates, camera order and the defined
 validity mask. Report semantic per-class IoU, occupied IoU, mIoU and valid voxel
 counts under the shared metric contract. Do not label the custom validity mask
 as an official visibility mask, nor report panoptic, flow or official RayIoU
-without their missing supervision. [Historical validation](../../tasks/occupancy_prediction/VALIDATION.md)
+without their missing supervision. [Historical validation](../../tasks/occupancy/VALIDATION.md)
 is distinct from [this release's new-environment checks](validation.md).

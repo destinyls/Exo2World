@@ -21,7 +21,7 @@ ROOT_FILES = {
 PREFIXES = (
     ".github/", "assets/", "docs/", "scripts/", "tests/", "data_tools/",
     "tasks/video_generation/occ_render/", "tasks/video_generation/occ_rasterizer/",
-    "tasks/e2e/", "tasks/detection_3d/", "tasks/occupancy_prediction/",
+    "tasks/e2e/", "tasks/detection_3d/", "tasks/occupancy/",
     "tasks/video_generation/standalone/",
 )
 INDEX_FILES = {

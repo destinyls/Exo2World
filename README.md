@@ -37,7 +37,7 @@ have separate environments and entrypoints; they are not a single Python package
 | Video generation | [VideoGeneration / Occ2Video](tasks/video_generation/occ_render/README.md) | [video_generation/](tasks/video_generation/README.md) |
 | E2E driving | DiffusionDrive, SparseDrive-S, MomAD, SSR, LAW, BEV-Planner, GenAD map-free, GaussianAD map-free | [e2e/](tasks/e2e/README.md) |
 | 3D object detection | BEVDepth, BEVFormer, BEVFormer v2, PolarFormer, SparseBEV, StreamPETR, BEVDet4D, BEVHeight, BEVHeight++ | [detection_3d/](tasks/detection_3d/README.md) |
-| Occupancy prediction | SurroundOcc, TPVFormer, STCOcc, FB-OCC, GaussianFormer, SparseOcc, OccFormer, PanoOcc, COTR, OPUS | [occupancy_prediction/](tasks/occupancy_prediction/README.md) |
+| Occupancy | SurroundOcc, TPVFormer, STCOcc, FB-OCC, GaussianFormer, SparseOcc, OccFormer, PanoOcc, COTR, OPUS | [occupancy/](tasks/occupancy/README.md) |
 
 Start with the [multi-task release guide](docs/multitask-release.md) for source
 availability, isolated dependencies, dataset/weight acquisition and CPU tests.
@@ -119,7 +119,7 @@ held-out comparison.
 │   │   ├── registry.json        # Model and protocol index
 │   │   └── batch.py             # Explicit sequential batch planning/execution
 │   ├── planning -> e2e          # Legacy path compatibility
-│   ├── occupancy_prediction/    # Shared GT/Virtual voxel contract and ten adapters
+│   ├── occupancy/               # Shared GT/Virtual voxel contract and ten adapters
 │   └── detection_3d/
 │       ├── common/              # Five-phase infos, adapters and paired runner
 │       ├── bevdepth/            # Depth-supervised baseline

@@ -92,4 +92,4 @@ See [the build guide](../../data_tools/occupancy/README.md) for these boundaries
 
 Historical records remain in [general reproducibility](../reproducibility.md),
 [E2E qualification](../../tasks/e2e/common/FIVE_MODEL_STATUS.md) and
-[Occupancy validation](../../tasks/occupancy_prediction/VALIDATION.md).
+[Occupancy validation](../../tasks/occupancy/VALIDATION.md).

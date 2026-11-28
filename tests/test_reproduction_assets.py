@@ -133,12 +133,12 @@ def test_model_init_mapping_is_explicit():
 def test_runtime_interpreter_preserves_venv_symlink(tmp_path):
     import sys
 
-    from tasks.occupancy_prediction.tools.train_campaign import runtime_command
+    from tasks.occupancy.tools.train_campaign import runtime_command
 
     link = tmp_path / "venv-python"
     link.symlink_to(sys.executable)
     assert runtime_command(tmp_path, "surroundocc", link) == [str(link)]
     assert runtime_command(tmp_path, "gaussianformer") == [
-        "bash", str(tmp_path / "tasks/occupancy_prediction/tools/gaussian_runtime.sh")]
+        "bash", str(tmp_path / "tasks/occupancy/tools/gaussian_runtime.sh")]
     with pytest.raises(ValueError, match="absolute"):
         runtime_command(tmp_path, "surroundocc", Path("relative"))
