@@ -2,6 +2,10 @@
 
 This covers ten adapted semantic Occupancy models. It does not turn the custom
 four-camera dataset into official Occ3D, panoptic or scene-flow supervision.
+
+To **build** the GT/Virtual labels from raw recordings, use the separate
+[data_tools/occupancy workflow](../../data_tools/occupancy/README.md). This page
+covers prediction-model installation and evaluation, not dataset construction.
 Complete [data preparation](data.md), retain real native `gts` labels, and use
 the selected [independent environment](environments.md). Define `MODEL`, `WORK`,
 `REPO`, `TEMPORAL_INFOS` and `BACKBONE` as described there.

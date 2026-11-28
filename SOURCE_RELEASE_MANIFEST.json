@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "scope": "VideoGeneration, eight E2E integrations, nine 3D detection integrations, ten Occupancy adapters",
+  "scope": "VideoGeneration, eight E2E integrations, nine 3D detectors, ten Occupancy adapters and external-source OCC data tools; separately acquired upstream sources retain their own licenses",
   "base_main": "4f1157b35f58425691e4e80007866af54126f828",
   "branch": "codex/e2e-detection-occupancy-20261128",
   "checks": "Source boundary, credentials, private paths, relative links, Python and shell syntax; CPU tests separately recorded",
@@ -68,13 +68,13 @@
     },
     {
       "path": "Makefile",
-      "sha256": "e19704d2ce0d553059bcaecf2183717adcc4530b43cfece427d47c603737c6d2",
-      "bytes": 3479
+      "sha256": "1e29b64cc4e4ff4ea7c93f9fc034a05ad99ee721bdc28419a767e17630c4c82c",
+      "bytes": 3495
     },
     {
       "path": "README.md",
-      "sha256": "c716ff537527a8c16470b8111862c8457f9d1463c33064c582de7a662d5c41d9",
-      "bytes": 32322
+      "sha256": "3c81653296ab0bb441947405dab26687abea4db493fa677764cea7767209dac2",
+      "bytes": 32932
     },
     {
       "path": "SECURITY.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "72f70a5b99e6f339c9b02e8a90b629a7ebadebd174525139b9e6080d6689569a",
-      "bytes": 6056
+      "sha256": "943468ed4335d71905419129cf6152020ccb45bef9ebe73a73a5978b6467b8c2",
+      "bytes": 6646
     },
     {
       "path": "VENDOR_SOURCE_MANIFEST.json",
@@ -105,6 +105,41 @@
       "path": "assets/teaser.jpg",
       "sha256": "60e5a71f4aa381bc89a17acfd6267bec50a69af649d52aaa4bf4be9a7986992d",
       "bytes": 708517
+    },
+    {
+      "path": "data_tools/__init__.py",
+      "sha256": "4359837b2d604fd58be06dc23497400920a79e9f0042151b07c93f3933615da7",
+      "bytes": 69
+    },
+    {
+      "path": "data_tools/occupancy/README.md",
+      "sha256": "8898e51aac01c85ddd9d4fce6d7eb02f1d6b0d584b903591c39a73d317f5fa01",
+      "bytes": 13805
+    },
+    {
+      "path": "data_tools/occupancy/__init__.py",
+      "sha256": "852e82d3006aa90ca85a95bbe02acb3df486e34870788855859a2c54ef3b10e3",
+      "bytes": 80
+    },
+    {
+      "path": "data_tools/occupancy/__main__.py",
+      "sha256": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "bytes": 48
+    },
+    {
+      "path": "data_tools/occupancy/cli.py",
+      "sha256": "3c429acb8db2a7c0705ccecdf18beb8bf529a484dde910685cc0bc21c6b8b63a",
+      "bytes": 11159
+    },
+    {
+      "path": "data_tools/occupancy/requirements.txt",
+      "sha256": "5f191d9817da66aae0fc98bec082d73dac2cc47ff5e26d376ec73d7706885588",
+      "bytes": 288
+    },
+    {
+      "path": "data_tools/occupancy/source_manifest.json",
+      "sha256": "d602daf1f58208ad3577a984e2c3a1bb71885484d56685db6d50a624958128fc",
+      "bytes": 14286
     },
     {
       "path": "docs/3d-detection-benchmark-survey-20261018.md",
@@ -213,8 +248,8 @@
     },
     {
       "path": "docs/reproduction/README.md",
-      "sha256": "6bb7b0ffa530a163ea9d7b6e93feee4eff73dbfe6171da04d357282faacc4880",
-      "bytes": 5757
+      "sha256": "f12d6b5de31a83d17302ac52291ae71a8d88e07705d82251f186a14ed2ea7e29",
+      "bytes": 6056
     },
     {
       "path": "docs/reproduction/assets.json",
@@ -228,8 +263,8 @@
     },
     {
       "path": "docs/reproduction/data.md",
-      "sha256": "062ae69790561087d583714a08c2ffc43ddd80e5027918f6aa7ac96e7078a87b",
-      "bytes": 3984
+      "sha256": "df1475a10cb3de07f27b7dfa2d9943ae0ee1104f8696dc1d585307a3a9184a50",
+      "bytes": 4394
     },
     {
       "path": "docs/reproduction/detection.md",
@@ -248,13 +283,13 @@
     },
     {
       "path": "docs/reproduction/occupancy.md",
-      "sha256": "7f50b1fd104284f8d8d3974fcca15b99b718e6828f0beaa6c9831ae95af0ea90",
-      "bytes": 7652
+      "sha256": "66d98d1e60765e63c2af6491088a36c8f69917371a49092f1b75ee294b12623b",
+      "bytes": 7886
     },
     {
       "path": "docs/reproduction/validation.md",
-      "sha256": "373dd96c3a38f5bb7863af4cfe7e516b6c3f1f2a3c41c273ac75e9d564a3edfe",
-      "bytes": 4501
+      "sha256": "63ec9306ba9dd677a2f4aedac8290cd7cbf06c0726857346440b7bda6c2fa06a",
+      "bytes": 5754
     },
     {
       "path": "docs/reproduction-quickstart.md",
@@ -371,8 +406,8 @@
     },
     {
       "path": "scripts/check_open_source_readiness.py",
-      "sha256": "1f07aada0c2052fc8d038bc28e8a158f7eeb974b8c040b8cd89880e72caadb70",
-      "bytes": 14698
+      "sha256": "611cf57c4cd3728bdefebe72112f8c776f9cc258ba9732482de7ae9771d68401",
+      "bytes": 14865
     },
     {
       "path": "scripts/compare_virtual_stabilization.py",
@@ -421,8 +456,8 @@
     },
     {
       "path": "scripts/export_source_release.py",
-      "sha256": "7d6496d26a31b6e099333bb303ab913d1fbb8541caf390a284605a82f815ab46",
-      "bytes": 6027
+      "sha256": "f75318052734ca459d0befe6029c330f953b2e24b574f16411b1790ed7222ebf",
+      "bytes": 6074
     },
     {
       "path": "scripts/export_vendor_sources.py",
@@ -25353,6 +25388,11 @@
       "bytes": 3609
     },
     {
+      "path": "tests/test_occupancy_data_tools.py",
+      "sha256": "8e7e9f88aad073311eef70d9b27e31574324fce5eeb2e30dfacc5d32623910ec",
+      "bytes": 8593
+    },
+    {
       "path": "tests/test_prepare_virtual_conditions.py",
       "sha256": "8405b6c0a0ff33cef88054fe88147f5ba2fde6a134172d66979f6417cbbaa323",
       "bytes": 19088
@@ -25399,8 +25439,8 @@
     },
     {
       "path": "tests/test_source_release.py",
-      "sha256": "3b62c092cc54911d252d79b9242a85f0c5e4b01417b43a7204f5827a5cf32a41",
-      "bytes": 7498
+      "sha256": "eeba3d382a763742c754df1088abd308cd663624b2f1e44fd10ecd79b6c685eb",
+      "bytes": 7986
     },
     {
       "path": "tests/test_sparse_native_formal.py",

@@ -51,6 +51,15 @@ or generated RGB redistribution rights are implied by these source notices.
 
 ## Models and Datasets
 
+`data_tools/occupancy/` is a first-party interface to an **external** adapted
+V2X-Real `dataset_build/` snapshot. That snapshot's root Academic Software
+License restricts redistribution. No V2X-Real implementation, raw data, semantic
+map or calibration is bundled or automatically acquired here. The source
+manifest contains only relative filenames and hashes. Users must obtain the
+adapted source and assets directly from their owner with appropriate
+authorization; the Exo2World MIT license does not relicense them. See the
+[OCC data construction guide](data_tools/occupancy/README.md).
+
 The occupancy-prediction adapters fetch exact upstream revisions separately;
 they do not relicense or vendor those repositories into the public task module.
 See `tasks/occupancy_prediction/sources.json`. Preserve their license files when

@@ -50,7 +50,28 @@ prediction counts and successful exits. Repeat only a failed or changed stage,
 not unrelated historical qualifications. No full benchmark training is required
 for this bounded reproduction exercise.
 
-## What Is Still Not Guaranteed
+## OCC Dataset Tool Integration
+
+The 2026-11-28 `data_tools/occupancy` addition was checked in a separate
+Python3.12 CPU environment installed from its own `requirements.txt`.
+`pip check` passed. Focused results: 26 adapter checks (including read-only
+previews of all 18 authorized native targets), the five existing external
+`dataset_build` recipe regressions, and 13 source-release boundary checks passed.
+The recipe regressions include synthetic map validation and 81-frame GT
+selection; they do not construct a new real GT/Virtual dataset. CI uses synthetic
+adapter fixtures and skips the one opt-in external-source test when that
+restricted source is absent.
+
+The source is reused externally at the fingerprints in
+[the source manifest](../../data_tools/occupancy/source_manifest.json).
+No native algorithm was copied or changed, and no raw recordings, real output
+datasets, model environments or remote jobs were modified. Raw static-map
+geometry extraction in the legacy OpenCOOD environment was not rerun. Semantic
+map labeling remains an external prerequisite, and Virtual camera placeholders
+require the separate RGB generation workflow before camera-based training.
+See [the build guide](../../data_tools/occupancy/README.md) for these boundaries.
+
+## Remaining Limitations
 
 - Private ModelScope datasets and 22 checkpoint packages require owner-granted
   access. This catalog does not grant it. Package hashes come from the retained

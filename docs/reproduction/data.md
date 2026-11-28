@@ -1,5 +1,11 @@
 # Prepare Shared Data Once
 
+To construct GT/Virtual OCC from raw V2X recordings rather than use an exported
+dataset, start with [OCC dataset construction](../../data_tools/occupancy/README.md).
+It reuses an authorized external V2X-Real snapshot and requires a labeled static
+map; raw Virtual exports contain placeholder cameras, not generated RGB. Finish
+the linked RGB workflow before preparing the camera-based training indexes below.
+
 First obtain and restore the authorized versions in [the asset guide](assets.md).
 All commands run from the source root. Dataset directories remain read-only;
 every generated infos directory must be new. Only trust owner-provided data and

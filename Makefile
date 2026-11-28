@@ -52,6 +52,7 @@ lint:
 	  tasks/detection_3d/sparsebev/repair.py \
 	  tasks/detection_3d/bevdepth/decode_repair.py \
 	  scripts/reproduction \
+	  data_tools \
 	  tasks/e2e/diffusiondrive/smoke.py \
 	  tasks/video_generation/occ_render/smoke.py \
 	  tasks/detection_3d/bevformer/qualify.py \

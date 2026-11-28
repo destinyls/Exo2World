@@ -16,6 +16,11 @@ Private datasets, weights, credentials, run logs and per-host configurations
 are excluded from this source release. Exact reproducibility requires the
 frozen protocol, source/asset revisions, random state and compatible hardware.
 
+For raw recordings, [GT/Virtual OCC dataset construction](../../data_tools/occupancy/README.md)
+provides a separate entrypoint before conditions/RGB and model infos. It calls
+the authorized external V2X-Real recipes; restricted source and semantic-map
+labeling are not supplied by this repository.
+
 ## E2E Planning
 
 [Full workflow](e2e.md)

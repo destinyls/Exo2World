@@ -46,6 +46,10 @@ are acquired separately at pinned revisions; local adapters are included here.
 
 The data flow is `GT/Virtual OCC -> conditions -> generated RGB dataset ->
 planning/detection/occupancy prediction`. VideoGeneration also uses real GT RGB as the training target.
+
+Raw recordings enter through [GT/Virtual OCC dataset construction](data_tools/occupancy/README.md),
+which reuses an authorized external V2X-Real snapshot rather than duplicating its
+algorithms. Restricted source and the labeled static map are separately acquired.
 See [module boundaries and release preparation](docs/model-modules.md) for source
 provenance, environment isolation, camera conventions, and external assets.
 
@@ -126,6 +130,7 @@ held-out comparison.
 │       ├── bevdet4d/
 │       ├── bevformer_v2/
 │       └── bevheight/ bevheight_plus/
+├── data_tools/occupancy/         # GT/Virtual OCC build interface to authorized external source
 ├── scripts/                     # Dataset tools, benchmark utilities, repository checks
 ├── tests/                       # Lightweight repository-contract tests
 ├── docs/                        # Architecture, data, and reproduction docs
@@ -206,6 +211,10 @@ not reproduce our reported results; the quickstart states each asset's access
 boundary and the artifacts that a minimal verification must produce.
 
 ## Prepare the Data
+
+For raw V2X recordings -> GT Vehicle / Virtual Ego OCC -> nuScenes-style export,
+follow [data_tools/occupancy](data_tools/occupancy/README.md). This upstream data
+build is distinct from the OCC-to-image condition processing described below.
 
 For the five GT/Virtual dataset versions, portable archives, and private-only
 ModelScope upload preparation, see [Dataset Release Guide](docs/modelscope-datasets.md).
