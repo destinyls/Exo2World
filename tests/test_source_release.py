@@ -99,6 +99,13 @@ class ReleaseBoundaryTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 release.export_release(ROOT, Path(directory))
 
+    def test_occupancy_data_integration_is_exported_without_external_source(self):
+        for name in ("data_tools/occupancy/cli.py", "data_tools/occupancy/README.md",
+                     "data_tools/occupancy/source_manifest.json", "data_tools/occupancy/requirements.txt"):
+            self.assertTrue(release.selected(name))
+        self.assertFalse(release.selected("V2X-Real/tools/vehicle_occ_run_pipeline.py"))
+        self.assertFalse(release.selected("dataset_build/Makefile"))
+
     def test_release_manifest_detects_tampering_and_extra_files(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

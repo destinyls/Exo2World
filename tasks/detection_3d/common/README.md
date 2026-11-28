@@ -8,8 +8,10 @@ It does not modify an existing dataset, legacy runner, checkpoint or experiment.
 The [additional-model guide](ADDITIONAL_MODELS.md) connects PolarFormer,
 SparseBEV, StreamPETR, BEVDet4D and BEVFormer v2 to the same infos and runner.
 These opt-in recipes have explicit model-specific temporal windows and current-only
-labels. Complete native GPU/HCU training remains unqualified; they cannot reuse
-the older models' qualification receipts.
+labels. Historical qualification is recorded in the additional-model guide;
+a new environment must pass its own bounded train/recovery/evaluation check.
+It cannot reuse an older model's qualification receipts or claim full benchmark
+reproducibility from CPU tests alone.
 
 ## Data Contract
 

@@ -1,5 +1,25 @@
 # SparseDrive: Map-Free GT / Virtual Comparison
 
+## Reproduce from a Fresh Checkout
+
+Model key: `sparsedrive`. Initializer catalog key: `resnet50_legacy`.
+
+1. Create the model's isolated [environment](../../../docs/reproduction/environments.md); install its native operators and retain the resolved package versions.
+2. Acquire authorized [GT/RGB Virtual data and the initializer](../../../docs/reproduction/assets.md), then generate the shared [infos and frozen splits](../../../docs/reproduction/data.md).
+3. Set the following model selection, then follow the complete [installation-to-evaluation workflow](../../../docs/reproduction/e2e.md). Follow the two-stage section (100K Stage 1, 40K Stage 2) and preserve each arm's validation-best parent.
+4. Keep outputs outside the checkout. Accept recovery/evaluation receipts before launching a formal run; select on Val and report Test separately.
+
+```bash
+export MODEL=sparsedrive
+python scripts/reproduction/assets.py list --model "$MODEL"
+python scripts/reproduction/assets.py show --asset resnet50_legacy
+```
+
+Trained packages: `sparsedrive-s_gt_only_stage1`, `sparsedrive-s_gt_only_best`, `sparsedrive-s_gt_virtual_stage1`, `sparsedrive-s_gt_virtual_best`. These require owner authorization and do not include full recovery state.
+
+[Current verification scope](../../../docs/reproduction/validation.md) distinguishes CPU contracts, historical HCU evidence and new accelerator checks. The detailed sections below retain their original variant, schedule and resolution; do not mix historical recipes with the explicit native-image workflow above.
+
+
 ## Native 100K + 40K Campaign
 
 The opt-in [formal builder](../common/build_sparse_formal.py) preserves the native

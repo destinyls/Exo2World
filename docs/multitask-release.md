@@ -1,11 +1,12 @@
 # Multi-Task Source Release
 
-This branch packages VideoGeneration, E2E driving, 3D detection and Occupancy
-integrations. It does not change `main`, deployed runtimes or existing experiments.
+The multi-task source release is included in `main`. It packages VideoGeneration,
+E2E driving, 3D detection and Occupancy integrations, separately from deployed
+runtimes and private experiment artifacts. Start with the
+[per-model reproduction index](reproduction/README.md) and [asset catalog](reproduction/assets.md).
 
 ```bash
-git clone --branch codex/e2e-detection-occupancy-20261128 \
-  https://github.com/destinyls/Exo2World.git
+git clone https://github.com/destinyls/Exo2World.git
 cd Exo2World
 ```
 
@@ -15,7 +16,7 @@ cd Exo2World
 | --- | --- | --- |
 | E2E | DiffusionDrive, SparseDrive-S, MomAD, SSR, LAW, BEV-Planner, GenAD map-free, GaussianAD map-free | [E2E](../tasks/e2e/README.md) |
 | 3D Detection | BEVDepth, BEVFormer, BEVFormer v2, PolarFormer, SparseBEV, StreamPETR, BEVDet4D, BEVHeight, BEVHeight++ | [Detection](../tasks/detection_3d/README.md) |
-| Occupancy | SurroundOcc, TPVFormer, STCOcc, FB-OCC, GaussianFormer, SparseOcc, OccFormer, PanoOcc, COTR, OPUS | [Occupancy](../tasks/occupancy_prediction/README.md) |
+| Occupancy | SurroundOcc, TPVFormer, STCOcc, FB-OCC, GaussianFormer, SparseOcc, OccFormer, PanoOcc, COTR, OPUS | [Occupancy](../tasks/occupancy/README.md) |
 
 Shared preparation, temporal indexing, camera geometry, evaluation, full-state
 recovery, dependencies and tests are included. `occ_render` and `occ_rasterizer`
@@ -32,8 +33,8 @@ python tasks/e2e/common/fetch_sources.py --model gaussianad --accept-upstream-te
 ```
 
 See [E2E revisions](../tasks/e2e/sources.json). All ten Occupancy upstreams are
-also acquired separately using [the fetcher](../tasks/occupancy_prediction/tools/fetch_sources.py)
-and [pinned manifest](../tasks/occupancy_prediction/sources.json). Fetch only needed
+also acquired separately using [the fetcher](../tasks/occupancy/tools/fetch_sources.py)
+and [pinned manifest](../tasks/occupancy/sources.json). Fetch only needed
 models. [Component licenses](../THIRD_PARTY_NOTICES.md) retain their restrictions;
 the root MIT license does not override non-commercial or GPL terms.
 
@@ -49,7 +50,7 @@ or install a modern MMCV stack into an existing legacy environment.
 | SSR / LAW / BEV-Planner / GenAD | [Legacy extras](../tasks/e2e/common/requirements-legacy-extra.txt), per-model README and native operators |
 | GaussianAD | [Modern extras](../tasks/e2e/gaussianad/requirements-modern-extra.txt), [operator/environment guide](../tasks/e2e/gaussianad/README.md) |
 | Detection | Per-model `requirements-reproduce.txt`, [additional models](../tasks/detection_3d/common/ADDITIONAL_MODELS.md), [BEVDepth](../tasks/detection_3d/bevdepth/README.md) |
-| Occupancy | [Common requirements](../tasks/occupancy_prediction/requirements-common.txt), [environment matrix](../tasks/occupancy_prediction/VALIDATION.md), [GaussianFormer HCU guide](../tasks/occupancy_prediction/gaussianformer/HCU.md) |
+| Occupancy | [Common requirements](../tasks/occupancy/requirements-common.txt), [environment matrix](../tasks/occupancy/VALIDATION.md), [GaussianFormer HCU guide](../tasks/occupancy/gaussianformer/HCU.md) |
 
 Extras files are not complete accelerator lockfiles. CUDA and HCU/DTK operators
 must match Torch and the compiler. Historical qualification does not certify a

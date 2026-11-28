@@ -1,5 +1,25 @@
 # BEVHeight (Vehicle Adaptation)
 
+## Reproduce from a Fresh Checkout
+
+Model key: `bevheight`. Initializer catalog key: `resnet50_v1`.
+
+1. Create the model's isolated [environment](../../../docs/reproduction/environments.md); install its native operators and retain the resolved package versions.
+2. Acquire authorized [GT/RGB Virtual data and the initializer](../../../docs/reproduction/assets.md), then generate the shared [infos and frozen splits](../../../docs/reproduction/data.md).
+3. Set the following model selection, then follow the complete [installation-to-evaluation workflow](../../../docs/reproduction/detection.md). Follow the common detector qualification and formal commands, then the height-specific workflow.
+4. Keep outputs outside the checkout. Accept recovery/evaluation receipts before launching a formal run; select on Val and report Test separately.
+
+```bash
+export MODEL=bevheight
+python scripts/reproduction/assets.py list --model "$MODEL"
+python scripts/reproduction/assets.py show --asset resnet50_v1
+```
+
+No trained checkpoint package is listed for distribution; train from the documented public initializer.
+
+[Current verification scope](../../../docs/reproduction/validation.md) distinguishes CPU contracts, historical HCU evidence and new accelerator checks. The detailed sections below retain their original variant, schedule and resolution; do not mix historical recipes with the explicit native-image workflow above.
+
+
 The original [BEVHeight](https://github.com/ADLab-AutoDrive/BEVHeight) is pinned at
 `dfc9cba0769d04461d45dfd985469a5c1433faf0`. Its roadside HeightNet, DID height
 discretization, voxel pooling and BEVHeightHead remain distinct from

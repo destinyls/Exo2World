@@ -200,7 +200,7 @@ Mixed 可以继续研究按数据规模采样，但应写清真实概率与累�
 目前不建议为了扩充模型库直接拼接十几个仓库。可以在以后授权实施时增加独立任务目录：
 
 ```text
-tasks/occupancy_prediction/
+tasks/occupancy/
   common/       # labels, geometry, temporal infos, sampling, metrics
   flashocc/     # fixed upstream + explicit adapter
   tpvformer/

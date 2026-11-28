@@ -260,7 +260,7 @@ class OccupancyGeometryTests(unittest.TestCase):
         np.testing.assert_allclose(actual, expected, atol=1e-6)
 
     def test_identity_matches_aligned_native_block_reduction(self):
-        from tasks.occupancy_prediction.common.grid import GridSpec, aggregate_native
+        from tasks.occupancy.common.grid import GridSpec, aggregate_native
         semantics = np.full((10, 10, 10), 17, dtype=np.uint8)
         semantics[1, 1, 1] = 4
         semantics[7, 7, 7] = 0

@@ -1,5 +1,25 @@
 # BEVDet4D
 
+## Reproduce from a Fresh Checkout
+
+Model key: `bevdet4d`. Initializer catalog key: `resnet50_v1`.
+
+1. Create the model's isolated [environment](../../../docs/reproduction/environments.md); install its native operators and retain the resolved package versions.
+2. Acquire authorized [GT/RGB Virtual data and the initializer](../../../docs/reproduction/assets.md), then generate the shared [infos and frozen splits](../../../docs/reproduction/data.md).
+3. Set the following model selection, then follow the complete [installation-to-evaluation workflow](../../../docs/reproduction/detection.md). Follow the common detector qualification and formal commands.
+4. Keep outputs outside the checkout. Accept recovery/evaluation receipts before launching a formal run; select on Val and report Test separately.
+
+```bash
+export MODEL=bevdet4d
+python scripts/reproduction/assets.py list --model "$MODEL"
+python scripts/reproduction/assets.py show --asset resnet50_v1
+```
+
+No trained checkpoint package is listed for distribution; train from the documented public initializer.
+
+[Current verification scope](../../../docs/reproduction/validation.md) distinguishes CPU contracts, historical HCU evidence and new accelerator checks. The detailed sections below retain their original variant, schedule and resolution; do not mix historical recipes with the explicit native-image workflow above.
+
+
 Native two-frame BEVDet4D at [-0.5, 0] seconds, aligned before view transformation. Camera-major images and time-major calibration match its loader. Requires its own MMDetection3D fork and BEVPoolv2. No CBGS, EMA or BEVDepth4D substitution.
 
 ## Entry Points

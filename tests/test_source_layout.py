@@ -2,6 +2,7 @@
 
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -42,6 +43,25 @@ class SourceLayoutTests(unittest.TestCase):
             path = prefix + "/occ_rasterizer/render.py"
             self.assertEqual(layout.canonical_path(path), "tasks/video_generation/occ_rasterizer/render.py")
             self.assertEqual(layout.legacy_path(path), "occ_rasterizer/render.py")
+
+    def test_occupancy_rename_preserves_canonical_and_legacy_entrypoints(self):
+        canonical = ROOT / "tasks/occupancy"
+        legacy = ROOT / "tasks/occupancy_prediction"
+        self.assertFalse(canonical.is_symlink())
+        self.assertTrue(legacy.is_symlink())
+        self.assertTrue((canonical / "common/grid.py").samefile(legacy / "common/grid.py"))
+        for namespace in ("tasks.occupancy", "tasks.occupancy_prediction"):
+            result = subprocess.run(
+                [sys.executable, "-m", namespace + ".tools.fetch_sources", "--help"],
+                cwd=ROOT, text=True, capture_output=True, timeout=20,
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("--output", result.stdout)
+        self.assertEqual(layout.canonical_path("tasks/occupancy_prediction/tools/train.py"),
+                         "tasks/occupancy/tools/train.py")
+        self.assertTrue(release.selected("tasks/occupancy_prediction/common/grid.py"))
+        self.assertTrue(release.selected("tasks/occupancy/common/grid.py"))
 
     def test_working_source_set_has_no_duplicate_alias_children_or_artifacts(self):
         names = [path.relative_to(ROOT).as_posix() for path in checks.git_visible_files(ROOT)]

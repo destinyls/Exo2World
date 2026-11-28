@@ -15,7 +15,7 @@ def test_all_task_families_and_momad_source_included():
     import sys
     sys.path.insert(0, str(ROOT / "scripts"))
     from export_source_release import selected
-    for path in ("tasks/occupancy_prediction/common/dataset.py",
+    for path in ("tasks/occupancy/common/dataset.py",
                  "tasks/e2e/momad/adapted/open_loop/requirement.txt",
                  "requirements-dataset-release.txt"):
         assert selected(path)
@@ -23,7 +23,7 @@ def test_all_task_families_and_momad_source_included():
                  "tasks/e2e/gaussianad/upstream/model.py", "temp/private.json"):
         assert not selected(path)
     assert (ROOT / "tasks/e2e/momad/adapted/LICENSE").is_file()
-    assert len(json.loads((ROOT / "tasks/occupancy_prediction/sources.json").read_text())) == 10
+    assert len(json.loads((ROOT / "tasks/occupancy/sources.json").read_text())) == 10
 
 
 def test_gitless_vendor_uses_pinned_identity_and_detects_changed_source(tmp_path):

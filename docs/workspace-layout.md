@@ -12,7 +12,7 @@ Shared dataset export, evaluation and coordination code remains in `scripts/`.
 Repository tests live in `tests/`, model-side tests in
 `tasks/video_generation/occ_render/tests/`, and public documentation in `docs/`.
 Eight E2E integrations live under `tasks/e2e/`; nine detection integrations under
-`tasks/detection_3d/`; ten occupancy adapters under `tasks/occupancy_prediction/`.
+`tasks/detection_3d/`; ten occupancy adapters under `tasks/occupancy/`.
 MomAD's adapted open-loop source is included, but historical reports, private
 deployment snapshots and local aliases are not. The [release guide](multitask-release.md)
 lists independently acquired upstream sources and environment boundaries.
@@ -26,6 +26,7 @@ lists independently acquired upstream sources and environment boundaries.
 | `reproductions/diffusiondrive/`, `models/DiffusionDrive/` | `tasks/e2e/diffusiondrive/` |
 | `reproductions/bevformer/`, `models/BEVFormer/` | `tasks/detection_3d/bevformer/` |
 | `tasks/planning/` | `tasks/e2e/` |
+| `tasks/occupancy_prediction/` | `tasks/occupancy/` |
 | `reproductions/momad/{upstream,adapted,patches}/` (local only) | `tasks/e2e/momad/{upstream,adapted,patches}/` |
 
 These are relative filesystem symlinks, not duplicated source trees. Existing

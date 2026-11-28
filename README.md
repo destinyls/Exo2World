@@ -24,6 +24,11 @@ geometry control at 37 frames, then adapts the model to 81-frame sequences.
 
 ## Autonomous Driving Tasks
 
+Start with the [27-model reproduction index](docs/reproduction/README.md),
+[unified data/weight catalog](docs/reproduction/assets.md), and
+[independent-validation scope](docs/reproduction/validation.md). They distinguish
+public initializers, authorized private assets and unavailable trained packages.
+
 The repository connects video synthesis to planning, detection and occupancy prediction. The modules
 have separate environments and entrypoints; they are not a single Python package.
 
@@ -32,7 +37,7 @@ have separate environments and entrypoints; they are not a single Python package
 | Video generation | [VideoGeneration / Occ2Video](tasks/video_generation/occ_render/README.md) | [video_generation/](tasks/video_generation/README.md) |
 | E2E driving | DiffusionDrive, SparseDrive-S, MomAD, SSR, LAW, BEV-Planner, GenAD map-free, GaussianAD map-free | [e2e/](tasks/e2e/README.md) |
 | 3D object detection | BEVDepth, BEVFormer, BEVFormer v2, PolarFormer, SparseBEV, StreamPETR, BEVDet4D, BEVHeight, BEVHeight++ | [detection_3d/](tasks/detection_3d/README.md) |
-| Occupancy prediction | SurroundOcc, TPVFormer, STCOcc, FB-OCC, GaussianFormer, SparseOcc, OccFormer, PanoOcc, COTR, OPUS | [occupancy_prediction/](tasks/occupancy_prediction/README.md) |
+| Occupancy | SurroundOcc, TPVFormer, STCOcc, FB-OCC, GaussianFormer, SparseOcc, OccFormer, PanoOcc, COTR, OPUS | [occupancy/](tasks/occupancy/README.md) |
 
 Start with the [multi-task release guide](docs/multitask-release.md) for source
 availability, isolated dependencies, dataset/weight acquisition and CPU tests.
@@ -41,6 +46,10 @@ are acquired separately at pinned revisions; local adapters are included here.
 
 The data flow is `GT/Virtual OCC -> conditions -> generated RGB dataset ->
 planning/detection/occupancy prediction`. VideoGeneration also uses real GT RGB as the training target.
+
+Raw recordings enter through [GT/Virtual OCC dataset construction](data_tools/occupancy/README.md),
+which reuses an authorized external V2X-Real snapshot rather than duplicating its
+algorithms. Restricted source and the labeled static map are separately acquired.
 See [module boundaries and release preparation](docs/model-modules.md) for source
 provenance, environment isolation, camera conventions, and external assets.
 
@@ -110,7 +119,7 @@ held-out comparison.
 │   │   ├── registry.json        # Model and protocol index
 │   │   └── batch.py             # Explicit sequential batch planning/execution
 │   ├── planning -> e2e          # Legacy path compatibility
-│   ├── occupancy_prediction/    # Shared GT/Virtual voxel contract and ten adapters
+│   ├── occupancy/               # Shared GT/Virtual voxel contract and ten adapters
 │   └── detection_3d/
 │       ├── common/              # Five-phase infos, adapters and paired runner
 │       ├── bevdepth/            # Depth-supervised baseline
@@ -121,6 +130,7 @@ held-out comparison.
 │       ├── bevdet4d/
 │       ├── bevformer_v2/
 │       └── bevheight/ bevheight_plus/
+├── data_tools/occupancy/         # GT/Virtual OCC build interface to authorized external source
 ├── scripts/                     # Dataset tools, benchmark utilities, repository checks
 ├── tests/                       # Lightweight repository-contract tests
 ├── docs/                        # Architecture, data, and reproduction docs
@@ -201,6 +211,10 @@ not reproduce our reported results; the quickstart states each asset's access
 boundary and the artifacts that a minimal verification must produce.
 
 ## Prepare the Data
+
+For raw V2X recordings -> GT Vehicle / Virtual Ego OCC -> nuScenes-style export,
+follow [data_tools/occupancy](data_tools/occupancy/README.md). This upstream data
+build is distinct from the OCC-to-image condition processing described below.
 
 For the five GT/Virtual dataset versions, portable archives, and private-only
 ModelScope upload preparation, see [Dataset Release Guide](docs/modelscope-datasets.md).

@@ -11,7 +11,7 @@ its own environment and entrypoints; this directory is not a shared Python packa
 | E2E driving | `e2e/momad/` | Four-camera map-free MomAD plus legacy nuScenes entrypoints | [MomAD](e2e/momad/README.md) |
 | E2E driving | SSR, LAW, BEV-Planner, GenAD map-free, GaussianAD map-free | Model-specific native graphs with shared split/evaluation contracts | [E2E models](e2e/README.md) |
 | 3D object detection | `detection_3d/` (nine model modules) | Calibrated camera sequences to 3D boxes and classes | [3D detection](detection_3d/README.md) |
-| Occupancy prediction | `occupancy_prediction/` (ten model adapters) | Calibrated GT/Virtual RGB to semantic voxels | [Occupancy prediction](occupancy_prediction/README.md) |
+| Occupancy | `occupancy/` (ten model adapters) | Calibrated GT/Virtual RGB to semantic voxels | [Occupancy](occupancy/README.md) |
 
 The video task also owns `video_generation/occ_rasterizer/`, the Gaussian
 condition renderer. `occ_render` is a physical source directory, not a missing

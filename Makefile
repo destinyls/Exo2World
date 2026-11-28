@@ -29,7 +29,7 @@ test-detection:
 	$(PYTHON) -m pytest tasks/detection_3d/common/tests tasks/detection_3d/bevdepth/tests -q -p no:cacheprovider
 
 test-occupancy:
-	$(PYTHON) -m pytest tasks/occupancy_prediction/tests -q -p no:cacheprovider
+	$(PYTHON) -m pytest tasks/occupancy/tests -q -p no:cacheprovider
 
 test-e2e:
 	$(PYTHON) -m pytest tests/test_e2e_batch.py tests/test_e2e_momad.py tests/test_e2e_native.py tests/test_e2e_pipeline.py tests/test_source_layout.py tests/test_model_modules.py tests/test_sparsedrive_map_free.py -q -p no:cacheprovider
@@ -52,6 +52,7 @@ lint:
 	  tasks/detection_3d/sparsebev/repair.py \
 	  tasks/detection_3d/bevdepth/decode_repair.py \
 	  scripts/reproduction \
+	  data_tools \
 	  tasks/e2e/diffusiondrive/smoke.py \
 	  tasks/video_generation/occ_render/smoke.py \
 	  tasks/detection_3d/bevformer/qualify.py \

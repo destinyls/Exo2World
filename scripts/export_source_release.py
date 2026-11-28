@@ -19,9 +19,9 @@ ROOT_FILES = {
     "THIRD_PARTY_NOTICES.md", "Makefile", "requirements-dev.txt", "requirements-test-model.txt", "requirements-dataset-release.txt", "ruff.toml",
 }
 PREFIXES = (
-    ".github/", "assets/", "docs/", "scripts/", "tests/",
+    ".github/", "assets/", "docs/", "scripts/", "tests/", "data_tools/",
     "tasks/video_generation/occ_render/", "tasks/video_generation/occ_rasterizer/",
-    "tasks/e2e/", "tasks/detection_3d/", "tasks/occupancy_prediction/",
+    "tasks/e2e/", "tasks/detection_3d/", "tasks/occupancy/",
     "tasks/video_generation/standalone/",
 )
 INDEX_FILES = {
@@ -69,7 +69,7 @@ def export_release(root: Path, output: Path) -> dict:
         raise ValueError("Release validation failed; staging retained for inspection:\n" + details)
     manifest = {
         "schema_version": 2,
-        "scope": "VideoGeneration, eight E2E integrations, nine 3D detectors and ten Occupancy adapters; separately acquired upstream sources retain their own licenses",
+        "scope": "VideoGeneration, eight E2E integrations, nine 3D detectors, ten Occupancy adapters and external-source OCC data tools; separately acquired upstream sources retain their own licenses",
         "checks": "privacy, secret assignments, required paths, first-party links, Python and shell syntax",
         "limitations": "This exporter verifies source integrity, not runtime reproduction; component licenses apply. See docs/reproducibility.md for separately executed checks.",
         "files": [

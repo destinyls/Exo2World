@@ -1,5 +1,25 @@
 # GenAD Map-Free Four-Camera Variant
 
+## Reproduce from a Fresh Checkout
+
+Model key: `genad`. Initializer catalog key: `resnet50_legacy`.
+
+1. Create the model's isolated [environment](../../../docs/reproduction/environments.md); install its native operators and retain the resolved package versions.
+2. Acquire authorized [GT/RGB Virtual data and the initializer](../../../docs/reproduction/assets.md), then generate the shared [infos and frozen splits](../../../docs/reproduction/data.md).
+3. Set the following model selection, then follow the complete [installation-to-evaluation workflow](../../../docs/reproduction/e2e.md). Follow the single-stage 100K section, including native-image startup and final Test.
+4. Keep outputs outside the checkout. Accept recovery/evaluation receipts before launching a formal run; select on Val and report Test separately.
+
+```bash
+export MODEL=genad
+python scripts/reproduction/assets.py list --model "$MODEL"
+python scripts/reproduction/assets.py show --asset resnet50_legacy
+```
+
+Trained packages: `genad-map-free_gt_only_best`, `genad-map-free_gt_virtual_best`. These require owner authorization and do not include full recovery state.
+
+[Current verification scope](../../../docs/reproduction/validation.md) distinguishes CPU contracts, historical HCU evidence and new accelerator checks. The detailed sections below retain their original variant, schedule and resolution; do not mix historical recipes with the explicit native-image workflow above.
+
+
 **Native images:** opt into 1280 x 704 with
 `--image-protocol gt_virtual_fourcam_native_v2` when building a new runtime.
 See [image protocols](../common/IMAGE_PROTOCOL.md); legacy runs remain unchanged.
