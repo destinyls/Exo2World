@@ -1,0 +1,1 @@
+"""Pinned native OccFormer adapter."""

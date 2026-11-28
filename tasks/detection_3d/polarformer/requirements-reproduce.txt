@@ -1,0 +1,2 @@
+# Shared baseline pins; native model GPU qualification is separate.
+-r ../bevformer/requirements-reproduce.txt

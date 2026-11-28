@@ -1,0 +1,1014 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/hustvl/DiffusionDrive",
+  "upstream_base_commit": "ae54fd87b32b3762f20e63ffd0af91d343cade85",
+  "snapshot_kind": "adapted source-only publication snapshot; includes local modifications",
+  "source_commit_evidence": "remote source_receipt.json; upstream lineage, not adapted tree hash",
+  "transformation": "Relative config inheritance and local data/work paths only",
+  "excludes": [
+    "weights",
+    "datasets",
+    "logs",
+    "runtime state",
+    "compiled extensions",
+    "git metadata"
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "source_sha256": "13f571790aa19bb558dbca0fe70cc0db6c09b75b47d5e5e23a1daa4441fc8ca7",
+      "sha256": "13f571790aa19bb558dbca0fe70cc0db6c09b75b47d5e5e23a1daa4441fc8ca7",
+      "bytes": 1072,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "README.md",
+      "source_sha256": "0f597ef75b647855a808dee1082f1ec2a448bd52818c4218aff9858a2c5c13a9",
+      "sha256": "0f597ef75b647855a808dee1082f1ec2a448bd52818c4218aff9858a2c5c13a9",
+      "bytes": 5447,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "docs/train_eval.md",
+      "source_sha256": "3b2881f67bac3d0ea38cb0bf6853bf463497a363a419f8ce7d19b4b960b62c15",
+      "sha256": "5e40c6c3e39901055fee3b1cebdb15e04278e4e1a039912c0f912281e859d63f",
+      "bytes": 817,
+      "path_normalized": false,
+      "origin": "remote_code",
+      "local_modification": "Local working-tree change since the imported baseline, retained in this source release",
+      "working_tree_sha256": "5e40c6c3e39901055fee3b1cebdb15e04278e4e1a039912c0f912281e859d63f"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/diffusiondrive_small_stage2.py",
+      "source_sha256": "378fdd3355044a50ccfea4cbff70953a672360ab54b92d3ebb180809418a8663",
+      "sha256": "378fdd3355044a50ccfea4cbff70953a672360ab54b92d3ebb180809418a8663",
+      "bytes": 23988,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_8rank_smoke.py",
+      "source_sha256": "3160c415637dee193877da22bc4ccf518292b6b1c4a69c1d08fc18f22c3e7850",
+      "sha256": "0e4b46776289ecb48f2e0904c316cb12ca5f516dfdce2614b0d4341a089a3360",
+      "bytes": 249,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_eval.py",
+      "source_sha256": "691c1259b4c6488d75ff66dc81d42cb33f4c3631df8c133e373e4d3b820f2ecd",
+      "sha256": "8e7b0e19e7d8c49230e07dc9752acc65680bf915abe3bc23904112be54dff256",
+      "bytes": 154,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_eval_smoke.py",
+      "source_sha256": "17f6ba99821ec85dee80b3ea31420b74a94a5df9d4c42e5b1518333faa6d9f9c",
+      "sha256": "da7dfbf177e432395d176f43145baecc3be54260601cc7ce37d81b917cc04334",
+      "bytes": 215,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_fourcam_6000.py",
+      "source_sha256": "2a5252f65a436324c371d18f4de32e3a734739bd72a15245f3d3c096e3df15dd",
+      "sha256": "6234e86376835034a1a81e7ac5d608fc4ec9899d8a52097ea934c97be9015702",
+      "bytes": 572,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_fourcam_6000_eval.py",
+      "source_sha256": "dd6b049480f4654e95d78f6b1a50e39054b26b04356cf55871ef5388be31639e",
+      "sha256": "6d26361b84b603702287322a1ee5a2d472f638eb2b26817b8b2cb4d5dfceeaa4",
+      "bytes": 223,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_fourcam_6000_eval_smoke.py",
+      "source_sha256": "f5dac01e528364831501a730949166e7af66350d7abb75eb43330ffb117de89e",
+      "sha256": "0f8ecc7410d817ca495773a55136030e663a85659b68f9ceac5c24b5df0c4832",
+      "bytes": 236,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_fourcam_8rank_smoke.py",
+      "source_sha256": "2dd6a4c19fa3f1132632e8cfb6e856470091657fe198b6067395b285c6331d50",
+      "sha256": "23d6bfc91945fc20259c1ded710b7e2a16a608bad643656ea4eb7ac9501f911b",
+      "bytes": 387,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_fourcam_equal_compute.py",
+      "source_sha256": "d8e8043db3e98d0c7facbdde8bef87a0049cafa29ae3fa9fc946280061010fbe",
+      "sha256": "07bc75e676320cb378b530bd240bf787afcda6a662790b1f05524d99f9fd188e",
+      "bytes": 1454,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_fourcam_eval.py",
+      "source_sha256": "40e1b8e4597519fa37f9d75c7a8a2c2ad997ddd3104ec2d44b32e8e8e6f5829d",
+      "sha256": "2d10341918299aec08d9ca023f3e8d24f87e8bd66e44b60c177fee685b7de996",
+      "bytes": 228,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_fourcam_eval_smoke.py",
+      "source_sha256": "3f1a62477e477edee0a3723bba4503f1211b36e1874ce88a8b1eb575be6563b1",
+      "sha256": "31ec2394f5e6c8e2e52690aadbfa3a75d39e7917a1a15a285d06e9cdf32f1a4c",
+      "bytes": 240,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_phase5_8rank_smoke.py",
+      "source_sha256": "8467d3416b5e90502bcc97c9ee6c81731733ed6318f2cb730844f34b6b99b749",
+      "sha256": "683ce346727b170eb793b7ec0a087513929e171d35f95f25036e2eecb469e5bd",
+      "bytes": 387,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_phase5_equal_compute.py",
+      "source_sha256": "c5f97f76605219001e3f36db377a10272354b4d4d7706f688f9ec297d39119f4",
+      "sha256": "6060e1073786d371d142bef5806aa6c4861c5e5315e5394f48b8c1b936f179fb",
+      "bytes": 642,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_phase5_eval.py",
+      "source_sha256": "121241bba76ac09eded55dae9b6e338329b92a107c83bc7adec7e2da296f8ac1",
+      "sha256": "b6ee8504eb3145d81058cb82dc0a56f948b5576a2c35ed5fe9f5e32307829a9d",
+      "bytes": 222,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_phase5_eval_smoke.py",
+      "source_sha256": "1ce9fb37f1413ff2b306e9bd1939fadde81a682ca56be9c5e9578bcdd69a36df",
+      "sha256": "f0efb39b5a350a003b45a166fad34f7b13f3c942778853837f75e1fc96af5d9c",
+      "bytes": 231,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_smoke.py",
+      "source_sha256": "12a28e22605777cd95bba49b6a2ed0e5d306d6273aa30b95d861a22a553423db",
+      "sha256": "3622dac37c4cce82f56ab39761adbfb794bf845c8d5310245462ef6626837924",
+      "bytes": 294,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/gt_vehicle_stage2.py",
+      "source_sha256": "835660a10fc9bbd057a868a04fd4a31a033cf0cc9c5a1ae54c905a601ed50f17",
+      "sha256": "1ecf9a9b81ed04b61194ae48ab60dcf5ee25bda663edd9f26547462a775f132e",
+      "bytes": 2076,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/sparsedrive_configs/sparsedrive_small_stage1.py",
+      "source_sha256": "7c7e924a363f4a1544a3682475653d3ba58db49ac994f34d1e35b7ce2cc7ef6a",
+      "sha256": "7c7e924a363f4a1544a3682475653d3ba58db49ac994f34d1e35b7ce2cc7ef6a",
+      "bytes": 22233,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/sparsedrive_configs/sparsedrive_small_stage2.py",
+      "source_sha256": "0aad716c0f1fd06c3877cbde2c623b771df20610dda98386aba744bb9309ad80",
+      "sha256": "0aad716c0f1fd06c3877cbde2c623b771df20610dda98386aba744bb9309ad80",
+      "bytes": 22344,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/__init__.py",
+      "source_sha256": "407d5a8b06e5ba4f05161a67b837edba492791b36643deeb9d6583af2b05c31f",
+      "sha256": "407d5a8b06e5ba4f05161a67b837edba492791b36643deeb9d6583af2b05c31f",
+      "bytes": 97,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/apis/__init__.py",
+      "source_sha256": "b740ffaa496289c37c6d36ed21faf2442bdedb97cca7620a89fcddbf066c1f61",
+      "sha256": "b740ffaa496289c37c6d36ed21faf2442bdedb97cca7620a89fcddbf066c1f61",
+      "bytes": 128,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/apis/full_state_runner.py",
+      "source_sha256": "11393fba6a57009607aefb8d70a2188587811c30bda2ac3ee143e008637c8de4",
+      "sha256": "11393fba6a57009607aefb8d70a2188587811c30bda2ac3ee143e008637c8de4",
+      "bytes": 11388,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/apis/mmdet_train.py",
+      "source_sha256": "2abd7428aae1907784e24914af75f4f7047e50ae834f45b5b8c5e8e9df067f49",
+      "sha256": "2abd7428aae1907784e24914af75f4f7047e50ae834f45b5b8c5e8e9df067f49",
+      "bytes": 7094,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/apis/test.py",
+      "source_sha256": "be968128d11197e9476b0dbb423b61686b1bad8510159200a52335dbc90ea3da",
+      "sha256": "be968128d11197e9476b0dbb423b61686b1bad8510159200a52335dbc90ea3da",
+      "bytes": 5960,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/apis/train.py",
+      "source_sha256": "eafa75637c88a98e4a15691e98ffa8f85100da0a47d2305a64c84e8d7bc14375",
+      "sha256": "eafa75637c88a98e4a15691e98ffa8f85100da0a47d2305a64c84e8d7bc14375",
+      "bytes": 1441,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/apis/training_state.py",
+      "source_sha256": "cd7632156036deed6a60827dc653bc403e14a30873dedbfe18693c56056741b3",
+      "sha256": "cd7632156036deed6a60827dc653bc403e14a30873dedbfe18693c56056741b3",
+      "bytes": 4711,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/core/box3d.py",
+      "source_sha256": "0d2d8c8117c204316a649f927141471a9950afb80e3f0f6c3cc5ab39e158de6d",
+      "sha256": "0d2d8c8117c204316a649f927141471a9950afb80e3f0f6c3cc5ab39e158de6d",
+      "bytes": 158,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/core/evaluation/__init__.py",
+      "source_sha256": "f2bf99095c9fe232bde6c2e26dd94097dfbc6f6407270e31d72b669a828a5c05",
+      "sha256": "f2bf99095c9fe232bde6c2e26dd94097dfbc6f6407270e31d72b669a828a5c05",
+      "bytes": 42,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/core/evaluation/eval_hooks.py",
+      "source_sha256": "e703c7dea573539ac930b9291a4033ff1c5d84068a865c4975258d86c6aff175",
+      "sha256": "e703c7dea573539ac930b9291a4033ff1c5d84068a865c4975258d86c6aff175",
+      "bytes": 3603,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/__init__.py",
+      "source_sha256": "24d125a4f73471bf6ecb2c5556bb65f305829a8a91aab64c21fd1830a3ee19cd",
+      "sha256": "24d125a4f73471bf6ecb2c5556bb65f305829a8a91aab64c21fd1830a3ee19cd",
+      "bytes": 191,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/builder.py",
+      "source_sha256": "2ea2161a2ab47cb3d1438c43d7637c189b8c12202228dd1929cf25aec1af4515",
+      "sha256": "2ea2161a2ab47cb3d1438c43d7637c189b8c12202228dd1929cf25aec1af4515",
+      "bytes": 6156,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/evaluation/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/evaluation/map/AP.py",
+      "source_sha256": "df1a585a40703ec5a4124a0a75fa67e00977220bbd0104e2af2b2bd730aefa76",
+      "sha256": "df1a585a40703ec5a4124a0a75fa67e00977220bbd0104e2af2b2bd730aefa76",
+      "bytes": 4574,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/evaluation/map/distance.py",
+      "source_sha256": "5ee04c62283b5b32192f75793c1b89d0f08362061a1f1e1c096ff02df31952af",
+      "sha256": "5ee04c62283b5b32192f75793c1b89d0f08362061a1f1e1c096ff02df31952af",
+      "bytes": 2143,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/evaluation/map/vector_eval.py",
+      "source_sha256": "51fe988e68155b7f58097fe1444aa33e320b16afcc26f2e2a8504f72653602b7",
+      "sha256": "51fe988e68155b7f58097fe1444aa33e320b16afcc26f2e2a8504f72653602b7",
+      "bytes": 10645,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/evaluation/motion/motion_eval_uniad.py",
+      "source_sha256": "b95320d6586d4747bb7982606a732a0114dd15f0aa86dd4a07d2bb508fcf71c3",
+      "sha256": "b95320d6586d4747bb7982606a732a0114dd15f0aa86dd4a07d2bb508fcf71c3",
+      "bytes": 11790,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/evaluation/motion/motion_utils.py",
+      "source_sha256": "4d86bfe2280307d221e36e6c7fd841726b0d818cdf5d220f155ab1b931ba679c",
+      "sha256": "4d86bfe2280307d221e36e6c7fd841726b0d818cdf5d220f155ab1b931ba679c",
+      "bytes": 26684,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/evaluation/planning/planning_eval.py",
+      "source_sha256": "18793656ad270bfd5371e6daf742ddd3605948cdb0fc55e990e66b57e390110b",
+      "sha256": "18793656ad270bfd5371e6daf742ddd3605948cdb0fc55e990e66b57e390110b",
+      "bytes": 7594,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/map_utils/nuscmap_extractor.py",
+      "source_sha256": "04ff568bfeb53d145e868f0e836cd087455ba62fe04fc94bb1dac7d8f8c04acf",
+      "sha256": "04ff568bfeb53d145e868f0e836cd087455ba62fe04fc94bb1dac7d8f8c04acf",
+      "bytes": 6118,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/map_utils/utils.py",
+      "source_sha256": "8c9e67c6f8270913102d46f26aa6cff27bed8b6c79e2b1b1d735e086425c9655",
+      "sha256": "8c9e67c6f8270913102d46f26aa6cff27bed8b6c79e2b1b1d735e086425c9655",
+      "bytes": 3967,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/nuscenes_3d_dataset.py",
+      "source_sha256": "7de4d2cd7ea7b5622e6a451d0e61cf222d1a15144bb7b2165ad87d93f7022ce6",
+      "sha256": "7de4d2cd7ea7b5622e6a451d0e61cf222d1a15144bb7b2165ad87d93f7022ce6",
+      "bytes": 43331,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/pipelines/__init__.py",
+      "source_sha256": "c6d86ccaee9661745cb302210d8ef6461f1fe08fb6505b3a7b88bf3d514804ba",
+      "sha256": "c6d86ccaee9661745cb302210d8ef6461f1fe08fb6505b3a7b88bf3d514804ba",
+      "bytes": 725,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/pipelines/augment.py",
+      "source_sha256": "0ad11de22b61d918a3a1c1e4aced2faf2e8dc6f04597b362acfed0b4d8601bf0",
+      "sha256": "0ad11de22b61d918a3a1c1e4aced2faf2e8dc6f04597b362acfed0b4d8601bf0",
+      "bytes": 8141,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/pipelines/loading.py",
+      "source_sha256": "39a17fac38f3a23898d9f757d9f2d5af5f830be17c484889d9d0b1e719b75382",
+      "sha256": "39a17fac38f3a23898d9f757d9f2d5af5f830be17c484889d9d0b1e719b75382",
+      "bytes": 6891,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/pipelines/transform.py",
+      "source_sha256": "f2afb29e2f6d3d6e7ba2a241a5d7e595957abe41e2972521b3cbb21d1bacb15b",
+      "sha256": "f2afb29e2f6d3d6e7ba2a241a5d7e595957abe41e2972521b3cbb21d1bacb15b",
+      "bytes": 8855,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/pipelines/vectorize.py",
+      "source_sha256": "1dee740579624d82384dec349dce7423a2519fac92c584e2aa3793ad443aeae6",
+      "sha256": "1dee740579624d82384dec349dce7423a2519fac92c584e2aa3793ad443aeae6",
+      "bytes": 7673,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/samplers/__init__.py",
+      "source_sha256": "8a84e7fffd4142ebf2c1e04a65fe2e5c5d48bdd3a8245b30b48aca243fdb62be",
+      "sha256": "8a84e7fffd4142ebf2c1e04a65fe2e5c5d48bdd3a8245b30b48aca243fdb62be",
+      "bytes": 212,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/samplers/distributed_sampler.py",
+      "source_sha256": "c05627f42b9e3c2f45112e371c4fb108f1fd8dc4d4959cc8abf00544b19d66de",
+      "sha256": "c05627f42b9e3c2f45112e371c4fb108f1fd8dc4d4959cc8abf00544b19d66de",
+      "bytes": 2567,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/samplers/group_in_batch_sampler.py",
+      "source_sha256": "00f8320172b3547aff914471a7bbb40bab4023bfe52d7d8628331577c9047f8e",
+      "sha256": "00f8320172b3547aff914471a7bbb40bab4023bfe52d7d8628331577c9047f8e",
+      "bytes": 8465,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/samplers/group_sampler.py",
+      "source_sha256": "79cef8d935ab0f48b3c945da0f51f81e6986de2481d12e2729df7846ef25f7d1",
+      "sha256": "79cef8d935ab0f48b3c945da0f51f81e6986de2481d12e2729df7846ef25f7d1",
+      "bytes": 4133,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/samplers/sampler.py",
+      "source_sha256": "05f451f153d4eec0b05d3b686abddbf5589700f472a5382c17a986f28453c5bf",
+      "sha256": "05f451f153d4eec0b05d3b686abddbf5589700f472a5382c17a986f28453c5bf",
+      "bytes": 182,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/datasets/utils.py",
+      "source_sha256": "68c5640b579385d49786fc721efe856cfbd525f12aef2b66a4b1ee87a9d52b2f",
+      "sha256": "68c5640b579385d49786fc721efe856cfbd525f12aef2b66a4b1ee87a9d52b2f",
+      "bytes": 7576,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/__init__.py",
+      "source_sha256": "f34c97ed4232f5aa93f0d1037a28391a1b8281f8178f3d65525ec26596a5d071",
+      "sha256": "f34c97ed4232f5aa93f0d1037a28391a1b8281f8178f3d65525ec26596a5d071",
+      "bytes": 842,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/attention.py",
+      "source_sha256": "7c859a70ec6b7ceddb28c672f4d57fe950d37edb52da719cf3ffb5c2f66371ce",
+      "sha256": "7c859a70ec6b7ceddb28c672f4d57fe950d37edb52da719cf3ffb5c2f66371ce",
+      "bytes": 13707,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/base_target.py",
+      "source_sha256": "1c9013885862d3f48f301ae215c25ce5305fe41b5d145841e4de560781febf0d",
+      "sha256": "1c9013885862d3f48f301ae215c25ce5305fe41b5d145841e4de560781febf0d",
+      "bytes": 1543,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/blocks.py",
+      "source_sha256": "71e0f55ad45e7b1711da9af16e0ea49fc997d9231c77ad784b7af518b97d3108",
+      "sha256": "71e0f55ad45e7b1711da9af16e0ea49fc997d9231c77ad784b7af518b97d3108",
+      "bytes": 13329,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/detection3d/__init__.py",
+      "source_sha256": "8b2d7571c1dc1ef34e54e8792d35b46c06ecf74918a97b5f4de94d7f8013039a",
+      "sha256": "8b2d7571c1dc1ef34e54e8792d35b46c06ecf74918a97b5f4de94d7f8013039a",
+      "bytes": 285,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/detection3d/decoder.py",
+      "source_sha256": "58da177d94c89bf97ef76466b1dc75ecdff5ab98ceb42b39d420e09d5f62d09f",
+      "sha256": "58da177d94c89bf97ef76466b1dc75ecdff5ab98ceb42b39d420e09d5f62d09f",
+      "bytes": 3472,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/detection3d/detection3d_blocks.py",
+      "source_sha256": "4a5e4959f8e8fbd2a1376dcd0b2c7ef4fa01e0c7f9602fe32f875e0489feeae7",
+      "sha256": "4a5e4959f8e8fbd2a1376dcd0b2c7ef4fa01e0c7f9602fe32f875e0489feeae7",
+      "bytes": 10352,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/detection3d/detection3d_head.py",
+      "source_sha256": "01acc29fbfd5712deb35dfe9a4c594b840431688385fddc6105d9d77b96194d1",
+      "sha256": "01acc29fbfd5712deb35dfe9a4c594b840431688385fddc6105d9d77b96194d1",
+      "bytes": 20109,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/detection3d/losses.py",
+      "source_sha256": "87fcf057ea5809b321f11e4d1c2a86228569fc896fb680526e0032f490aff428",
+      "sha256": "87fcf057ea5809b321f11e4d1c2a86228569fc896fb680526e0032f490aff428",
+      "bytes": 2952,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/detection3d/target.py",
+      "source_sha256": "c48dace55ad2060b42306be16ed9c1d491b04b48a76817105fcab1d160aec67b",
+      "sha256": "c48dace55ad2060b42306be16ed9c1d491b04b48a76817105fcab1d160aec67b",
+      "bytes": 16024,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/grid_mask.py",
+      "source_sha256": "9a185c53f9552f53070f72736a7ce98b5e5d5329794f72e2d9c74877653dc002",
+      "sha256": "9a185c53f9552f53070f72736a7ce98b5e5d5329794f72e2d9c74877653dc002",
+      "bytes": 4090,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/instance_bank.py",
+      "source_sha256": "7afe317b4f3bdc383b792f4102991e58515a74710eb63eed80cafea769717b12",
+      "sha256": "7afe317b4f3bdc383b792f4102991e58515a74710eb63eed80cafea769717b12",
+      "bytes": 9310,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/map/__init__.py",
+      "source_sha256": "45c156e6a04eed66d89da95cbc8f181e9ed9e3e34724e7ab5c83c28a1a7775d7",
+      "sha256": "45c156e6a04eed66d89da95cbc8f181e9ed9e3e34724e7ab5c83c28a1a7775d7",
+      "bytes": 329,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/map/decoder.py",
+      "source_sha256": "ea7433f91575e9ab7ff4bb030f53c0d28fa3dbca6049e379da7febc6412b7015",
+      "sha256": "ea7433f91575e9ab7ff4bb030f53c0d28fa3dbca6049e379da7febc6412b7015",
+      "bytes": 1641,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/map/loss.py",
+      "source_sha256": "bdf3f28ceeabcb366e189e57397d612f660420b2bfc87b79eed6dbc05cc471c0",
+      "sha256": "bdf3f28ceeabcb366e189e57397d612f660420b2bfc87b79eed6dbc05cc471c0",
+      "bytes": 3646,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/map/map_blocks.py",
+      "source_sha256": "bd50c78504a840b6eeded0ca19afd52abd520e2d74e4fa8427f563046d2de848",
+      "sha256": "bd50c78504a840b6eeded0ca19afd52abd520e2d74e4fa8427f563046d2de848",
+      "bytes": 6594,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/map/match_cost.py",
+      "source_sha256": "a432d302395a9e394da145f7032418da3a9c736fce6f7ba7b6cdf237e2eec66f",
+      "sha256": "a432d302395a9e394da145f7032418da3a9c736fce6f7ba7b6cdf237e2eec66f",
+      "bytes": 3420,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/map/target.py",
+      "source_sha256": "cfaa452755be3d854340b95047b7f1711bd67a29c4720a0369be3eded9b4654a",
+      "sha256": "cfaa452755be3d854340b95047b7f1711bd67a29c4720a0369be3eded9b4654a",
+      "bytes": 6829,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/__init__.py",
+      "source_sha256": "1be1d7b76d5facc09aa78a44c0c34e5f3da54435787c9a70c84a38e4ae50d3ee",
+      "sha256": "1be1d7b76d5facc09aa78a44c0c34e5f3da54435787c9a70c84a38e4ae50d3ee",
+      "bytes": 850,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/decoder.py",
+      "source_sha256": "de5ed3dc114012f8dd2c89da0a07231c7c8b8a8d823eb4c6df7833f2f34068ef",
+      "sha256": "de5ed3dc114012f8dd2c89da0a07231c7c8b8a8d823eb4c6df7833f2f34068ef",
+      "bytes": 21796,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/diff_motion_blocks.py",
+      "source_sha256": "e89ecdcc3db963bca2cbeae2bd192b33ce8eb96cb2ab0e2d7a9d00ff5e85870b",
+      "sha256": "e89ecdcc3db963bca2cbeae2bd192b33ce8eb96cb2ab0e2d7a9d00ff5e85870b",
+      "bytes": 42458,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/instance_queue.py",
+      "source_sha256": "f8f9af8f55db1ce9f31b002706ed06fab533b6e10a46a81c62be727ee7f1397c",
+      "sha256": "f8f9af8f55db1ce9f31b002706ed06fab533b6e10a46a81c62be727ee7f1397c",
+      "bytes": 7839,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/modules/conditional_unet1d.py",
+      "source_sha256": "0d6d589fb29d6e076b77bddbb3d7ab6b86c216c29e13391fb532d661a13f5cf7",
+      "sha256": "0d6d589fb29d6e076b77bddbb3d7ab6b86c216c29e13391fb532d661a13f5cf7",
+      "bytes": 10056,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/motion_blocks.py",
+      "source_sha256": "17be4f721cb30e9c4734bd3a55fa45c5b9dfb0dad7c77e7ca97e9a1b8bd6599d",
+      "sha256": "17be4f721cb30e9c4734bd3a55fa45c5b9dfb0dad7c77e7ca97e9a1b8bd6599d",
+      "bytes": 4032,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/motion_blocks_v11.py",
+      "source_sha256": "09e37dab289b88f7a03d50cbe09389ecfc52c4f3271be35a683d70f8f9e12307",
+      "sha256": "09e37dab289b88f7a03d50cbe09389ecfc52c4f3271be35a683d70f8f9e12307",
+      "bytes": 2428,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/motion_planning_head.py",
+      "source_sha256": "cb090e3d1fca9416abf0557109cdef8e39cbccda3d76275ff048ec955a871022",
+      "sha256": "cb090e3d1fca9416abf0557109cdef8e39cbccda3d76275ff048ec955a871022",
+      "bytes": 17036,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/motion_planning_head_v13.py",
+      "source_sha256": "26ff906a7c7e39088b0592f35798969ab09a1416cf88caf47679ff752e6f3075",
+      "sha256": "2880c6ac2eae267ece3e4fdf29e7c7fffaafc2988ec84a409b4dcbb02cfb8a4e",
+      "bytes": 54119,
+      "path_normalized": false,
+      "origin": "remote_code",
+      "local_modification": "Local working-tree change since the imported baseline, retained in this source release",
+      "working_tree_sha256": "2880c6ac2eae267ece3e4fdf29e7c7fffaafc2988ec84a409b4dcbb02cfb8a4e"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/motion/target.py",
+      "source_sha256": "ad65ff757ca5768c759d5ecb55608d65f9a1330716f307681953970b986a5d99",
+      "sha256": "ad65ff757ca5768c759d5ecb55608d65f9a1330716f307681953970b986a5d99",
+      "bytes": 12091,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/sparsedrive.py",
+      "source_sha256": "db987abe419a8428acf0a82c1539950b81edd336526925e95d8ea7f63e293262",
+      "sha256": "db987abe419a8428acf0a82c1539950b81edd336526925e95d8ea7f63e293262",
+      "bytes": 4170,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/sparsedrive_head.py",
+      "source_sha256": "18e51532c595bb33aa8d7592ef042e0f29ece444a713162001384faf9fdff30e",
+      "sha256": "18e51532c595bb33aa8d7592ef042e0f29ece444a713162001384faf9fdff30e",
+      "bytes": 4074,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/sparsedrive_head_v1.py",
+      "source_sha256": "90efa0e3993709c44c53ca87de888d66ff4aae8163a3cfdf69361be2a60d41bc",
+      "sha256": "90efa0e3993709c44c53ca87de888d66ff4aae8163a3cfdf69361be2a60d41bc",
+      "bytes": 4431,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/models/sparsedrive_v1.py",
+      "source_sha256": "d87a18eb14b25d4095a0ef89b17561c7848acf58f16dfb30d6ff95ee630a961c",
+      "sha256": "d87a18eb14b25d4095a0ef89b17561c7848acf58f16dfb30d6ff95ee630a961c",
+      "bytes": 4174,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/__init__.py",
+      "source_sha256": "b81454c86e98fe283954cd9071d0612efb9f5ea4ce77305b3b5d981ac9d52564",
+      "sha256": "b81454c86e98fe283954cd9071d0612efb9f5ea4ce77305b3b5d981ac9d52564",
+      "bytes": 3366,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/deformable_aggregation.py",
+      "source_sha256": "a58221ff7c0d4e1020867d775b2e8b14fb22ecc5d48bb0ccbb3f299b5c282e65",
+      "sha256": "a58221ff7c0d4e1020867d775b2e8b14fb22ecc5d48bb0ccbb3f299b5c282e65",
+      "bytes": 2447,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/setup.py",
+      "source_sha256": "f98cc5a3b35f6d454a33968a91c5a87c49023f50c9824fe7d05d86fdd4c1d598",
+      "sha256": "f98cc5a3b35f6d454a33968a91c5a87c49023f50c9824fe7d05d86fdd4c1d598",
+      "bytes": 1549,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/src/deformable_aggregation.cpp",
+      "source_sha256": "925cc48e13668f968c7d8ede6063157db467aa985ca52acaaa9b0a4c78933167",
+      "sha256": "925cc48e13668f968c7d8ede6063157db467aa985ca52acaaa9b0a4c78933167",
+      "bytes": 4384,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/src/deformable_aggregation_cuda.cu",
+      "source_sha256": "8034ba5f705ae3dfa84b709cb4fc71245427819d2395b8e1d85266f448b3c9b9",
+      "sha256": "8034ba5f705ae3dfa84b709cb4fc71245427819d2395b8e1d85266f448b3c9b9",
+      "bytes": 10417,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/src/deformable_aggregation_cuda.hip",
+      "source_sha256": "699934fc841705ad7c9e3d154e2012fd3bfa12a3438eb628346eb1b4c0ead7ff",
+      "sha256": "699934fc841705ad7c9e3d154e2012fd3bfa12a3438eb628346eb1b4c0ead7ff",
+      "bytes": 10604,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/src/deformable_aggregation_hip.cpp",
+      "source_sha256": "3c5e3007effa9d3bf5185eabb0dee9a45631ae12becd7a40e973c50cd74c688d",
+      "sha256": "3c5e3007effa9d3bf5185eabb0dee9a45631ae12becd7a40e973c50cd74c688d",
+      "bytes": 4530,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/mmdet3d_plugin/ops/torch_reference.py",
+      "source_sha256": "f53bc3d14e82643684d085e37ce9c0c7fcd77cf483aa068cc57226220da93704",
+      "sha256": "f53bc3d14e82643684d085e37ce9c0c7fcd77cf483aa068cc57226220da93704",
+      "bytes": 2927,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "requirement.txt",
+      "source_sha256": "0352189880c01102c3a7c51a2080f837c63624333830f3a1f545e261dda0145f",
+      "sha256": "0352189880c01102c3a7c51a2080f837c63624333830f3a1f545e261dda0145f",
+      "bytes": 217,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "resources/legend.png",
+      "source_sha256": "499f1a3256726be08ad4a45de886bef279d989ba044d5ac42e298707dad964af",
+      "sha256": "499f1a3256726be08ad4a45de886bef279d989ba044d5ac42e298707dad964af",
+      "bytes": 45656,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "resources/lidar_car.png",
+      "source_sha256": "24613dbaeeaccd248610d1732456a705ce3ea5b483d00a3e6d66b7e9f9c4c0a5",
+      "sha256": "24613dbaeeaccd248610d1732456a705ce3ea5b483d00a3e6d66b7e9f9c4c0a5",
+      "bytes": 1817,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "resources/motion_planner.png",
+      "source_sha256": "fed7b9d726ad2f006f9ee4c6c06af2607a55b15eb4129f852aefcc5f72f61263",
+      "sha256": "fed7b9d726ad2f006f9ee4c6c06af2607a55b15eb4129f852aefcc5f72f61263",
+      "bytes": 195759,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "resources/overview.png",
+      "source_sha256": "59085461e6cd284ca14196ef102b605b0726cd51b121e5d102882d57968a06f0",
+      "sha256": "59085461e6cd284ca14196ef102b605b0726cd51b121e5d102882d57968a06f0",
+      "bytes": 302705,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "resources/sdc_car.png",
+      "source_sha256": "a9e3d889ddb5e8d5c87d877d8452ac6d523c506a2df4cbfcd7d4c45757cbb1d4",
+      "sha256": "a9e3d889ddb5e8d5c87d877d8452ac6d523c506a2df4cbfcd7d4c45757cbb1d4",
+      "bytes": 212817,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "resources/sparse_perception.png",
+      "source_sha256": "54e6fc1c543e169fa48da643d1a7e5ddaa68400e9e8d1373a412eee9c33c09ba",
+      "sha256": "54e6fc1c543e169fa48da643d1a7e5ddaa68400e9e8d1373a412eee9c33c09ba",
+      "bytes": 187232,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "scripts/create_data.sh",
+      "source_sha256": "f7fe6a308fec2df2c3bdf111c9c1049cc81b299b744db16f173e4ffef201ab38",
+      "sha256": "f7fe6a308fec2df2c3bdf111c9c1049cc81b299b744db16f173e4ffef201ab38",
+      "bytes": 461,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "scripts/kmeans.sh",
+      "source_sha256": "949a25e6cb10d37be0e99316a26eab8ab77462cc2d56b4145f303b7165636a36",
+      "sha256": "949a25e6cb10d37be0e99316a26eab8ab77462cc2d56b4145f303b7165636a36",
+      "bytes": 139,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "scripts/test.sh",
+      "source_sha256": "cb95d9e5c5fb904c68b80aeed2a7674058361fefdccf3a164e1be4a815124749",
+      "sha256": "cb95d9e5c5fb904c68b80aeed2a7674058361fefdccf3a164e1be4a815124749",
+      "bytes": 227,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "scripts/train.sh",
+      "source_sha256": "8094a2145bdcf6861efe3fcf949d33d2fdf20e84a48ce037cffa7a414f9774b0",
+      "sha256": "8094a2145bdcf6861efe3fcf949d33d2fdf20e84a48ce037cffa7a414f9774b0",
+      "bytes": 230,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "scripts/visualize.sh",
+      "source_sha256": "cf11f6e5f9d0b690899a6a489a300aa8645e87afc0620268cf19cce3fbc1836e",
+      "sha256": "cf11f6e5f9d0b690899a6a489a300aa8645e87afc0620268cf19cce3fbc1836e",
+      "bytes": 200,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/benchmark.py",
+      "source_sha256": "1346ab011270928c45983139abe2dccfe4f058657ab3c894b546cfedd1e0a386",
+      "sha256": "1346ab011270928c45983139abe2dccfe4f058657ab3c894b546cfedd1e0a386",
+      "bytes": 6992,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/data_converter/__init__.py",
+      "source_sha256": "3977d5ce6a7f8d8b9c01b0daa82c17214e4f3b1520320349ce34140916192c13",
+      "sha256": "3977d5ce6a7f8d8b9c01b0daa82c17214e4f3b1520320349ce34140916192c13",
+      "bytes": 48,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/data_converter/nuscenes_converter.py",
+      "source_sha256": "10c5e0a84d7e42fd7a88252bf446aa40f83ead44cb3ea055e8fd4dd4c182bd4d",
+      "sha256": "10c5e0a84d7e42fd7a88252bf446aa40f83ead44cb3ea055e8fd4dd4c182bd4d",
+      "bytes": 24684,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/dist_test.sh",
+      "source_sha256": "71baaa70cb4e446ec7992df7e891170f8b91d6af6b86f6617b29b7f6b24f6e45",
+      "sha256": "71baaa70cb4e446ec7992df7e891170f8b91d6af6b86f6617b29b7f6b24f6e45",
+      "bytes": 273,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/dist_train.sh",
+      "source_sha256": "9a6252aea3132936422d4e137034316543f3977479927964ced6614018f1bc14",
+      "sha256": "9a6252aea3132936422d4e137034316543f3977479927964ced6614018f1bc14",
+      "bytes": 248,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/fuse_conv_bn.py",
+      "source_sha256": "11dc16c5ce01b38af16d4c0939c9b505a3c1032c870a3c20e0309cd4751dac65",
+      "sha256": "11dc16c5ce01b38af16d4c0939c9b505a3c1032c870a3c20e0309cd4751dac65",
+      "bytes": 2243,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/kmeans/kmeans_det.py",
+      "source_sha256": "044768f4073ec87091753c3963cb1902c198edb637542734b9d3e7292b6b7c71",
+      "sha256": "044768f4073ec87091753c3963cb1902c198edb637542734b9d3e7292b6b7c71",
+      "bytes": 1055,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/kmeans/kmeans_map.py",
+      "source_sha256": "e389b840ad2913a857d9c80a7c361a49db790e6ba8c23a6d7926ff87dd34ce53",
+      "sha256": "e389b840ad2913a857d9c80a7c361a49db790e6ba8c23a6d7926ff87dd34ce53",
+      "bytes": 1004,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/kmeans/kmeans_motion.py",
+      "source_sha256": "1da00aeb0fbd0dc7138a6360121c6b8d5320aadcde6e43073fa8ec1f5b3d3a89",
+      "sha256": "1da00aeb0fbd0dc7138a6360121c6b8d5320aadcde6e43073fa8ec1f5b3d3a89",
+      "bytes": 2812,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/kmeans/kmeans_plan.py",
+      "source_sha256": "23870d93ef5c5264aa665f43ee10ab3c360619ba94a50064393e4d821daa7b46",
+      "sha256": "23870d93ef5c5264aa665f43ee10ab3c360619ba94a50064393e4d821daa7b46",
+      "bytes": 950,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/test.py",
+      "source_sha256": "744482a6827f16f9252439399251928dc6d0b292d30b7ae29a06d8ace5e552f0",
+      "sha256": "744482a6827f16f9252439399251928dc6d0b292d30b7ae29a06d8ace5e552f0",
+      "bytes": 11857,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/train.py",
+      "source_sha256": "d076f75253379805829694e0bc9dd0bdce5da17880bbaf81493d25af948dd718",
+      "sha256": "d076f75253379805829694e0bc9dd0bdce5da17880bbaf81493d25af948dd718",
+      "bytes": 11185,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/visualization/bev_render.py",
+      "source_sha256": "f5547e60e87ed9f24831af6a1c86998c0d484626961f76afcbc5f6d327ad369a",
+      "sha256": "a86ec5e3039cf67b91fa0ad087e9821de40874c81434318405c8ce7a6fdf7c6b",
+      "bytes": 32552,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/visualization/bev_render_bak.py",
+      "source_sha256": "a7f9734b91c4cae1d824e4bec173d5d11544ae11006963833c10176a249433c4",
+      "sha256": "ae2bcde9ee8dfbf672e458719f6c465291ac9c256c8e7cb8fd2486a004d39b29",
+      "bytes": 22254,
+      "path_normalized": true,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/visualization/cam_render.py",
+      "source_sha256": "50ebda96ecfb8ef77b4eab3b925eceb7763e055aee7dca86dadcb9d4b7a4f01c",
+      "sha256": "50ebda96ecfb8ef77b4eab3b925eceb7763e055aee7dca86dadcb9d4b7a4f01c",
+      "bytes": 10484,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "tools/visualization/visualize.py",
+      "source_sha256": "a4239fae18fac5bf4f05df28cbc93c69f448a976cbd2054241c10c0796aae6af",
+      "sha256": "a4239fae18fac5bf4f05df28cbc93c69f448a976cbd2054241c10c0796aae6af",
+      "bytes": 3574,
+      "path_normalized": false,
+      "origin": "remote_code"
+    },
+    {
+      "path": "projects/configs/diffusiondrive_configs/_base_remote_train.py",
+      "source_sha256": "c5716d05da603e81a30b9125bf32d7ce9e36f6ed5752b83c5695bde69f2d83c1",
+      "sha256": "5ea72ef1e31099d44e390c889c68f0c8d536a07122d769faeab4837715fdb22f",
+      "bytes": 31843,
+      "path_normalized": true,
+      "origin": "external_base_config"
+    }
+  ]
+}

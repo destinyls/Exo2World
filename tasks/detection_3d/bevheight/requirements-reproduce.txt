@@ -1,0 +1,2 @@
+# Separate legacy OpenMMLab environment, not the BEVHeight++ framework fork.
+-r ../bevformer/requirements-reproduce.txt

@@ -1,4 +1,12 @@
 # Operating-system and editor files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+credentials.json
 .DS_Store
 Thumbs.db
 .idea/
@@ -19,9 +27,10 @@ htmlcov/
 .tox/
 .nox/
 .venv/
+.venv-release*/
 venv/
 build/
-dist/
+/dist/
 
 # Local agent state and private research notes
 .agents/
@@ -73,6 +82,67 @@ occ_render/tensorboard/
 temp/
 output/
 outputs/
+.playwright-cli/
+local/
+
+# Separately acquired E2E sources without a clear redistribution license
+tasks/e2e/bev_planner/upstream/
+tasks/e2e/gaussianad/upstream/
+*.log
+*.pkl
+*.npz
+*.npy
+*.bin
+
+# Canonical task locations; old execution aliases are deliberately versioned.
+tasks/video_generation/occ_render/job_scripts/
+tasks/video_generation/occ_render/job_scripts
+tasks/video_generation/occ_render/temp_*/
+tasks/video_generation/occ_render/temp_*
+tasks/video_generation/occ_render/stage1_audit_videos.py
+tasks/video_generation/occ_render/data/
+tasks/video_generation/occ_render/models/
+tasks/video_generation/occ_render/ckpts/*
+!tasks/video_generation/occ_render/ckpts/config.json
+tasks/video_generation/occ_render/wan2.2_fun/
+tasks/video_generation/occ_render/wan2.2_fun
+tasks/video_generation/occ_render/model_training*/
+tasks/video_generation/occ_render/samples/
+tasks/video_generation/occ_render/run_logs/
+tasks/video_generation/occ_render/logs/
+tasks/video_generation/occ_render/wandb/
+tasks/video_generation/occ_render/tensorboard/
+tasks/video_generation/occ_rasterizer/data/
+tasks/e2e/diffusiondrive/upstream/data/
+tasks/e2e/diffusiondrive/upstream/ckpts/
+tasks/e2e/diffusiondrive/upstream/work_dirs/
+tasks/e2e/diffusiondrive/upstream/vis/
+tasks/e2e/diffusiondrive/upstream/.dist_test/
+tasks/e2e/*/upstream/work_dirs/
+tasks/e2e/*/upstream/.dist_test/
+tasks/detection_3d/bevformer/data/
+tasks/detection_3d/bevformer/weights/
+tasks/detection_3d/bevformer/work_dirs/
+tasks/detection_3d/bevformer/python_deps/
+tasks/detection_3d/bevformer/cache/
+
+# Local experiment evidence, not redistributable model source
+reproductions/momad/logs/
+reproductions/momad/reports/
+reproductions/momad/scripts/launch_trained_full_validation.sh
+reproductions/momad/scripts/launch_metadata_formal_50e.sh
 
 # Independent packages are maintained in their own repositories
 MultiViewVideoRefiner/
+
+# Runtime-only assets for the independently documented downstream modules
+reproductions/diffusiondrive/upstream/data/
+reproductions/diffusiondrive/upstream/ckpts/
+reproductions/diffusiondrive/upstream/work_dirs/
+reproductions/diffusiondrive/upstream/vis/
+reproductions/diffusiondrive/upstream/.dist_test/
+reproductions/bevformer/data/
+reproductions/bevformer/weights/
+reproductions/bevformer/work_dirs/
+reproductions/bevformer/python_deps/
+reproductions/bevformer/cache/

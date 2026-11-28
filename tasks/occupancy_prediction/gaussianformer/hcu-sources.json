@@ -1,0 +1,14 @@
+{
+  "mmcv": {
+    "repository": "https://github.com/open-mmlab/mmcv.git",
+    "revision": "fc038a386a42d1f36d9ec49169d5817a52c70b8e",
+    "version": "2.0.1",
+    "compatibility": "C++17 build flags for Torch 2.7; explicit CARAFE half shuffle cast; source operators compiled with HIP"
+  },
+  "spconv": {
+    "repository": "https://github.com/HYGON-AI/spconv-das.git",
+    "revision": "cdaba53be21ae2389f9ba27b9a049fc4c33adbb0",
+    "license": "Apache-2.0",
+    "compatibility": "Hygon HIP sparse convolution, not NVIDIA binary wheels or a dense fallback"
+  }
+}

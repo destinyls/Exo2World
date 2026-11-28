@@ -11,6 +11,9 @@ from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from export_vendor_sources import VENDORS
+from source_layout import COMPATIBILITY_PATHS, canonical_path, is_compatibility_link, legacy_path
+
 REQUIRED_PATHS = (
     ".editorconfig",
     ".gitattributes",
@@ -22,6 +25,9 @@ REQUIRED_PATHS = (
     "LICENSE",
     "Makefile",
     "requirements-dev.txt",
+    "requirements-test-model.txt",
+    "ruff.toml",
+    "scripts/export_source_release.py",
     "CONTRIBUTING.md",
     "CODE_OF_CONDUCT.md",
     "SECURITY.md",
@@ -30,6 +36,38 @@ REQUIRED_PATHS = (
     "docs/architecture.md",
     "docs/data-contract.md",
     "docs/reproducibility.md",
+    "docs/virtual-conditions.md",
+    "docs/model-modules.md",
+    "docs/workspace-layout.md",
+    "tasks/README.md",
+    "tasks/video_generation/README.md",
+    "tasks/video_generation/occ_render/README.md",
+    "tasks/video_generation/occ_rasterizer/README.md",
+    "tasks/e2e/README.md",
+    "tasks/e2e/registry.json",
+    "tasks/e2e/batch.py",
+    "tasks/e2e/diffusiondrive/README.md",
+    "tasks/e2e/sparsedrive/README.md",
+    "tasks/e2e/momad/README.md",
+    "tasks/detection_3d/README.md",
+    "tasks/occupancy_prediction/README.md",
+    "tasks/occupancy_prediction/sources.json",
+    "tasks/occupancy_prediction/TRAINING.md",
+    "tasks/e2e/sources.json",
+    "docs/multitask-release.md",
+    "tasks/detection_3d/bevformer/README.md",
+    "models/README.md",
+    "models/VideoGeneration/README.md",
+    "models/DiffusionDrive/README.md",
+    "models/BEVFormer/README.md",
+    "reproductions/README.md",
+    "reproductions/diffusiondrive/README.md",
+    "reproductions/diffusiondrive/SOURCE_MANIFEST.json",
+    "reproductions/diffusiondrive/upstream/LICENSE",
+    "reproductions/bevformer/README.md",
+    "reproductions/bevformer/upstream/LICENSE",
+    "reproductions/bevformer/mmdetection3d/LICENSE",
+    "scripts/prepare_virtual_conditions.py",
     "occ_render/pyproject.toml",
     "occ_render/data_processing/prepare_condition_dataset.py",
     "occ_render/data_processing/audit_condition_dataset.py",
@@ -45,15 +83,28 @@ LOCAL_ONLY_PREFIXES = (
     "skills/",
     "temp/",
     "output/",
+    "outputs/",
+    "local/",
     "scripts/slurm/",
     "occ_render/job_scripts/",
     "occ_render/run_logs/",
     "occ_render/samples/",
+    "reproductions/momad/logs/",
+    "reproductions/momad/reports/",
 )
 
 VENDORED_PREFIXES = (
     "occ_rasterizer/diff-gaussian-rasterization/third_party/",
 )
+
+# Upstream documentation includes links to assets intentionally not redistributed.
+# Source privacy, syntax and secret checks still apply to these directories.
+UPSTREAM_DOC_PREFIXES = VENDORED_PREFIXES + (
+    "reproductions/diffusiondrive/upstream/",
+    "reproductions/bevformer/upstream/",
+    "reproductions/bevformer/mmdetection3d/",
+)
+UPSTREAM_DOC_PREFIXES += tuple(legacy_path(path + "/") for path in VENDORS)
 
 GENERATED_PARTS = {
     "__pycache__",
@@ -72,11 +123,32 @@ BLOCKED_SUFFIXES = {
 }
 
 PRIVATE_PATTERNS = (
-    ("private IPv4 range", re.compile(r"\b(?:10|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}\b")),
+    ("private IPv4 range", re.compile(r"\b(?:10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}\b")),
     ("user-specific macOS path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
     ("user-specific Linux home", re.compile(r"/home/[A-Za-z0-9._-]+/")),
-    ("private cluster storage", re.compile(r"/storage/[A-Za-z0-9._/-]+")),
+    ("private cluster storage", re.compile(r"(?<![\w./:-])/storage/[A-Za-z0-9._/-]+")),
+    ("user-specific shared storage", re.compile(r"/mnt/data/task/[A-Za-z0-9._-]+/")),
     ("SSH endpoint", re.compile(r"[A-Za-z0-9._-]+@(?:\d{1,3}\.){3}\d{1,3}")),
+)
+
+# TorchServe's public container image creates this service account explicitly.
+CONTAINER_HOME_FILES = {
+    "reproductions/bevformer/mmdetection3d/docker/serve/Dockerfile",
+    "reproductions/bevformer/mmdetection3d/docker/serve/config.properties",
+    "reproductions/bevformer/mmdetection3d/docker/serve/entrypoint.sh",
+    "reproductions/bevformer/mmdetection3d/docs/en/useful_tools.md",
+    "reproductions/bevformer/mmdetection3d/docs/zh_cn/useful_tools.md",
+}
+CONTAINER_HOME_FILES.update(
+    prefix + suffix
+    for prefix in (
+        "tasks/detection_3d/bevdet4d/upstream/",
+        "tasks/detection_3d/bevheight_plus/upstream/nuscense_bevheight_plus/",
+    )
+    for suffix in (
+        "docker/serve/Dockerfile", "docker/serve/config.properties",
+        "docker/serve/entrypoint.sh", "docs/en/useful_tools.md", "docs/zh_cn/useful_tools.md",
+    )
 )
 
 SECRET_ASSIGNMENT = re.compile(
@@ -120,10 +192,14 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Check whether the repository is ready for a public GitHub commit.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--json", action="store_true", help="Emit a JSON report.")
+    parser.add_argument("--tree", action="store_true", help="Inspect an exported tree without relying on Git.")
     return parser.parse_args()
 
 
 def git_visible_files(root: Path) -> list[Path]:
+    # An exported package must not inherit the enclosing workspace's Git index.
+    if not (root / ".git").exists():
+        return sorted(p for p in root.rglob("*") if p.is_file() or p.is_symlink())
     completed = subprocess.run(
         ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
         cwd=root,
@@ -132,14 +208,28 @@ def git_visible_files(root: Path) -> list[Path]:
     )
     if completed.returncode != 0:
         raise RuntimeError(completed.stderr.decode("utf-8", errors="replace"))
-    paths = []
+    paths = set()
     for raw_path in completed.stdout.split(b"\0"):
         if not raw_path:
             continue
-        path = root / raw_path.decode("utf-8", errors="surrogateescape")
+        rel = raw_path.decode("utf-8", errors="surrogateescape")
+        # Old indexed filenames may still exist through the execution aliases.
+        # Inspect/copy their one physical source, never both spellings.
+        canonical = canonical_path(rel)
+        path = root / (canonical if (root / canonical).exists() else rel)
         if path.is_file() and not path.is_symlink():
-            paths.append(path)
+            paths.add(path)
+        elif path.is_symlink():
+            paths.add(path)
+    for rel in COMPATIBILITY_PATHS:
+        if (root / rel).is_symlink():
+            paths.add(root / rel)
     return sorted(paths)
+
+
+def public_tree_files(root: Path) -> list[Path]:
+    return sorted(p for p in root.rglob("*")
+                  if ".git" not in p.relative_to(root).parts and (p.is_file() or p.is_symlink()))
 
 
 def relative(path: Path, root: Path) -> str:
@@ -158,10 +248,16 @@ def check_file_boundaries(root: Path, files: Iterable[Path]) -> list[Finding]:
     findings: list[Finding] = []
     for path in files:
         rel = relative(path, root)
-        if rel.startswith(LOCAL_ONLY_PREFIXES):
+        if is_compatibility_link(path, root):
+            continue
+        if legacy_path(rel).startswith(LOCAL_ONLY_PREFIXES):
             findings.append(Finding("local_only", rel, "must not be part of the public file set"))
         if GENERATED_PARTS.intersection(path.parts):
             findings.append(Finding("generated_file", rel, "generated cache is public"))
+        if ".git" in Path(rel).parts or path.is_symlink():
+            findings.append(Finding("source_boundary", rel, "Git metadata or symlink is not release source"))
+            if path.is_symlink():
+                continue
         if path.suffix.lower() in BLOCKED_SUFFIXES:
             findings.append(Finding("binary_artifact", rel, f"blocked suffix {path.suffix}"))
         if path.stat().st_size > MAX_TRACKED_FILE_BYTES:
@@ -192,10 +288,12 @@ def check_private_paths(root: Path, files: Iterable[Path]) -> list[Finding]:
         if text is None:
             continue
         for label, pattern in PRIVATE_PATTERNS:
-            match = pattern.search(text)
-            if match:
+            for match in pattern.finditer(text):
+                if legacy_path(rel) in CONTAINER_HOME_FILES and match.group() == "/home/model-server/":
+                    continue
                 line = text.count("\n", 0, match.start()) + 1
                 findings.append(Finding("private_path", rel, f"{label} at line {line}"))
+                break
     return findings
 
 
@@ -212,7 +310,7 @@ def check_secret_assignments(root: Path, files: Iterable[Path]) -> list[Finding]
     findings: list[Finding] = []
     for path in files:
         rel = relative(path, root)
-        if rel == SELF_PATH or rel.startswith(VENDORED_PREFIXES):
+        if rel == SELF_PATH or legacy_path(rel).startswith(VENDORED_PREFIXES):
             continue
         text = text_for_scan(path)
         if text is None:
@@ -232,7 +330,7 @@ def markdown_files(root: Path, files: Iterable[Path]) -> list[Path]:
         for path in files
         if path.suffix.lower() == ".md"
         and path.is_file()
-        and not relative(path, root).startswith(VENDORED_PREFIXES)
+        and not legacy_path(relative(path, root)).startswith(UPSTREAM_DOC_PREFIXES)
     ]
 
 
@@ -290,9 +388,9 @@ def check_shell_syntax(root: Path, files: Iterable[Path]) -> list[Finding]:
     return findings
 
 
-def run_checks(root: Path) -> tuple[list[Path], list[Finding]]:
+def run_checks(root: Path, *, tree: bool = False) -> tuple[list[Path], list[Finding]]:
     root = root.resolve()
-    files = git_visible_files(root)
+    files = public_tree_files(root) if tree else git_visible_files(root)
     findings: list[Finding] = []
     findings.extend(check_required_paths(root))
     findings.extend(check_file_boundaries(root, files))
@@ -306,7 +404,7 @@ def run_checks(root: Path) -> tuple[list[Path], list[Finding]]:
 
 def main() -> None:
     args = parse_args()
-    files, findings = run_checks(args.root)
+    files, findings = run_checks(args.root, tree=args.tree)
     report = {
         "root": str(args.root.resolve()),
         "public_file_count": len(files),

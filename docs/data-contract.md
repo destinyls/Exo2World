@@ -31,14 +31,34 @@ flattening, cross-view grouping, inference, and visualization.
 
 ## Image Geometry
 
-Raw 1920 x 1080 RGB is transformed to 1280 x 704 using cover-resize followed by
-center crop. Camera intrinsics are scaled and shifted with the same transform.
-Independent image resizing without intrinsic adjustment is invalid.
+The default `native` profile of the production `single_frame` renderer preserves
+1920 x 1080 camera resolution for RGB, Semantic OCC, and Box Gaussian. Rendering at native size
+uses the original camera intrinsics without scaling or cropping. Read source
+dimensions from the camera records; do not assume the older nuScenes 1600 x 900
+calibration size for these data.
 
-The canonical geometry helper lives in:
+The OCC2Video inference loader converts all condition streams only when
+constructing model inputs. It uses one shared cover-resize and center-crop
+transform: 1920 x 1080 becomes 1280 x 720, then 8 pixels are removed from both
+the top and bottom to produce 1280 x 704. Semantic OCC, Box Gaussian, and RGB
+comparison frames use the same transform. Normal inference rejects non-native
+condition input; the explicit `--allow_non_native_condition_input` flag exists
+for explicitly matched historical-training inputs and legacy diagnostics.
+
+The explicit `training_1280` profile reproduces historical checkpoint inputs:
+it transforms camera intrinsics by the same cover/crop operation, then renders
+OCC/Box directly at 1280 x 704, while RGB uses cover-resize/crop. These prepared
+conditions require `--allow_non_native_condition_input` and identity model
+preprocessing. Gaussian rasterization and semantic argmax at target size are
+not equivalent to resizing a native render; do not silently mix the profiles.
+Any exported dataset camera intrinsics must reflect the same cover-resize and
+center-crop transform.
+
+The dataset and model-input geometry helpers live in:
 
 ```text
 occ_render/data_processing/refine_occ005/exo2world_geometry.py
+occ_render/videox_fun/utils/video_preprocess.py
 ```
 
 ## Occupancy Geometry
@@ -107,8 +127,19 @@ Store with each experiment:
 
 This is the production default. Each occupancy volume is rendered directly in
 the synchronized camera frame. Box Gaussian is generated from official 3D box,
-pose, and calibration records. RGB and both conditions are written at the model
-resolution in one directory.
+pose, and calibration records. RGB and both conditions follow the explicitly
+declared `native` or `training_1280` profile. Other rendering/style deviations
+require the `--allow_approximate_semantic_render` diagnostic flag.
+
+### Virtual Exports
+
+[`scripts/prepare_virtual_conditions.py`](../scripts/prepare_virtual_conditions.py)
+selects scenes from packed or unpacked Virtual exports and reuses `single_frame`
+with its frozen geometry/style settings. It preserves source poses, API tables,
+calibration and ordered frame tokens, and verifies all 81 frames in each output.
+Virtual placeholder RGB is tagged as not GT and must not be a reference input.
+See [Virtual Conditions](virtual-conditions.md) for the persistent preparation,
+read-only verification, inference and OCC/Box overlay workflow.
 
 ### `refine_occ005`
 
@@ -117,6 +148,25 @@ earlier six-view nuScenes workflow. It maintains static and track-level dynamic
 fusion caches before rendering conditions. The route is not part of lightweight
 CI and must be validated on a small scene before a full run. Its generated
 metadata must still satisfy the camera contract of the target experiment.
+
+### Legacy Isolation
+
+The `refine_occ005` package is deliberately retained, including its historical
+settings. Invoke its own `launch_occ005_stage2_render.sh` explicitly when
+reproducing that route; `prepare_condition_dataset.py` no longer exposes or
+inherits those settings.
+
+The original six-camera pickle processors, pre-resizing scripts, rasterizer
+drivers, and Wan2.1 nuScenes driving examples have been removed from the active
+tree. Current defaults use `CAM_FRONT,CAM_RIGHT,CAM_BACK,CAM_LEFT`. The production
+index requires positive dimensions in every camera `sample_data` record; missing
+dimensions are errors, not a guessed calibration. Existing videos with the wrong
+resolution are rejected even with `skip_existing`.
+
+The nuScenes-compatible tables, devkit API, generated-RGB exporter, and
+`refine_occ005` are retained. Removing obsolete dataset assumptions does not
+remove the current dataset schema, labels, or checkpoint compatibility. No
+dataset, model weight, or previously generated result is deleted by this cleanup.
 
 ## Audit Requirements
 

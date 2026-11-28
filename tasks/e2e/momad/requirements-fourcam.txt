@@ -1,0 +1,4 @@
+# Install into a dedicated MomAD environment, not a running experiment.
+# Base Torch/MMCV/MMDet versions and compiled operators must match the target GPU/HCU ABI.
+# The four-camera adapter adds this dependency to the existing legacy runtime.
+fastdtw==0.3.4

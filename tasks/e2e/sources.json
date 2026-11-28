@@ -1,0 +1,7 @@
+{
+  "ssr": {"repository": "https://github.com/PeidongLi/SSR.git", "revision": "9b17910e1f86c6f324583efd71045b3b8eb1819e", "bundled": true},
+  "law": {"repository": "https://github.com/BraveGroup/LAW.git", "revision": "b2f6a784247072923c477ab92324d3aa5a9759bf", "bundled": true},
+  "genad": {"repository": "https://github.com/wzzheng/GenAD.git", "revision": "b16667f4a51612b577360c5df4fcdebc3e6f0d55", "bundled": true},
+  "bev_planner": {"repository": "https://github.com/NVlabs/BEV-Planner.git", "revision": "01c28d6db56a178ee3a65bf017fe7996360ef026", "bundled": false, "license_note": "Review upstream terms before fetching; no root license in the pinned checkout. Not redistributed here."},
+  "gaussianad": {"repository": "https://github.com/wzzheng/GaussianAD.git", "revision": "8b40a8f9954a4cae65c3a121eb48ece10a01fa00", "bundled": false, "license_note": "Review upstream and research/non-commercial operator terms before fetching; no root license in the pinned checkout. Not redistributed here."}
+}

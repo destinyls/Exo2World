@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a six-camera surround-view mosaic from GenieDrive output videos."""
+"""Create a four-camera surround-view mosaic from Exo2World output videos."""
 
 from __future__ import annotations
 
@@ -11,13 +11,13 @@ import numpy as np
 
 
 LAYOUT = [
-    ["CAM_FRONT_LEFT", "CAM_FRONT", "CAM_FRONT_RIGHT"],
-    ["CAM_BACK_RIGHT", "CAM_BACK", "CAM_BACK_LEFT"],
+    ["CAM_FRONT", "CAM_RIGHT"],
+    ["CAM_BACK", "CAM_LEFT"],
 ]
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Create a 2x3 six-camera surround-view video.")
+    parser = argparse.ArgumentParser(description="Create a 2x2 four-camera surround-view video.")
     parser.add_argument("--input-dir", type=Path, required=True)
     parser.add_argument("--sample-id", default="000000")
     parser.add_argument("--output", type=Path, required=True)
@@ -48,14 +48,14 @@ def main() -> None:
     width = int(first_cap.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(first_cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
     frame_count = int(min(cap.get(cv2.CAP_PROP_FRAME_COUNT) for cap in caps.values()))
-    fps = args.fps or first_cap.get(cv2.CAP_PROP_FPS) or 12.0
+    fps = args.fps or first_cap.get(cv2.CAP_PROP_FPS) or 10.0
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     writer = cv2.VideoWriter(
         str(args.output),
         cv2.VideoWriter_fourcc(*"mp4v"),
         fps,
-        (width * 3, height * 2),
+        (width * len(LAYOUT[0]), height * len(LAYOUT)),
     )
     if not writer.isOpened():
         raise RuntimeError(f"Failed to open writer: {args.output}")
@@ -79,7 +79,7 @@ def main() -> None:
         for cap in caps.values():
             cap.release()
 
-    print(f"Wrote {args.output} ({frame_count} frames, {width * 3}x{height * 2}, {fps} FPS)")
+    print(f"Wrote {args.output} ({frame_count} frames, {width * len(LAYOUT[0])}x{height * len(LAYOUT)}, {fps} FPS)")
 
 
 if __name__ == "__main__":

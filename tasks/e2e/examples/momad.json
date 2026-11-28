@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "jobs": [
+    {
+      "id": "momad-nuscenes-train-seed0",
+      "model": "momad",
+      "entry": "train",
+      "protocol": "nuscenes",
+      "python": "/opt/environments/momad/bin/python",
+      "devices": [0, 1, 2, 3, 4, 5, 6, 7],
+      "args": ["/experiments/momad/config.py", "--work-dir", "/experiments/momad/new-run", "--seed", "0"]
+    }
+  ]
+}

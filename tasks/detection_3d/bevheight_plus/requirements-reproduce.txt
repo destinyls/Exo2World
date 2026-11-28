@@ -1,0 +1,2 @@
+# Separate legacy OpenMMLab environment; use ABI-matched Torch/MMCV for CUDA/HCU.
+-r ../bevformer/requirements-reproduce.txt

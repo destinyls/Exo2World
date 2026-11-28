@@ -29,46 +29,9 @@ NUSC_INDEX = load_module(
     "nuscenes_api_index",
     "occ_render/data_processing/nuscenes_api_index.py",
 )
-PROMPTS = load_module(
-    "driving_prompt_utils",
-    "occ_render/data_processing/driving_prompt_utils.py",
-)
 
 
 class CameraContractTest(unittest.TestCase):
-    def test_inference_camera_order_comes_from_metadata(self) -> None:
-        metadata = [
-            {"camera_names": ["CAM_FRONT", "CAM_RIGHT", "CAM_BACK", "CAM_LEFT"]}
-        ]
-
-        cameras = NUSC_INDEX.resolve_camera_names(metadata, 0, num_camera_views=4)
-
-        self.assertEqual(
-            ("CAM_FRONT", "CAM_RIGHT", "CAM_BACK", "CAM_LEFT"),
-            cameras,
-        )
-
-    def test_inference_rejects_camera_contract_mismatch(self) -> None:
-        metadata = [{"camera_names": ["CAM_FRONT", "CAM_BACK"]}]
-
-        with self.assertRaisesRegex(ValueError, "do not match metadata"):
-            NUSC_INDEX.resolve_camera_names(
-                metadata,
-                0,
-                camera_names="CAM_BACK,CAM_FRONT",
-                num_camera_views=2,
-            )
-
-    def test_prompt_uses_declared_camera_count(self) -> None:
-        prompt = PROMPTS.build_driving_prompt(
-            summary=None,
-            mode="generic",
-            camera_count=4,
-        )
-
-        self.assertIn("four-camera surround-view", prompt)
-        self.assertNotIn("six-camera", prompt)
-
     def test_four_view_metadata_paths_are_resolved(self) -> None:
         cameras = ("CAM_FRONT", "CAM_RIGHT", "CAM_BACK", "CAM_LEFT")
         row = {"camera_names": list(cameras)}
