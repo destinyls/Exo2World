@@ -1,5 +1,25 @@
 # DiffusionDrive: Four-Camera Planning
 
+## Reproduce from a Fresh Checkout
+
+Model key: `diffusiondrive`. Initializer catalog key: `resnet50_legacy`.
+
+1. Create the model's isolated [environment](../../../docs/reproduction/environments.md); install its native operators and retain the resolved package versions.
+2. Acquire authorized [GT/RGB Virtual data and the initializer](../../../docs/reproduction/assets.md), then generate the shared [infos and frozen splits](../../../docs/reproduction/data.md).
+3. Set the following model selection, then follow the complete [installation-to-evaluation workflow](../../../docs/reproduction/e2e.md). Follow the two-stage section (100K Stage 1, 40K Stage 2) and preserve each arm's validation-best parent.
+4. Keep outputs outside the checkout. Accept recovery/evaluation receipts before launching a formal run; select on Val and report Test separately.
+
+```bash
+export MODEL=diffusiondrive
+python scripts/reproduction/assets.py list --model "$MODEL"
+python scripts/reproduction/assets.py show --asset resnet50_legacy
+```
+
+Trained packages: `diffusiondrive-map-free_gt_only_stage1`, `diffusiondrive-map-free_gt_only_best`, `diffusiondrive-map-free_gt_virtual_stage1`, `diffusiondrive-map-free_gt_virtual_best`. These require owner authorization and do not include full recovery state.
+
+[Current verification scope](../../../docs/reproduction/validation.md) distinguishes CPU contracts, historical HCU evidence and new accelerator checks. The detailed sections below retain their original variant, schedule and resolution; do not mix historical recipes with the explicit native-image workflow above.
+
+
 **Native images:** `build_two_stage.py --image-protocol gt_virtual_fourcam_native_v2`
 creates a separate 1280 x 704 runtime. Both stages must use the new protocol;
 old 704 x 256 Stage1/resume weights are not implicitly transferred.

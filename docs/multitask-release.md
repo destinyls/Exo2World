@@ -1,11 +1,12 @@
 # Multi-Task Source Release
 
-This branch packages VideoGeneration, E2E driving, 3D detection and Occupancy
-integrations. It does not change `main`, deployed runtimes or existing experiments.
+The multi-task source release is included in `main`. It packages VideoGeneration,
+E2E driving, 3D detection and Occupancy integrations, separately from deployed
+runtimes and private experiment artifacts. Start with the
+[per-model reproduction index](reproduction/README.md) and [asset catalog](reproduction/assets.md).
 
 ```bash
-git clone --branch codex/e2e-detection-occupancy-20261128 \
-  https://github.com/destinyls/Exo2World.git
+git clone https://github.com/destinyls/Exo2World.git
 cd Exo2World
 ```
 

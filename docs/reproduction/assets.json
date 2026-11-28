@@ -1,0 +1,1637 @@
+{
+  "schema_version": 1,
+  "revision_policy": "Mutable remote branch names are locators; verify file hashes/completion manifests and retain the resolved revision. No credentials or private payloads are included.",
+  "models": {
+    "diffusiondrive": {
+      "name": "DiffusionDrive map-free",
+      "task": "e2e",
+      "readme": "tasks/e2e/diffusiondrive/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "planner_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_legacy",
+      "checkpoints": [
+        "diffusiondrive-map-free_gt_only_stage1",
+        "diffusiondrive-map-free_gt_only_best",
+        "diffusiondrive-map-free_gt_virtual_stage1",
+        "diffusiondrive-map-free_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "sparsedrive": {
+      "name": "SparseDrive-S",
+      "task": "e2e",
+      "readme": "tasks/e2e/sparsedrive/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "planner_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_legacy",
+      "checkpoints": [
+        "sparsedrive-s_gt_only_stage1",
+        "sparsedrive-s_gt_only_best",
+        "sparsedrive-s_gt_virtual_stage1",
+        "sparsedrive-s_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "momad": {
+      "name": "MomAD",
+      "task": "e2e",
+      "readme": "tasks/e2e/momad/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "planner_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_legacy",
+      "checkpoints": [
+        "momad_gt_only_stage1",
+        "momad_gt_only_best",
+        "momad_gt_virtual_stage1",
+        "momad_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "ssr": {
+      "name": "SSR",
+      "task": "e2e",
+      "readme": "tasks/e2e/ssr/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "planner_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_legacy",
+      "checkpoints": [
+        "ssr_gt_only_best",
+        "ssr_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "law": {
+      "name": "LAW",
+      "task": "e2e",
+      "readme": "tasks/e2e/law/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "planner_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "swin_tiny_imagenet",
+      "checkpoints": [
+        "law_gt_only_best",
+        "law_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "bev_planner": {
+      "name": "BEV-Planner",
+      "task": "e2e",
+      "readme": "tasks/e2e/bev_planner/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "planner_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_legacy",
+      "checkpoints": [
+        "bev-planner_gt_only_best",
+        "bev-planner_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "genad": {
+      "name": "GenAD map-free",
+      "task": "e2e",
+      "readme": "tasks/e2e/genad/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "planner_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_legacy",
+      "checkpoints": [
+        "genad-map-free_gt_only_best",
+        "genad-map-free_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "gaussianad": {
+      "name": "GaussianAD map-free",
+      "task": "e2e",
+      "readme": "tasks/e2e/gaussianad/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "modern_gaussian",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet101_imagenet",
+      "checkpoints": [
+        "gaussianad-map-free_gt_only_best",
+        "gaussianad-map-free_gt_virtual_best"
+      ],
+      "checkpoint_availability": "authorized_access_only"
+    },
+    "bevformer": {
+      "name": "BEVFormer",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/bevformer/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "bevdepth": {
+      "name": "BEVDepth",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/bevdepth/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "bevformer_v2": {
+      "name": "BEVFormer v2",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/bevformer_v2/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "polarformer": {
+      "name": "PolarFormer",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/polarformer/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "sparsebev": {
+      "name": "SparseBEV",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/sparsebev/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "streampetr": {
+      "name": "StreamPETR",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/streampetr/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "bevdet4d": {
+      "name": "BEVDet4D",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/bevdet4d/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "bevheight": {
+      "name": "BEVHeight",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/bevheight/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "bevheight_plus": {
+      "name": "BEVHeight++",
+      "task": "detection_3d",
+      "readme": "tasks/detection_3d/bevheight_plus/README.md",
+      "source": "bundled_adapted_source",
+      "environment": "detector_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "surroundocc": {
+      "name": "SurroundOcc",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/surroundocc/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "fcos3d_r101",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "tpvformer": {
+      "name": "TPVFormer",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/tpvformer/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "fcos3d_r101",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "stcocc": {
+      "name": "STCOcc",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/stcocc/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "bevdet_stereo_initializer",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "fbocc": {
+      "name": "FB-OCC",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/fbocc/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "fbocc_depth_initializer",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "gaussianformer": {
+      "name": "GaussianFormer v1",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/gaussianformer/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "modern_gaussian",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "fcos3d_r101",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "sparseocc": {
+      "name": "SparseOcc",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/sparseocc/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "nuimages_r50",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "occformer": {
+      "name": "OccFormer",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/occformer/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "resnet50_v1",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "panoocc": {
+      "name": "PanoOcc",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/panoocc/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "fcos3d_r101",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "cotr": {
+      "name": "COTR",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/cotr/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "bevdet_stereo_initializer",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    },
+    "opus": {
+      "name": "OPUS V1",
+      "task": "occupancy_prediction",
+      "readme": "tasks/occupancy_prediction/opus/README.md",
+      "source": "fetch_pinned_upstream",
+      "environment": "occupancy_legacy",
+      "datasets": [
+        "gt_vehicle_nuscenes_1280x704",
+        "virtual_vehicle_nuscenes_rgb"
+      ],
+      "initialization": "nuimages_r50",
+      "checkpoints": [],
+      "checkpoint_availability": "not_listed_for_distribution"
+    }
+  },
+  "assets": {
+    "resnet50_legacy": {
+      "kind": "initialization",
+      "access": "public",
+      "url": "https://download.pytorch.org/models/resnet50-19c8e357.pth",
+      "filename": "resnet50-19c8e357.pth",
+      "sha256": null,
+      "integrity": "Record downloaded SHA256; this catalog does not claim a publisher-pinned full digest.",
+      "use": "Initialization only; not this project's trained GT/Virtual result."
+    },
+    "resnet50_v1": {
+      "kind": "initialization",
+      "access": "public",
+      "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth",
+      "filename": "resnet50-0676ba61.pth",
+      "sha256": null,
+      "integrity": "Record downloaded SHA256; this catalog does not claim a publisher-pinned full digest.",
+      "use": "Initialization only; not this project's trained GT/Virtual result."
+    },
+    "resnet101_imagenet": {
+      "kind": "initialization",
+      "access": "public",
+      "url": "https://download.pytorch.org/models/resnet101-63fe2227.pth",
+      "filename": "resnet101-63fe2227.pth",
+      "sha256": null,
+      "integrity": "Record downloaded SHA256; this catalog does not claim a publisher-pinned full digest.",
+      "use": "Initialization only; not this project's trained GT/Virtual result."
+    },
+    "swin_tiny_imagenet": {
+      "kind": "initialization",
+      "access": "public",
+      "url": "https://download.openmmlab.com/mmaction/v1.0/recognition/swin/swin_tiny_patch4_window7_224.pth",
+      "filename": "swin_tiny_patch4_window7_224.pth",
+      "sha256": null,
+      "integrity": "Record downloaded SHA256; this catalog does not claim a publisher-pinned full digest.",
+      "use": "Initialization only; not this project's trained GT/Virtual result."
+    },
+    "sparsedrive_stage1_upstream": {
+      "kind": "initialization",
+      "access": "public",
+      "url": "https://github.com/swc-17/SparseDrive/releases/download/v1.0/sparsedrive_stage1.pth",
+      "filename": "sparsedrive_stage1.pth",
+      "sha256": null,
+      "integrity": "Record downloaded SHA256; this catalog does not claim a publisher-pinned full digest.",
+      "use": "Initialization only; not this project's trained GT/Virtual result."
+    },
+    "fcos3d_r101": {
+      "kind": "initialization",
+      "access": "upstream_manual",
+      "guide": "tasks/occupancy_prediction/surroundocc/README.md",
+      "use": "FCOS3D R101-DCN backbone/FPN; not a complete occupancy model",
+      "sha256": null
+    },
+    "bevdet_stereo_initializer": {
+      "kind": "initialization",
+      "access": "upstream_manual",
+      "guide": "tasks/occupancy_prediction/cotr/README.md",
+      "use": "Exact BEVDet/BEVStereo initializer required by the model's pinned adapter",
+      "sha256": null
+    },
+    "fbocc_depth_initializer": {
+      "kind": "initialization",
+      "access": "upstream_manual",
+      "guide": "tasks/occupancy_prediction/fbocc/README.md",
+      "use": "r50_256x705_depth_pretrain.pth; image and depth initialization",
+      "sha256": null
+    },
+    "nuimages_r50": {
+      "kind": "initialization",
+      "access": "upstream_manual",
+      "guide": "tasks/occupancy_prediction/sparseocc/README.md",
+      "use": "nuImages cascade MaskRCNN R50 image backbone; not ImageNet R50",
+      "sha256": null
+    },
+    "gt_vehicle_nuscenes_full_20260718": {
+      "kind": "dataset",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Dataset/gt_vehicle_nuscenes_full_20260718",
+      "completion_required": true,
+      "guide": "docs/reproduction/assets.md",
+      "payload_not_bundled": true,
+      "availability": "Authorization and a complete release must be confirmed by the owner; indexing does not certify current remote availability."
+    },
+    "gt_vehicle_nuscenes_1280x704": {
+      "kind": "dataset",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Dataset/gt_vehicle_nuscenes_1280x704",
+      "completion_required": true,
+      "guide": "docs/reproduction/assets.md",
+      "payload_not_bundled": true,
+      "availability": "Authorization and a complete release must be confirmed by the owner; indexing does not certify current remote availability."
+    },
+    "virtual_vehicle_nuscenes_full_20260718": {
+      "kind": "dataset",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Dataset/virtual_vehicle_nuscenes_full_20260718",
+      "completion_required": true,
+      "guide": "docs/reproduction/assets.md",
+      "payload_not_bundled": true,
+      "availability": "Authorization and a complete release must be confirmed by the owner; indexing does not certify current remote availability."
+    },
+    "virtual_vehicle_nuscenes_clean_no_pose_jitter_20261005": {
+      "kind": "dataset",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Dataset/virtual_vehicle_nuscenes_clean_no_pose_jitter_20261005",
+      "completion_required": true,
+      "guide": "docs/reproduction/assets.md",
+      "payload_not_bundled": true,
+      "availability": "Authorization and a complete release must be confirmed by the owner; indexing does not certify current remote availability."
+    },
+    "virtual_vehicle_nuscenes_rgb": {
+      "kind": "dataset",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Dataset/virtual_vehicle_nuscenes_rgb",
+      "completion_required": true,
+      "guide": "docs/reproduction/assets.md",
+      "payload_not_bundled": true,
+      "availability": "Authorization and a complete release must be confirmed by the owner; indexing does not certify current remote availability."
+    },
+    "ssr_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/SSR/ego/best",
+      "step": 6000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2479,
+          "sha256": "fe2336d04e6404fed2e472255aa356f182a2cb1a96e5ca01f0e29eecd67decad"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4296,
+          "sha256": "fd471f18544434b29942b5d6753fa4a3e335cd202d1290385f2c85f97385086d"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 5540,
+          "sha256": "d20137db63fe49faf121d13998dbb09f897722cdc861d4d4687d7a756c67c7e8"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 139794455,
+          "sha256": "0b2235dd3bc5087a5eb2e2e1e9cb1ac8dc20083fceed2ddbf70e9b4c23ba0a94"
+        },
+        {
+          "name": "release.json",
+          "bytes": 841,
+          "sha256": "b2f9ad1007df5b5b869e1437de0b87c02bffebd9794aea5d100c0d8352e2dff8"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "0d2686c748587f698336553e61da079c87b5a1390ce7b6618d844c213c64e751"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "ssr_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/SSR/mixed_proportional/best",
+      "step": 20000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2483,
+          "sha256": "86bcdb4c3ae8eae39f45b5446c46ce95263737df181bf4fd39da282646c42842"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4300,
+          "sha256": "a760c4ee2b498baa4ed8f67cfb62fedf948c778d05e47996c7d1df81365cd194"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 5547,
+          "sha256": "2ac057610e2d4749e2bc640af8355850940bbd4026c7a0f7829a86ff2fbf90d7"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 139794455,
+          "sha256": "765b55dcdca09caa03a091b8dc5b0f51cf8af37d757080ba5678a7fa10b62d69"
+        },
+        {
+          "name": "release.json",
+          "bytes": 866,
+          "sha256": "c669619c2f24cc11624abdbe03f078831028acbd825dae80c04d8a812362f50e"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "c8c5a1cd29c6092a53ae5b90ad4ce9ceb1cce69a3d8a11f723f4381f472e10a2"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "law_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/LAW/ego/best",
+      "step": 24000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2481,
+          "sha256": "d03005f3d41cc5592480d792b72c47621506612886518294231bab9fe3abe85f"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4066,
+          "sha256": "3cc37a0b1af8532df7c1c36812c3d86867741c07a094cd6ab07cbf4daa65319b"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 8742,
+          "sha256": "a1a9035c2356e5b9410b4a599d9ea9903efa0686b1f61239b1e72acb4398595c"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 159756099,
+          "sha256": "4e153c8d2d4815a98f54e323956c17226454abc53fa14671a5c484a033648242"
+        },
+        {
+          "name": "release.json",
+          "bytes": 844,
+          "sha256": "9333f4b5c6f7b2c38f2e8076c188eeab108d5a76a92ef5bc17b698a29f8add23"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "22d311b1d72e2aee309866a4da2b5f42c62106e33b0cbe38e5b9424a6d2418b3"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "law_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/LAW/mixed_proportional/best",
+      "step": 38000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2483,
+          "sha256": "3913abdf08bc57bef88d1c4c8ad452f88b6028b357b2f0fafb3bb0f922c8daf7"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4069,
+          "sha256": "24d606b4d3a3a5a3b8e21dd8901cba2c6dbadb942dbe03e9db9a26087aa3135b"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 8616,
+          "sha256": "edc3e132e88f9f49bcff230e57b6e84754104e986922a4cf22765f51dba1f0f3"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 159756099,
+          "sha256": "8d3d2dd0aa47a12cc78881e576673db87288815c023f9fdc67dc8f383294b68b"
+        },
+        {
+          "name": "release.json",
+          "bytes": 868,
+          "sha256": "82e75bd168f827d96cb3654f74c6fe88f9d4db104699c71193830fa1c6bae91d"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "663474990b2d5463b1597f63e916667204bf8aa05a0e0b0c7e92ffad86944956"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "genad-map-free_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/GenAD-map-free/ego/best",
+      "step": 8000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2490,
+          "sha256": "fa9f57d9d1d1ceab3cf66efec517404ce15b7c73a18b4f07e57649d68012250f"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4064,
+          "sha256": "bb2052f325ecc049154848388152cb007da48d313fae20601bf17b1b4f811f0e"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 8535,
+          "sha256": "4e23df820b46dd90fac686022f01259c539f309706a7de0b2f5c0bc1cbc3922a"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 176553243,
+          "sha256": "e8bc19acadd9483fe686d34545ae4e1bcf7180af8984ec8ac952893a4f8987bc"
+        },
+        {
+          "name": "release.json",
+          "bytes": 882,
+          "sha256": "2dc5b3bcf8b25afc0a748b664413ee492baaa3411a4234be25eae6c4629613ae"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "8125fb2dd4349b8da1c1fa641c20d5f06d8b51fc55a32bd40f35e7cc9e5d5340"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "genad-map-free_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/GenAD-map-free/mixed_proportional/best",
+      "step": 42000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2494,
+          "sha256": "454894c7d2240301d52125bcfcc5948838e902068ac1c698e06ee7cf5c47230c"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4068,
+          "sha256": "95b88a6828ecd6ec9baecd3c45dc5162cb038a5a34cc8701997a9c4e7faf1135"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 8697,
+          "sha256": "cb264dd22a920f8710fb33cbac6d1910a15be9e8f442498c7e28757f5c2583b5"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 176553243,
+          "sha256": "028acb10838bc064ecccd67efc012d09e57de282e0ef31d0f15d53b07238325f"
+        },
+        {
+          "name": "release.json",
+          "bytes": 907,
+          "sha256": "6622e5561a4fdb3047bcaeff0910d1275e47dea6a89903b702561fbf01f9e915"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "d5fe72592442f19f1a44f82f98d0305e88e3a14fb0fd68fd2e220de1c0c3d275"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "diffusiondrive-map-free_gt_only_stage1": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/DiffusionDrive-map-free/ego/stage1_parent",
+      "step": 38000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2812,
+          "sha256": "06c8a65131ee89b3b7ee6072b00898b96daf52310c56dbc266ba7a8189f42ec1"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 24165,
+          "sha256": "00cde13beb8b5794813ce43d133a4b253e79baf6c89049be94d96f7b5015e125"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4732,
+          "sha256": "b9ba909efc6b83b11040b8b994ff86a2939bd00b36d61ff5fa278aa80f719542"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 35997,
+          "sha256": "8fcf6e5d0c7a1210a985cd7d33ad36177a2291720073a345b189a127e134f9a7"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 193082407,
+          "sha256": "6af78d3d1ecc227d9ef28bb15cb20a1b771fc26c3c6f3fe8bc9938220caa6622"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1045,
+          "sha256": "b2ce9dab757ba84cba51f45741597acbd82b10e4bf83b3c6c24852a6e6a944ee"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 24143,
+          "sha256": "7776b78c0738bb975732470b4d8511ba7d828a0b10f31941addb9085758b20a2"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "e9b49b8969ecc900f0684eb6b5a22c355e901a7d6bba976b12e63ce43d81278c"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "diffusiondrive-map-free_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/DiffusionDrive-map-free/ego/best",
+      "step": 12000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2609,
+          "sha256": "a60cab55526b74cacb3713663afe7bc92a2c81c79fc005c4f89fa0096c9cbc04"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 29281,
+          "sha256": "01ce0162b91330730d0417b92d427f40ee9d6fddca173c050ec5029eda97af41"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4680,
+          "sha256": "54f93921c7ebcf8c0be359ea53ed2993be33d3e41d33ddc7bb7530a63a5b9b79"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 10404,
+          "sha256": "546159c8751bede7916d4009c65c7a7840d573688ddae32a798e4105ac98a56e"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 255487193,
+          "sha256": "a4aa488b423925e68ed6e23c841c4bed6ffc8b703c6beb85c6adb42f1650fd93"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1227,
+          "sha256": "a6b6f9dd7f56a531299a9ed006771903a61df315bbfca9847feb18525ca776f7"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 29259,
+          "sha256": "0403726766d09587dac285c18402c66cc8ece39cb5b0866d8e7569eb5988270a"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "a7284ab850b5ee402cac1efb324d9480c483ea2b953e58ffa80f68494650e7e5"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "diffusiondrive-map-free_gt_virtual_stage1": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/DiffusionDrive-map-free/mixed_proportional/stage1_parent",
+      "step": 48000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2830,
+          "sha256": "65fb74fc823709442d2e63c6742c718b6f608786bb72ebcc9e02367d896ddd96"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 24183,
+          "sha256": "ff3ab112ba8d5d6b4e68ed4383ef794f6ca9adf7c0e5a355c12e62167c599997"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4738,
+          "sha256": "ffd14ef21ec99ced23c744316b4e98fd1ada5de6b66e8a02ad1718ad10d83114"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 41786,
+          "sha256": "b994c33b62e7d575142b9255a791fbf9d8da7e8246bf0d024ae438f34a09a6af"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 193082407,
+          "sha256": "71745c955198bffe42548b03a48524a1fc43dbf5586250e24ff8fa02af450b4c"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1084,
+          "sha256": "ba2a3924958897741b48325e47f7c22b74c2a71ebdb795c88932c3556456c588"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 24161,
+          "sha256": "94914a86ad089a16d68ab84c44fbdd2185cbab56a350d76f9a03797b972d54d4"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "287dfc43f69452e39a0f32506292dfd8c746e800b7d49e88bc5bf7e2db221975"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "diffusiondrive-map-free_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/DiffusionDrive-map-free/mixed_proportional/best",
+      "step": 22000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2627,
+          "sha256": "1974705e6662db7fb284ac03959cb9d8022204b9329ce0700ddbf960104f97e2"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 29295,
+          "sha256": "c2ba55ab627f1e70da634388dab2d9d5a5b3e4b30f6173dd4a643439cecf18ab"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4944,
+          "sha256": "5ebe61213a1aa14602a128ec7b2a0f11c04757608be40dfb529fa96a1cc1be02"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 10246,
+          "sha256": "7c91270634d767c9ae3dfd9053d4abe387f8a4c7eab99e3091950efdef6593fd"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 255487193,
+          "sha256": "eb121168bf1c17739b21f0a8e7fce3176c8d8926e8a112990e51bd69889447bf"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1265,
+          "sha256": "0a22e79a956486e8f26a246dd6914de7cc1ad020d986065464566837d3ba6a21"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 29273,
+          "sha256": "5b9d79e88629a211add6ba2346ec27d0c7c74fc8b3d14d1e8bc7f4340f633bf7"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "a2f08a3f7a5da8b1907bca55f2246f4065ee44326916db6def0d6899ee400cc3"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "sparsedrive-s_gt_only_stage1": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/SparseDrive-S/ego/stage1_parent",
+      "step": 20000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2792,
+          "sha256": "ee19b0ad49555086afca0999e1f53de32f5b0285b3167eb7c02053e0ec4fb1cf"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 24524,
+          "sha256": "45f0f9c7e12035eda7ab8b2f95087aeb1337e7d5baba34a6c5b38d8447238f77"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4992,
+          "sha256": "9153b7e0b61041a5cacdf8f95aacdae62edf871ad19f6452e5a6abef3bed92cd"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 23805,
+          "sha256": "173c7567ee3b8057c9d3d5f19ff49351b08f83244440e2c3fbadf526669ef34d"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 193082407,
+          "sha256": "88480df66a11eef3e5030d5ec5c6ce60c31d90c15ad3a398f67d9e95c37be0ec"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1015,
+          "sha256": "246951823a67fdb7a2d1788bb47e6899d0eb15b95712711c50838f9e74327009"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 24502,
+          "sha256": "955b1c483f37b55c97d1bd5ebf2cfce9dba071d308ce828332ae8552cdf9b3b9"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "692a3afad1ebd008452c3fdeec360847d092c1572aaa704fb5bb0b705d5b99e7"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "sparsedrive-s_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/SparseDrive-S/ego/best",
+      "step": 18000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2589,
+          "sha256": "6eb422d8febcd29668e16429c59d2583bee1578a89eee06de39f589e74a5a59d"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 28242,
+          "sha256": "181f2241c104e0a5e8c4f16812e0ab0e6e09213629025161e7644ed6bbe433af"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4654,
+          "sha256": "e462f207674ead55cf2667796572c67bcb7fddeb1c242c951b820f796d8d3f41"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 9933,
+          "sha256": "d76017e3a9185532bd1ed5a4d6c6ce847d3fa68d5192739f7ad1c95bb77a3901"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 231831019,
+          "sha256": "2853657465d24a501c358cb0fb7cf9f3b47b5c3353914aaf1791e2e61e89f953"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1217,
+          "sha256": "03fe4f6b416130becfbc61676600f6c9d9241de3b36dd02f4c70275ea6bcb163"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 28220,
+          "sha256": "28e7e3f63c13bbcea1b5c142af11d8d5ec91b4ba1c1f1e0210ed562d11e59e47"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "dd59a949b54fe0d5c4fa6e2228ccacbbac4db1c1484d4857c40e47cb59da9747"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "sparsedrive-s_gt_virtual_stage1": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/SparseDrive-S/mixed_proportional/stage1_parent",
+      "step": 34000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2810,
+          "sha256": "f96890c9e9aacc4520cf7753a2d4c76ab77bba7930a9909d34b44872f6808e35"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 24542,
+          "sha256": "cbdd6dfd93e8765eeea8f703d5589a0f82f0aad812388882f8bf845f3f90b187"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4998,
+          "sha256": "c119b2431161d064cdae87257c81943b3ac49c07f7219e967bf54adeebeddc71"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 25370,
+          "sha256": "42f874c33fb7d7358423212d28cb476933cc53689b0490d92dae3cc9b2213b5c"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 193082407,
+          "sha256": "11d999f452c6318876c601fb81de0f6667ca8eb92ff7384032cc8923a36abdb6"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1053,
+          "sha256": "1efa9bda3aa0d441494c18ee9ae2c91f102eb7ec534967bb0d567efb6f9122ad"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 24520,
+          "sha256": "2190a90fb29ff97328c227f872b5a01f722ddc7993d44b4ed40b43719de0334e"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "ce692cb52bfc7ebd4801ab8490fa6362bf03fb41813f3bf7c26ab4a461f56eb6"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "sparsedrive-s_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/SparseDrive-S/mixed_proportional/best",
+      "step": 6000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2606,
+          "sha256": "ba8e3d9045b7461c017c481dc7da1d90ee75e74ff64c6c60cce9a626fc3592e4"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 28287,
+          "sha256": "c978c1e2b54a194d413b4f237fbebc49a17302dcf9b21d132363084cb8556bc8"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4687,
+          "sha256": "edf3873b720a4a80869f8dfac5a080451ace36d9477977255dee4e7ef16b845d"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 9954,
+          "sha256": "e3ac05a0d377dc03f06bd6edf7fb43ec6056a640f2fffb9bbf73b13470eb4136"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 231831019,
+          "sha256": "c758cd992f96ca5fd71ecc2f6760cf95a7670de09386c0f7e3c4151bcbbd9f5f"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1261,
+          "sha256": "61d80747fe5d2a69a44887998d1a7c3d94d973670603343e39266e0c0b1876f0"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 28265,
+          "sha256": "0a7e4dcda578b8e81a94cdbe9ff1f2bdd3131ee4852a8650bd044586171e4909"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "e293219a15143bde14ea9ddbdb550d11a888ed9d06c234bbcb0d8ffdac1d31d7"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "momad_gt_only_stage1": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/MomAD/ego/stage1_parent",
+      "step": 38000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2776,
+          "sha256": "391825df576379a38fd13ebb3aa56b91ab4c51e62cb4933cc436e3610e55f22e"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 24707,
+          "sha256": "11a582399836aae112f8b32ddad62d3478e580de397a6da42f3901f2ad39eb02"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4916,
+          "sha256": "385c3798067300d0a163d64c2e16caf64a46379bc6c2e651ed3a9cdc5dd62b97"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 24246,
+          "sha256": "60d53f9adbfb01625c8ae861055d18473ed0542afb3b4e217293ea96254bb427"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 193082407,
+          "sha256": "df93ff6ca521ec82ae64e55451e83baa6e3dc53236deafdaa597eb55b559cc2b"
+        },
+        {
+          "name": "release.json",
+          "bytes": 976,
+          "sha256": "929dadbbc55fc8f4242d01ed799a9055faaec328e32d2298824664c471d0702b"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 24685,
+          "sha256": "607985e3d5b2174f827b588082b26e365b5a8361619277e16183a1e11e196cb2"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "98f12785fca2bee5dc9e91504afc63741854dc260acd7a8c9b2dd483151ae42d"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "momad_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/MomAD/ego/best",
+      "step": 8000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2572,
+          "sha256": "7c456b308e5c21e468e3017bdcdcd0b0fc4782487eb8f43a8ec872a124f1cde6"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 28431,
+          "sha256": "d55b5a6bf7d45b241ee9d370b63a1198d480ec5d827423fd0b0878a057521bde"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4579,
+          "sha256": "fe8df4833c43a51e8c36518a005c73851ef9c3dc7dfa8baf757fc8164f1cd2c1"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 9827,
+          "sha256": "50f06ad1ee4fc3fe9ce242a494c1e98354e5095d0b285c494294a3f288118097"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 234236227,
+          "sha256": "e53e39bef6dbe7a6150500d044c1db7eb4cca4629f8df1fcf4e2b6d457f602d2"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1172,
+          "sha256": "3b3ee16bb3122c41a360929541d3d3204153063501d27cba9e3b0fdd8e86eac5"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 28409,
+          "sha256": "3992d5586c83f54c362551c15d4f7e5348f261e4d2f0c0525d61d129c1196991"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "778f33aa3cfee9a5d5a9fd3ad18ce34095ce97d6da96a9f6727469f884acca3f"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "momad_gt_virtual_stage1": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/MomAD/mixed_proportional/stage1_parent",
+      "step": 34000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2794,
+          "sha256": "d49a7d41f2dc9c82d1634234a967b945298026e18ea39105cb0e2ad937969df1"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 24725,
+          "sha256": "c498db97fdf166b590d4114c29f0e0c31e306d7c1a9a4579f534376564520492"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4922,
+          "sha256": "7b43097b29d3f4b9adf2b5242d6cac9686b90030e1825af4b33d83ce6d4e7adb"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 24411,
+          "sha256": "1fa80c228b3556feaa734c4b9da73649eb1f21c908fdf7794994e9ff8aa6592c"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 193082407,
+          "sha256": "d45be1774830a6b949ed8f05c249f3f02f718494d615c2c48a1ec302e586da9e"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1015,
+          "sha256": "4da6a3ea2f003eaf5a9aa29ad89e86fcc0b2d6a463b1a3a47a6f27fc247a9d46"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 24703,
+          "sha256": "5b85d1de3eea37c6c78658a522dfce7671890a62fd057f0e5cd490434933b577"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "b45a2e49b9a846873d4a800e93ef960bf1be2c174bc19a024a48e9d14fdabbce"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "momad_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/MomAD/mixed_proportional/best",
+      "step": 6000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2590,
+          "sha256": "36ceafb964091a7d6b3e1aa289e5156fcb7f971f768ef9ff1d9359610a19d824"
+        },
+        {
+          "name": "checkpoint_config.py",
+          "bytes": 28476,
+          "sha256": "81c094280a1af7219376c30e1d40844b7e91bd64bd817df3381299dbeb36261b"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4621,
+          "sha256": "57f22fadb52b041d60fbb8fe98a7165ebaae2dec38aaf3895c11870d67db6975"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 9607,
+          "sha256": "2198499a87d89cafebb17632847585540b9f05a39a736133899b4bbb8fc0d893"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 234236227,
+          "sha256": "b9f1df05ce4747f552ec7c4a889364e59bf4f21afc7a7046468fb62167d357c6"
+        },
+        {
+          "name": "release.json",
+          "bytes": 1217,
+          "sha256": "221a1685b60949f6734cfe7cbc1ca40990c51bf53f979fdcb0a1ff19d80999c6"
+        },
+        {
+          "name": "training_config.py",
+          "bytes": 28454,
+          "sha256": "8d0241305d792b94a414105d3d2d565f40033e8a25f5703f3c25e710ba30450c"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 560,
+          "sha256": "825116c90df0ac86d5ed630f6021411a05e6d3b7281b294df5ca0fc312be301d"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "gaussianad-map-free_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/GaussianAD-map-free/ego/best",
+      "step": 20000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2496,
+          "sha256": "0a8cb943688b4e25516c70f661325e82f5e0fe03bf14614924a308dae20021b2"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4869,
+          "sha256": "9461c07e3d34eb4dc9d221473b44489b5d850ce978bd9795e48aa4a4b3918faa"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 7938,
+          "sha256": "22cb846789372ba0a8492cd56f2bb94b5bbb4f8d3e4018aa386d3a75f47a49ab"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 670969691,
+          "sha256": "e20683780e395830cdd2db2252525944f19eda288a40fad96178ea633ad18a54"
+        },
+        {
+          "name": "release.json",
+          "bytes": 899,
+          "sha256": "57ec26294a696a43d5bd3f36dbdc19d05addceb8818f0958ad760f29e386d8a6"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "74e723f3baa59429a031cb70fe04f8bd4f0703c407c85075a832817b0a8fc173"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "gaussianad-map-free_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/GaussianAD-map-free/mixed_proportional/best",
+      "step": 8000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2498,
+          "sha256": "dc6dbf837ed046527010e29d11b5a3616b5303426ec6e9e3d3e3bedcb91d7721"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4871,
+          "sha256": "7b4cb1e0bbc26b1b0a63f3af0229e00f92c6182876fb5872857926e40badd55f"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 7546,
+          "sha256": "9499fa9487d82b771a506e33adfc3b5f456514fd985a3097b6d5ca3b2d18b37d"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 670969691,
+          "sha256": "1af2e54a20d81df4d273df810a2f2e9212e28c92ac2ff78402b0f15967531b0d"
+        },
+        {
+          "name": "release.json",
+          "bytes": 922,
+          "sha256": "ee395c4f2027b61a74618fc94047fbc65300b729a86d307ef63469107ae0f180"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "ddf7d79689393c5d70300e3fbeddf02f766b07a716495ad29629b88db513a06f"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "bev-planner_gt_only_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/BEV-Planner/ego/best",
+      "step": 4000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2487,
+          "sha256": "61dca7abcb8edf4856b812fd90ac6262b4ee9f65a48a3ad0816d5e33d202b4a4"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4053,
+          "sha256": "03a3c6f0f32cd8d29b18f0ad08fdbffe70d6138ef23c752d2babebefa528d83f"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 8653,
+          "sha256": "1e61528744ef72b4358f22f18e929fb0cadc4e9d349a4feb3e374aceb7fbee5b"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 285939023,
+          "sha256": "b0ff54a38e264d6e3587d1569e0ecb993e18ae995a7834a7b152a922766833c4"
+        },
+        {
+          "name": "release.json",
+          "bytes": 879,
+          "sha256": "c7266d7d995d6c409d095f5b43637285434e6cac95c23679275a2e6beabdf859"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "18ea2004a392925f4114788d807b122582408e61dddba880da8e351452d44896"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    },
+    "bev-planner_gt_virtual_best": {
+      "kind": "experiment_checkpoint",
+      "access": "authorization_required",
+      "repository": "xiaoyan/Exo2World",
+      "repo_type": "dataset",
+      "revision": "master",
+      "remote_prefix": "Checkpoints/E2E/20261117/BEV-Planner/mixed_proportional/best",
+      "step": 14000,
+      "files": [
+        {
+          "name": "README.md",
+          "bytes": 2491,
+          "sha256": "8666361aa133b2a124c9d653e807b304cb274f4c344d3f05a6bbadc7b80054c3"
+        },
+        {
+          "name": "config.json",
+          "bytes": 4057,
+          "sha256": "463e9545565bafb2e9b4ef561bb1fb14707bf54ac05d55fe45a170251e2f3110"
+        },
+        {
+          "name": "metrics.json",
+          "bytes": 8717,
+          "sha256": "5ab3ade8aaadc6e9a04fa11a4da5882bf38aeb7c3bed30655efab16a1f38137b"
+        },
+        {
+          "name": "model.pth",
+          "bytes": 285939023,
+          "sha256": "b93cebaea1a50ba60e6a838972f5272a002e975103f207282a897c5e0300f3aa"
+        },
+        {
+          "name": "release.json",
+          "bytes": 904,
+          "sha256": "569011e358441df864b9f34d7b1a6727fa696b8d305fc50cf4eab2af1eaabe58"
+        },
+        {
+          "name": "SHA256SUMS",
+          "bytes": 388,
+          "sha256": "6e275045fc9d6898dc13b69873a779568a81f8a36088afcbd74bdd5c70ca5b27"
+        }
+      ],
+      "training_state_included": false,
+      "evidence": "Cataloged from existing package receipts dated 2026-11-17; no live private-repository audit in this release.",
+      "use": "Model-only evaluation or documented Stage1 transfer, not full-state resume. Use the matching config and protocol."
+    }
+  }
+}

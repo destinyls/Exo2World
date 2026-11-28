@@ -1,12 +1,32 @@
 # SSR Four-Camera Adapter
 
+## Reproduce from a Fresh Checkout
+
+Model key: `ssr`. Initializer catalog key: `resnet50_legacy`.
+
+1. Create the model's isolated [environment](../../../docs/reproduction/environments.md); install its native operators and retain the resolved package versions.
+2. Acquire authorized [GT/RGB Virtual data and the initializer](../../../docs/reproduction/assets.md), then generate the shared [infos and frozen splits](../../../docs/reproduction/data.md).
+3. Set the following model selection, then follow the complete [installation-to-evaluation workflow](../../../docs/reproduction/e2e.md). Follow the SSR-specific performance gate and schedule notes; the default fresh profile is 40K, not the historical extended 100K.
+4. Keep outputs outside the checkout. Accept recovery/evaluation receipts before launching a formal run; select on Val and report Test separately.
+
+```bash
+export MODEL=ssr
+python scripts/reproduction/assets.py list --model "$MODEL"
+python scripts/reproduction/assets.py show --asset resnet50_legacy
+```
+
+Trained packages: `ssr_gt_only_best`, `ssr_gt_virtual_best`. These require owner authorization and do not include full recovery state.
+
+[Current verification scope](../../../docs/reproduction/validation.md) distinguishes CPU contracts, historical HCU evidence and new accelerator checks. The detailed sections below retain their original variant, schedule and resolution; do not mix historical recipes with the explicit native-image workflow above.
+
+
 **Native images:** build a new runtime with
 `--image-protocol gt_virtual_fourcam_native_v2` for 1280 x 704 input.
 See [image protocol and qualification requirements](../common/IMAGE_PROTOCOL.md).
 Existing examples/results below retain v1 unless explicitly labeled otherwise.
 
 Native SSR token selection, latent BEV world model and waypoint loss, using the
-[shared E2E protocol](../common/README.md). `upstream/` is an unmodified clone of
+[shared E2E protocol](../common/README.md). `upstream/` is the pinned, adapted source of
 [PeidongLi/SSR](https://github.com/PeidongLi/SSR); its Apache-2.0 license remains
 in that checkout. The runtime manifest records the exact commit and adapter files.
 

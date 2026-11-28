@@ -24,6 +24,11 @@ geometry control at 37 frames, then adapts the model to 81-frame sequences.
 
 ## Autonomous Driving Tasks
 
+Start with the [27-model reproduction index](docs/reproduction/README.md),
+[unified data/weight catalog](docs/reproduction/assets.md), and
+[independent-validation scope](docs/reproduction/validation.md). They distinguish
+public initializers, authorized private assets and unavailable trained packages.
+
 The repository connects video synthesis to planning, detection and occupancy prediction. The modules
 have separate environments and entrypoints; they are not a single Python package.
 

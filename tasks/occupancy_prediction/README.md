@@ -25,7 +25,7 @@ its **own process**: the upstream `mmdet3d`, `model`, and registry namespaces
 cannot safely coexist in a single interpreter.
 
 This integration provides bounded **single-device and eight-device qualification
-entrypoints**. The original six models, OccFormer and PanoOcc also have explicit
+entrypoints**. All ten listed models also have explicit
 [paired 100K training entrypoints](TRAINING.md), gated by the new run's paired
 initialization and full-state qualification. Single-device qualification uses random initialization,
 four optimizer updates (two GT and two Virtual), a full-state save/reload after
@@ -37,8 +37,8 @@ qualifications and their environment/adaptation boundaries.
 
 The four additional adapters are described in [NEW_MODELS.md](NEW_MODELS.md).
 All four passed eight-HCU training, independent-process full-state restoration
-and the shared 16-anchor evaluation on 2026-10-25. OccFormer and PanoOcc have
-gated formal entrypoints, including native COTR and OPUS paths. Qualification
+and the shared 16-anchor evaluation on 2026-10-25. The gated formal entrypoints
+include native OccFormer, PanoOcc, COTR and OPUS paths. Qualification
 alone is not a full benchmark.
 
 FlashOcc was removed from the maintained integration on 2026-10-26. Historical

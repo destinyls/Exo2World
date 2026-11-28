@@ -45,6 +45,16 @@ def rendezvous_port():
     raise RuntimeError("No free rendezvous port in the dedicated launch range")
 
 
+def runtime_command(code, family, python=None):
+    if python is not None:
+        python = Path(python)
+        if not python.is_absolute() or not python.is_file() or not os.access(python, os.X_OK):
+            raise ValueError("--runtime-python must be an executable absolute path")
+        # Keep the venv path: resolving its symlink would select the base interpreter.
+        return [str(python)]
+    return ["bash", str(code / "tasks/occupancy_prediction/tools" / runtime_script(family))]
+
+
 def check_qualification(root):
     fresh = json.loads((root / "fresh_receipt.json").read_text())
     resumed = json.loads((root / "resume_receipt.json").read_text())
@@ -71,8 +81,12 @@ def check_qualification(root):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--runtime-python", type=Path,
+                        help="Independent prepared environment; omit for the existing HCU wrapper")
     args = parser.parse_args()
     config = validate_config(json.loads(args.config.read_text()))
+    code = Path(os.environ["OCC_CODE_ROOT"])
+    runtime = runtime_command(code, config["model"], args.runtime_python)
     output = Path(config["output"])
     output.mkdir(parents=True, exist_ok=True)
     lock = (output / "worker.lock").open("a")
@@ -80,7 +94,6 @@ def main():
     claim = output / "started.json"
     with claim.open("x") as stream:
         json.dump(dict(pid=os.getpid(), started_unix=time.time(), host=socket.gethostname()), stream)
-    code = Path(os.environ["OCC_CODE_ROOT"])
     try:
         verify_package(code)
         verify_upstream(Path(config["upstream"]), config["model"])
@@ -90,14 +103,12 @@ def main():
         # Prime imports once in this container before any distributed subprocess.
         logdir = output / "logs"
         logdir.mkdir(exist_ok=True)
-        runtime = code / "tasks/occupancy_prediction/tools" / runtime_script(config["model"])
         with (logdir / "bootstrap.log").open("x") as stream:
-            subprocess.run(["bash", str(runtime),
-                            "-c", "import mmcv"], check=True, stdout=stream, stderr=subprocess.STDOUT)
+            subprocess.run([*runtime, "-c", "import mmcv"], check=True, stdout=stream, stderr=subprocess.STDOUT)
         def launch(name, mode, resume=None):
             verify_package(code)
             port = rendezvous_port()
-            command = ["bash", str(runtime),
+            command = [*runtime,
                        "-m", "torch.distributed.run", "--rdzv-backend=static", "--master-addr=127.0.0.1",
                        f"--master-port={port}", "--nnodes=1", "--nproc-per-node=8", "--max-restarts=0",
                        "-m", "tasks.occupancy_prediction.tools.train", "--config", str(args.config), "--mode", mode]

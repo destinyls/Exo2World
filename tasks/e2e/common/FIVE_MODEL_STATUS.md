@@ -6,8 +6,11 @@ The separately authorized SSR single-stage runner is documented in
 [the SSR README](../ssr/README.md). The 2026-11-09 native-image LAW sequential
 100K pair is documented in [the LAW README](../law/README.md) and
 `outputs/e2e/law-native-100k-20261109` (local-only artifact, not distributed).
-Both LAW arms passed new native-image eight-rank startup/recovery/full validation;
-GT-only has begun formal updates, while Mixed is queued. Old experiments are unchanged.
+At that historical checkpoint, both LAW arms passed native-image eight-rank
+startup/recovery/full validation. This page is not a live job-status report.
+For a clean checkout, follow the [reproduction guide](../../../docs/reproduction/e2e.md)
+and create new qualification receipts; local-only historical artifacts are not prerequisites
+that can be downloaded anonymously.
 
 The opt-in [performance path](PERFORMANCE.md) has also been measured on eight
 HCU devices. SSR/LAW passed the short numerical comparison with 2.11x/1.92x

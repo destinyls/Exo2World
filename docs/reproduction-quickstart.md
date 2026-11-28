@@ -1,4 +1,10 @@
-# Reproduce the Three Tasks
+# Original Three-Task Reproduction Recipes
+
+This page preserves the original VideoGeneration, DiffusionDrive and BEVFormer
+smoke recipes. For all 27 E2E/Detection/Occupancy integrations, native-resolution
+workflows and the current acquisition index, start at
+[the per-model reproduction guide](reproduction/README.md). These historical
+smoke commands do not replace the newer model-specific formal protocols.
 
 Use the **whole source release**, not an isolated task subfolder: dataset
 conversion and experiment utilities live in `scripts/`. Each task has its own
